@@ -5,10 +5,10 @@ var path = require('path');
 
 
 function sourceMethods(dir) {
-  var isJsFile = function(file) { return file.match(/\.js$/); };
+  var isSourceFile = function(file) { return /\.(js|ts)$/.test(file); };
   var isIndex = R.equals('index.js');
-  var removeJsEnding = function(file) { return file.replace('.js', ''); };
-  return fs.readdirSync(dir).filter(R.both(R.complement(isIndex), isJsFile)).map(removeJsEnding);
+  var removeEnding = function(file) { return file.replace(/\.(js|ts)$/, ''); };
+  return fs.readdirSync(dir).filter(R.both(R.complement(isIndex), isSourceFile)).map(removeEnding);
 }
 
 /**
