@@ -15,5 +15,5 @@
  *
  *      R.F(); //=> false
  */
-const F = function(..._args: unknown[]): boolean {return false;};
+var F = function() {return false;};
 export default F;
