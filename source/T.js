@@ -15,5 +15,5 @@
  *
  *      R.T(); //=> true
  */
-const T = function(..._args: unknown[]): boolean {return true;};
+var T = function() {return true;};
 export default T;
