@@ -33,7 +33,7 @@ type Fn = (this: unknown, ...args: unknown[]) => unknown;
  *      R.useWith(Math.pow, [R.dec, R.inc])(3)(4); //=> 32
  * @symb R.useWith(f, [g, h])(a, b) = f(g(a), h(b))
  */
-var useWith = _curry2(function useWith(fnArg: unknown, transformersArg: unknown) {
+const useWith = _curry2(function useWith(fnArg: unknown, transformersArg: unknown) {
   const fn = fnArg as Fn;
   const transformers = transformersArg as Fn[];
   return curryN(transformers.length, function(this: unknown) {
