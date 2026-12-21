@@ -27,5 +27,12 @@ import _nth from './internal/_nth.js';
  * @symb R.nth(0, [a, b, c]) = a
  * @symb R.nth(1, [a, b, c]) = b
  */
-var nth = _curry2(_nth);
+var nth = _curry2(_nth as (offset: unknown, list: unknown) => unknown) as {
+  (offset: number): {
+    (list: string): string | undefined;
+    <T>(list: ArrayLike<T>): T | undefined;
+  };
+  (offset: number, list: string): string | undefined;
+  <T>(offset: number, list: ArrayLike<T>): T | undefined;
+};
 export default nth;
