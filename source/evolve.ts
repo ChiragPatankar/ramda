@@ -30,21 +30,21 @@ import _isObject from './internal/_isObject.js';
  *      };
  *      R.evolve(transformations, tomato); //=> {firstName: 'Tomato', data: {elapsed: 101, remaining: 1399}, id:123}
  */
-var evolve = _curry2(function evolve(transformations, object) {
+var evolve = _curry2(function evolve(transformations: unknown, object: unknown): unknown {
   if (!_isObject(object) && !_isArray(object)) {
     return object;
   }
-  var result = object instanceof Array ? [] : {};
-  var transformation, key, type;
-  for (key in object) {
-    transformation = transformations[key];
+  var result = (object instanceof Array ? [] : {}) as Record<string, unknown>;
+  var transformation: unknown, key: string, type: string;
+  for (key in object as Record<string, unknown>) {
+    transformation = (transformations as Record<string, unknown>)[key];
     type = typeof transformation;
     result[key] = type === 'function'
-      ? transformation(object[key])
+      ? (transformation as (v: unknown) => unknown)((object as Record<string, unknown>)[key])
       : transformation && type === 'object'
-        ? evolve(transformation, object[key])
-        : object[key];
+        ? (evolve as (t: unknown, o: unknown) => unknown)(transformation, (object as Record<string, unknown>)[key])
+        : (object as Record<string, unknown>)[key];
   }
   return result;
-});
+}) as (transformations: object, object: unknown) => unknown;
 export default evolve;
