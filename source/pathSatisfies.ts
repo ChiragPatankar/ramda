@@ -25,7 +25,7 @@ import _path from './internal/_path.js';
 type Pred = (value: unknown) => boolean;
 type Path = ReadonlyArray<string | number>;
 
-var pathSatisfies = _curry3(function pathSatisfies(pred: Pred, propPath: Path, obj: unknown) {
+const pathSatisfies = _curry3(function pathSatisfies(pred: Pred, propPath: Path, obj: unknown) {
   return pred(_path(propPath, obj));
 } as (pred: unknown, propPath: unknown, obj: unknown) => boolean) as {
   (pred: Pred): {
