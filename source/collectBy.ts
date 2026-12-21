@@ -32,15 +32,16 @@ import _reduce from './internal/_reduce.js';
  *      //     {type: 'lunch', item: '🍕'} ],
  *      //   [ {type: 'dinner', item: '🍝'} ] ]
  */
-var collectBy = _curry2(function collectBy(fn, list) {
-  var group = _reduce(function(o, x) {
-    var tag = fn(x);
+var collectBy = _curry2(function collectBy(fn: unknown, list: unknown): unknown {
+  var keyFn = fn as (x: unknown) => PropertyKey;
+  var group = _reduce(function(o: Record<PropertyKey, unknown[]>, x: unknown) {
+    var tag = keyFn(x);
     if (o[tag] === undefined) { o[tag] = []; }
     o[tag].push(x);
     return o;
-  }, {}, list);
-  var newList = [];
+  }, {} as Record<PropertyKey, unknown[]>, list) as Record<PropertyKey, unknown[]>;
+  var newList: unknown[][] = [];
   for (var tag in group) { newList.push(group[tag]); }
   return newList;
-});
+}) as <T, K extends PropertyKey>(fn: (x: T) => K, list: readonly T[]) => T[][];
 export default collectBy;
