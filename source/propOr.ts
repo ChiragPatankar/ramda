@@ -30,7 +30,11 @@ import prop from './prop.js';
  *      favorite(alice);  //=> undefined
  *      favoriteWithDefault(alice);  //=> 'Ramda'
  */
-var propOr = _curry3(function propOr(val, p, obj) {
+var propOr = _curry3(function propOr(val: unknown, p: unknown, obj: unknown): unknown {
   return defaultTo(val, prop(p, obj));
-});
+}) as {
+  <D>(val: D, p: PropertyKey, obj: unknown): unknown;
+  <D>(val: D, p: PropertyKey): (obj: unknown) => unknown;
+  <D>(val: D): (p: PropertyKey, obj: unknown) => unknown;
+};
 export default propOr;
