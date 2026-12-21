@@ -20,8 +20,14 @@ import curry from './curry.js';
  *      R.count(even, [1, 2, 3, 4, 5]); // => 2
  *      R.map(R.count(even), [[1, 1, 1], [2, 3, 4, 5], [6]]); // => [0, 2, 1]
  */
-var count = curry(function(pred, list) {
-  return _reduce(function(a, e) { return pred(e) ? a + 1 : a; }, 0, list);
-});
+type Pred<T> = (x: T) => boolean;
+type Count = {
+  <T>(pred: Pred<T>, list: readonly T[]): number;
+  <T>(pred: Pred<T>): (list: readonly T[]) => number;
+};
+
+var count = curry(function<T>(pred: Pred<T>, list: readonly T[]): number {
+  return _reduce(function(a: number, e: T) { return pred(e) ? a + 1 : a; }, 0, list) as number;
+} as (...args: unknown[]) => unknown) as Count;
 
 export default count;
