@@ -27,7 +27,7 @@ import uniqWith from './uniqWith.js';
  *      const l2 = [{a: 1, b: 2}, {a: 3}];
  *      R.unionWith(cmp, l1, l2); //=> [{a: 1, b: 1}, {a: 2}, {a: 3}]
  */
-var unionWith = _curry3(function unionWith(pred, list1, list2) {
-  return uniqWith(pred, _concat(list1, list2));
+var unionWith = _curry3(function unionWith(pred: unknown, list1: unknown, list2: unknown) {
+  return uniqWith(pred, _concat(list1 as ArrayLike<unknown>, list2 as ArrayLike<unknown>));
 });
 export default unionWith;
