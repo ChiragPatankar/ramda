@@ -17,5 +17,5 @@ import _fromPairs from './internal/_fromPairs.js';
  *
  *      R.fromPairs([['a', 1], ['b', 2], ['c', 3]]); //=> {a: 1, b: 2, c: 3}
  */
-var fromPairs = _curry1(_fromPairs) as <V>(pairs: ArrayLike<readonly [PropertyKey, V]>) => Record<PropertyKey, V>;
+const fromPairs = _curry1(_fromPairs) as <V>(pairs: ArrayLike<readonly [PropertyKey, V]>) => Record<PropertyKey, V>;
 export default fromPairs;
