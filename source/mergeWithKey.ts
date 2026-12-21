@@ -27,7 +27,7 @@ import _has from './internal/_has.js';
  *      //=> { a: true, b: true, thing: 'bar', values: [10, 20, 15, 35] }
  * @symb R.mergeWithKey(f, { x: 1, y: 2 }, { y: 5, z: 3 }) = { x: 1, y: f('y', 2, 5), z: 3 }
  */
-var mergeWithKey = _curry3(function mergeWithKey(fn: unknown, l: unknown, r: unknown): unknown {
+const mergeWithKey = _curry3(function mergeWithKey(fn: unknown, l: unknown, r: unknown): unknown {
   var result: Record<string, unknown> = {};
   var k: string;
   var f = fn as (key: string, l: unknown, r: unknown) => unknown;
