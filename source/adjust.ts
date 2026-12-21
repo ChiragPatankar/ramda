@@ -33,7 +33,7 @@ import _curry3 from './internal/_curry3.js';
  * @symb R.adjust(-1, f, [a, b]) = [a, f(b)]
  * @symb R.adjust(0, f, [a, b]) = [f(a), b]
  */
-var adjust = _curry3(function adjust(idx, fn, list) {
+var adjust = _curry3(function adjust(idx: number, fn: (a: unknown) => unknown, list: ArrayLike<unknown>): ArrayLike<unknown> {
   var len = list.length;
   if (idx >= len || idx < -len) {
     return list;
@@ -42,5 +42,9 @@ var adjust = _curry3(function adjust(idx, fn, list) {
   var _list = _concat(list);
   _list[_idx] = fn(list[_idx]);
   return _list;
-});
+} as (a: unknown, b: unknown, c: unknown) => unknown) as unknown as {
+  <T>(idx: number, fn: (a: T) => T, list: ArrayLike<T>): T[];
+  <T>(idx: number, fn: (a: T) => T): (list: ArrayLike<T>) => T[];
+  (idx: number): <T>(fn: (a: T) => T, list: ArrayLike<T>) => T[];
+};
 export default adjust;
