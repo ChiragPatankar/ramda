@@ -25,8 +25,18 @@ import min from './min.js';
  *      R.reduce(R.minBy(square), Infinity, [3, -5, 4, 1, -2]); //=> 1
  *      R.reduce(R.minBy(square), Infinity, []); //=> Infinity
  */
-var minBy = _curry3(function minBy(f, a, b) {
+type Ord = number | string | bigint | Date;
+
+var minBy = _curry3((function minBy<T>(f: (x: T) => Ord, a: T, b: T): T {
   var resultB = f(b);
   return min(f(a), resultB) === resultB ? b : a;
-});
+}) as (f: unknown, a: unknown, b: unknown) => unknown) as unknown as {
+  <T>(f: (x: T) => Ord, a: T, b: T): T;
+  <T>(f: (x: T) => Ord, a: T): (b: T) => T;
+  <T>(f: (x: T) => Ord): {
+    (a: T, b: T): T;
+    (a: T): (b: T) => T;
+  };
+};
+
 export default minBy;
