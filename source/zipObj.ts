@@ -18,14 +18,19 @@ import _curry2 from './internal/_curry2.js';
  *
  *      R.zipObj(['a', 'b', 'c'], [1, 2, 3]); //=> {a: 1, b: 2, c: 3}
  */
-var zipObj = _curry2(function zipObj(keys, values) {
+var zipObj = _curry2(function zipObj(keysArg: unknown, valuesArg: unknown): Record<string, unknown> {
+  var keys = keysArg as ArrayLike<string>;
+  var values = valuesArg as ArrayLike<unknown>;
   var idx = 0;
   var len = Math.min(keys.length, values.length);
-  var out = {};
+  var out: Record<string, unknown> = {};
   while (idx < len) {
     out[keys[idx]] = values[idx];
     idx += 1;
   }
   return out;
-});
+}) as {
+  <K extends string, V>(keys: readonly K[], values: readonly V[]): Record<K, V>;
+  <K extends string>(keys: readonly K[]): <V>(values: readonly V[]) => Record<K, V>;
+};
 export default zipObj;
