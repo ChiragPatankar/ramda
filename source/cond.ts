@@ -36,17 +36,19 @@ import reduce from './reduce.js';
  *      fn(50); //=> 'nothing special happens at 50°C'
  *      fn(100); //=> 'water boils at 100°C'
  */
-var cond = _curry1(function cond(pairs) {
+type Pair = [(this: unknown, ...args: unknown[]) => unknown, (this: unknown, ...args: unknown[]) => unknown];
+
+var cond = _curry1(function cond(this: unknown, pairs: Pair[]) {
   var arity = reduce(
     max,
     0,
-    map(function(pair) { return pair[0].length; }, pairs)
-  );
-  return _arity(arity, function() {
+    map(function(pair: Pair) { return pair[0].length; }, pairs)
+  ) as number;
+  return _arity(arity, function(this: unknown) {
     var idx = 0;
     while (idx < pairs.length) {
-      if (pairs[idx][0].apply(this, arguments)) {
-        return pairs[idx][1].apply(this, arguments);
+      if (pairs[idx][0].apply(this, arguments as unknown as unknown[])) {
+        return pairs[idx][1].apply(this, arguments as unknown as unknown[]);
       }
       idx += 1;
     }
