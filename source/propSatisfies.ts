@@ -20,7 +20,7 @@ import prop from './prop.js';
  *
  *      R.propSatisfies(x => x > 0, 'x', {x: 1, y: 2}); //=> true
  */
-var propSatisfies = _curry3(function propSatisfies(pred: unknown, name: unknown, obj: unknown): boolean {
+const propSatisfies = _curry3(function propSatisfies(pred: unknown, name: unknown, obj: unknown): boolean {
   return (pred as (value: unknown) => boolean)(prop(name as string, obj));
 });
 export default propSatisfies;
