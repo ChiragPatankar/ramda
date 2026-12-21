@@ -43,7 +43,7 @@ var contains = function contains(list: string[], item: string): boolean {
  *
  *      R.keys({a: 1, b: 2, c: 3}); //=> ['a', 'b', 'c']
  */
-var keys = typeof Object.keys === 'function' && !hasArgsEnumBug ?
+const keys = typeof Object.keys === 'function' && !hasArgsEnumBug ?
   _curry1(function keys(obj: unknown): string[] {
     return Object(obj) !== obj ? [] : Object.keys(obj as object);
   }) :
