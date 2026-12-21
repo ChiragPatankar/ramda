@@ -19,5 +19,5 @@ import _curry1 from './internal/_curry1.js';
  *      R.isNotNil(0); //=> true
  *      R.isNotNil([]); //=> true
  */
-var isNotNil = _curry1(function isNotNil(x: unknown): boolean { return !isNil(x); });
+const isNotNil = _curry1(function isNotNil(x: unknown): boolean { return !isNil(x); });
 export default isNotNil;
