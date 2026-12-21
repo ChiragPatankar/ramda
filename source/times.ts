@@ -24,10 +24,10 @@ import _curry2 from './internal/_curry2.js';
  * @symb R.times(f, 1) = [f(0)]
  * @symb R.times(f, 2) = [f(0), f(1)]
  */
-var times = _curry2(function times(fn: unknown, n: unknown): unknown[] {
+const times = _curry2(function times(fn: unknown, n: unknown): unknown[] {
   var len = Number(n);
 
-  if (len < 0 || isNaN(len)) {
+  if (len < 0 || Number.isNaN(len)) {
     throw new RangeError('n must be a non-negative number');
   }
 
