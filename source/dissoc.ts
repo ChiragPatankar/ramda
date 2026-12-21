@@ -17,5 +17,5 @@ import dissocPath from './dissocPath.js';
  *
  *      R.dissoc('b', {a: 1, b: 2, c: 3}); //=> {a: 1, c: 3}
  */
-var dissoc = _curry2(function dissoc(prop, obj) { return dissocPath([prop], obj); });
+var dissoc = _curry2(function dissoc(prop: unknown, obj: unknown): unknown { return dissocPath([prop], obj); });
 export default dissoc;
