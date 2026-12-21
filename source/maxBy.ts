@@ -25,9 +25,18 @@ import max from './max.js';
  *      R.reduce(R.maxBy(square), 0, [3, -5, 4, 1, -2]); //=> -5
  *      R.reduce(R.maxBy(square), 0, []); //=> 0
  */
-var maxBy = _curry3(function maxBy(f, a, b) {
+type Ord = number | string | bigint | Date;
+
+var maxBy = _curry3((function maxBy<T>(f: (x: T) => Ord, a: T, b: T): T {
   var resultB = f(b);
   return max(f(a), resultB) === resultB ? b : a;
-});
+}) as (f: unknown, a: unknown, b: unknown) => unknown) as unknown as {
+  <T>(f: (x: T) => Ord, a: T, b: T): T;
+  <T>(f: (x: T) => Ord, a: T): (b: T) => T;
+  <T>(f: (x: T) => Ord): {
+    (a: T, b: T): T;
+    (a: T): (b: T) => T;
+  };
+};
 
 export default maxBy;
