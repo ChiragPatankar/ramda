@@ -25,7 +25,7 @@ import isNil from './isNil.js';
  *      R.hasPath(['a', 'b'], {a: {c: 2}});         // => false
  *      R.hasPath(['a', 'b'], {});                  // => false
  */
-var hasPath = _curry2(function hasPath(path: unknown, obj: unknown): boolean {
+const hasPath = _curry2(function hasPath(path: unknown, obj: unknown): boolean {
   var _path = path as PropertyKey[];
   if (_path.length === 0 || isNil(obj)) {
     return false;
