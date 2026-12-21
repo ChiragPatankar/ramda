@@ -1,6 +1,11 @@
 import _curry3 from './internal/_curry3.js';
 import curryN from './curryN.js';
 
+type AnyFn = {
+  readonly length: number;
+  apply(thisArg: unknown, args: ArrayLike<unknown>): unknown;
+};
+
 
 /**
  * Creates a function that will process either the `onTrue` or the `onFalse`
@@ -29,9 +34,12 @@ import curryN from './curryN.js';
  *      incCount({ count: 1 }); //=> { count: 2 }
  *      incCount({});           //=> { count: 1 }
  */
-var ifElse = _curry3(function ifElse(condition, onTrue, onFalse) {
+var ifElse = _curry3(function ifElse(c: unknown, t: unknown, f: unknown) {
+  const condition = c as AnyFn;
+  const onTrue = t as AnyFn;
+  const onFalse = f as AnyFn;
   return curryN(Math.max(condition.length, onTrue.length, onFalse.length),
-    function _ifElse() {
+    function _ifElse(this: unknown) {
       return condition.apply(this, arguments) ? onTrue.apply(this, arguments) : onFalse.apply(this, arguments);
     }
   );
