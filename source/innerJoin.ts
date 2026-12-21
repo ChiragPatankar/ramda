@@ -38,7 +38,7 @@ import _filter from './internal/_filter.js';
  *      );
  *      //=> [{id: 456, name: 'Stephen Stills'}, {id: 177, name: 'Neil Young'}]
  */
-var innerJoin = _curry3(function innerJoin(pred: (a: unknown, b: unknown) => boolean, xs: ArrayLike<unknown>, ys: ArrayLike<unknown>): unknown[] {
+const innerJoin = _curry3(function innerJoin(pred: (a: unknown, b: unknown) => boolean, xs: ArrayLike<unknown>, ys: ArrayLike<unknown>): unknown[] {
   return _filter(function(x: unknown) { return _includesWith(pred, x, ys); }, xs);
 } as (a: unknown, b: unknown, c: unknown) => unknown) as unknown as {
   <A, B>(pred: (a: A, b: B) => boolean, xs: ArrayLike<A>, ys: ArrayLike<B>): A[];
