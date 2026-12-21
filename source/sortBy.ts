@@ -36,7 +36,7 @@ import _curry2 from './internal/_curry2.js';
  */
 type Ord = number | string | bigint | boolean | Date;
 
-var sortBy = _curry2(function sortBy(fn: (x: unknown) => Ord, list: ArrayLike<unknown>): unknown[] {
+const sortBy = _curry2(function sortBy(fn: (x: unknown) => Ord, list: ArrayLike<unknown>): unknown[] {
   return Array.prototype.slice.call(list, 0).sort(function(a: unknown, b: unknown): number {
     var aa = fn(a);
     var bb = fn(b);
