@@ -21,8 +21,10 @@ import _curry2 from './internal/_curry2.js';
  *      const isUpperCase = (val, key) => key.toUpperCase() === key;
  *      R.pickBy(isUpperCase, {a: 1, b: 2, A: 3, B: 4}); //=> {A: 3, B: 4}
  */
-var pickBy = _curry2(function pickBy(test, obj) {
-  var result = {};
+var pickBy = _curry2(function pickBy(testArg, objArg) {
+  var test = testArg as (value: unknown, key: string, obj: Record<string, unknown>) => boolean;
+  var obj = objArg as Record<string, unknown>;
+  var result: Record<string, unknown> = {};
   for (var prop in obj) {
     if (test(obj[prop], prop, obj)) {
       result[prop] = obj[prop];
