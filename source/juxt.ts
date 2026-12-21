@@ -19,7 +19,7 @@ import converge from './converge.js';
  *      getRange(3, 4, 9, -3); //=> [-3, 9]
  * @symb R.juxt([f, g, h])(a, b) = [f(a, b), g(a, b), h(a, b)]
  */
-var juxt = _curry1(function juxt(fns) {
-  return converge(function() { return Array.prototype.slice.call(arguments, 0); }, fns);
+var juxt = _curry1(function juxt(fns: Array<(...args: unknown[]) => unknown>) {
+  return converge(function(): unknown[] { return Array.prototype.slice.call(arguments, 0); }, fns);
 });
 export default juxt;
