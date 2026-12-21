@@ -24,7 +24,7 @@ type Ord = number | string | bigint | Date;
  *      R.lte('a', 'z'); //=> true
  *      R.lte('z', 'a'); //=> false
  */
-var lte = _curry2(function lte(a: unknown, b: unknown): boolean { return (a as Ord) <= (b as Ord); }) as {
+const lte = _curry2(function lte(a: unknown, b: unknown): boolean { return (a as Ord) <= (b as Ord); }) as {
   (a: Ord, b: Ord): boolean;
   (a: Ord): (b: Ord) => boolean;
 };
