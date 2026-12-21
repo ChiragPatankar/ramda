@@ -32,7 +32,7 @@ import _prop from './internal/_prop.js';
  */
 type Obj = Record<PropertyKey, unknown> | ArrayLike<unknown> | null | undefined;
 
-var assocPath = _curry3(function assocPath(_path: unknown, _val: unknown, _obj: unknown): unknown {
+const assocPath = _curry3(function assocPath(_path: unknown, _val: unknown, _obj: unknown): unknown {
   var path = _path as ArrayLike<string | number>;
   var val = _val;
   var obj = _obj as Obj;
