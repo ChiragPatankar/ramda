@@ -1,7 +1,7 @@
 import _has from './_has.js';
 
 // Based on https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Object/assign
-function _objectAssign(target) {
+function _objectAssign(target: unknown): object {
   if (target == null) {
     throw new TypeError('Cannot convert undefined or null to object');
   }
