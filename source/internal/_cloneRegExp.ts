@@ -1,4 +1,4 @@
-export default function _cloneRegExp(pattern) {
+export default function _cloneRegExp(pattern: RegExp): RegExp {
   return new RegExp(pattern.source, (pattern.flags ?  pattern.flags : (pattern.global     ? 'g' : '') +
                                                                       (pattern.ignoreCase ? 'i' : '') +
                                                                       (pattern.multiline  ? 'm' : '') +
