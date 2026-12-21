@@ -25,5 +25,5 @@ import assocPath from './assocPath.js';
  *      R.assoc(4, 3, [1, 2]); //=> [1, 2, undefined, undefined, 3]
  *      R.assoc(-1, 3, [1, 2]); //=> [1, 3]
  */
-var assoc = _curry3(function assoc(prop: unknown, val: unknown, obj: unknown): unknown { return assocPath([prop], val, obj); });
+const assoc = _curry3(function assoc(prop: unknown, val: unknown, obj: unknown): unknown { return assocPath([prop], val, obj); });
 export default assoc;
