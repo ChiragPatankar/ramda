@@ -25,7 +25,7 @@ import eqBy from './eqBy.js';
  *
  *     R.dropRepeatsBy(Math.abs, [1, -1, -1, 2, 3, -4, 4, 2, 2]); //=> [1, 2, 3, -4, 2]
  */
-var dropRepeatsBy = _curry2(function(fn: unknown, list: unknown) {
+const dropRepeatsBy = _curry2(function(fn: unknown, list: unknown) {
   return _dispatchable([], function() {
     return _xdropRepeatsWith(eqBy(fn) as (a: unknown, b: unknown) => boolean);
   }, (dropRepeatsWith as (pred: unknown) => (list: unknown) => unknown[])(eqBy(fn)))(list);
