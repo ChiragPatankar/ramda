@@ -53,13 +53,13 @@ import _xwrap from './internal/_xwrap.js';
  *      //=> {"A": ["Dora"], "B": ["Abby", "Curt"], "F": ["Bart"]}
  */
 var reduceBy = _curryN(4, [], _dispatchable([], _xreduceBy,
-  function reduceBy(valueFn, valueAcc, keyFn, list) {
-    var xf = _xwrap(function(acc, elt) {
+  function reduceBy(valueFn: (acc: unknown, elt: unknown) => unknown, valueAcc: unknown, keyFn: (elt: unknown) => string, list: unknown): unknown {
+    var xf = _xwrap(function(acc: Record<string, unknown>, elt: unknown) {
       var key = keyFn(elt);
       var value = valueFn(_has(key, acc) ? acc[key] : _clone(valueAcc, false), elt);
 
-      if (value && value['@@transducer/reduced']) {
-        return _reduced(acc);
+      if (value && (value as Record<string, unknown>)['@@transducer/reduced']) {
+        return _reduced(acc) as unknown as Record<string, unknown>;
       }
 
       acc[key] = value;
