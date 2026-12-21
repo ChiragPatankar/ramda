@@ -2,6 +2,8 @@ import _curry2 from './internal/_curry2.js';
 import curry from './curry.js';
 import nAry from './nAry.js';
 
+type Ctor = new (...args: unknown[]) => unknown;
+
 
 /**
  * Wraps a constructor function inside a curried function that can be called
@@ -38,14 +40,14 @@ import nAry from './nAry.js';
  *      // Add a dollop of Potato Chips
  *      // Add a dollop of Ketchup
  */
-var constructN = _curry2(function constructN(n, Fn) {
+var constructN = _curry2(function constructN(n: number, Fn: Ctor) {
   if (n > 10) {
     throw new Error('Constructor with greater than ten arguments');
   }
   if (n === 0) {
     return function() { return new Fn(); };
   }
-  return curry(nAry(n, function($0, $1, $2, $3, $4, $5, $6, $7, $8, $9) {
+  return curry(nAry(n, function($0: unknown, $1: unknown, $2: unknown, $3: unknown, $4: unknown, $5: unknown, $6: unknown, $7: unknown, $8: unknown, $9: unknown) {
     switch (n) {
       case  1: return new Fn($0);
       case  2: return new Fn($0, $1);
@@ -59,5 +61,5 @@ var constructN = _curry2(function constructN(n, Fn) {
       case 10: return new Fn($0, $1, $2, $3, $4, $5, $6, $7, $8, $9);
     }
   }));
-});
+} as (a: unknown, b: unknown) => unknown);
 export default constructN;
