@@ -27,7 +27,7 @@ import _xfind from './internal/_xfind.js';
  *      R.find(R.propEq(2, 'a'))(xs); //=> {a: 2}
  *      R.find(R.propEq(4, 'a'))(xs); //=> undefined
  */
-var find = _curry2(_dispatchable(['find'], _xfind, function find(fn, list) {
+var find = _curry2(_dispatchable(['find'], _xfind, function find<T>(fn: (a: T) => unknown, list: ArrayLike<T>): T | undefined {
   var idx = 0;
   var len = list.length;
   while (idx < len) {
@@ -36,5 +36,8 @@ var find = _curry2(_dispatchable(['find'], _xfind, function find(fn, list) {
     }
     idx += 1;
   }
-}));
+})) as {
+  <T>(fn: (a: T) => unknown, list: ArrayLike<T>): T | undefined;
+  <T>(fn: (a: T) => unknown): (list: ArrayLike<T>) => T | undefined;
+};
 export default find;
