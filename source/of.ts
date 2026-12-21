@@ -30,7 +30,7 @@ interface OfConstructor {
   of?: (val: unknown) => unknown;
 }
 
-var of = _curry2(function of(Ctor: unknown, val: unknown): unknown {
+const of = _curry2(function of(Ctor: unknown, val: unknown): unknown {
   const C = Ctor as OfConstructor;
   return (
     typeof C['fantasy-land/of'] === 'function'
