@@ -24,7 +24,7 @@ import drop from './drop.js';
  *      R.takeLast(4, ['foo', 'bar', 'baz']); //=> ['foo', 'bar', 'baz']
  *      R.takeLast(3, 'ramda');               //=> 'mda'
  */
-var takeLast = _curry2(function takeLast(n: unknown, xs: unknown) {
+const takeLast = _curry2(function takeLast(n: unknown, xs: unknown) {
   return drop((n as number) >= 0 ? (xs as ArrayLike<unknown>).length - (n as number) : 0, xs);
 });
 export default takeLast;
