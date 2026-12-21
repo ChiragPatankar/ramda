@@ -13,17 +13,17 @@ import _isInteger from './_isInteger.js';
  * @param {Object|Array} obj The object to clone
  * @return {Object|Array} A new object equivalent to the original except for the changed property.
  */
-export default function _assoc(prop, val, obj) {
+export default function _assoc<T>(prop: string | number, val: T, obj: any): any {
   if (_isInteger(prop) && _isArray(obj)) {
-    var _idx = prop < 0 ? obj.length + prop : prop;
+    var _idx: number = (prop as number) < 0 ? obj.length + (prop as number) : (prop as number);
 
-    var arr = [].concat(obj);
+    var arr: unknown[] = ([] as unknown[]).concat(obj);
     arr[_idx] = val;
     return arr;
 
   }
 
-  var result = {};
+  var result: Record<string | number, unknown> = {};
   for (var p in obj) {
     result[p] = obj[p];
   }
