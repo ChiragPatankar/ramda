@@ -1,6 +1,7 @@
 import _curry2 from './internal/_curry2.js';
 import curryN from './curryN.js';
 
+type AnyFn = (...args: unknown[]) => unknown;
 
 /**
  * Returns a function of arity `n` from a (manually) curried function.
@@ -24,19 +25,22 @@ import curryN from './curryN.js';
  *      const uncurriedAddFour = R.uncurryN(4, addFour);
  *      uncurriedAddFour(1, 2, 3, 4); //=> 10
  */
-var uncurryN = _curry2(function uncurryN(depth, fn) {
-  return curryN(depth, function() {
+var uncurryN = _curry2((function uncurryN(depth: number, fn: AnyFn) {
+  return curryN(depth, function(this: unknown) {
     var currentDepth = 1;
-    var value = fn;
+    var value: unknown = fn;
     var idx = 0;
-    var endIdx;
+    var endIdx: number;
     while (currentDepth <= depth && typeof value === 'function') {
       endIdx = currentDepth === depth ? arguments.length : idx + value.length;
-      value = value.apply(this, Array.prototype.slice.call(arguments, idx, endIdx));
+      value = (value as AnyFn).apply(this, Array.prototype.slice.call(arguments, idx, endIdx));
       currentDepth += 1;
       idx = endIdx;
     }
     return value;
   });
-});
+} as (a: unknown, b: unknown) => unknown)) as (
+  depth: number,
+  fn: AnyFn
+) => AnyFn;
 export default uncurryN;
