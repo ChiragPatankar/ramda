@@ -56,7 +56,7 @@ interface Transformer {
 }
 type Step = (acc: unknown, value: unknown) => unknown;
 
-var transduce = curryN(4, function transduce(
+const transduce = curryN(4, function transduce(
   xf: unknown,
   fn: unknown,
   acc: unknown,
