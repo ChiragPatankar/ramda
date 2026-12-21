@@ -30,15 +30,20 @@ import _prop from './internal/_prop.js';
  *      R.assocPath(['a', 1, 'c'], 42, {a: []}); // => {a: [undefined, {c: 42}]}
  *      R.assocPath(['a', -1], 42, {a: [1, 2]}); // => {a: [1, 42]}
  */
-var assocPath = _curry3(function assocPath(path, val, obj) {
+type Obj = Record<PropertyKey, unknown> | ArrayLike<unknown> | null | undefined;
+
+var assocPath = _curry3(function assocPath(_path: unknown, _val: unknown, _obj: unknown): unknown {
+  var path = _path as ArrayLike<string | number>;
+  var val = _val;
+  var obj = _obj as Obj;
   if (path.length === 0) {
     return val;
   }
   var idx = path[0];
   if (path.length > 1) {
-    var nextObj = _prop(idx, obj);
+    var nextObj = _prop(idx, obj) as Obj;
     if (isNil(nextObj) || typeof nextObj !== 'object') {
-      nextObj = _isInteger(path[1]) ? [] : {};
+      nextObj = _isInteger(path[1] as number) ? [] : {};
     }
     val = assocPath(Array.prototype.slice.call(path, 1), val, nextObj);
   }
