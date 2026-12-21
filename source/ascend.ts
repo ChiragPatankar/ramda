@@ -26,9 +26,9 @@ import _curry3 from './internal/_curry3.js';
  *      const peopleByYoungestFirst = R.sort(byAge, people);
  *      //=> [{ name: 'Mikhail', age: 62 },{ name: 'Emma', age: 70 }, { name: 'Peter', age: 78 }]
  */
-var ascend = _curry3(function ascend(fn: (x: unknown) => number | string | bigint, a: unknown, b: unknown): number {
-  var aa = fn(a);
-  var bb = fn(b);
+const ascend = _curry3(function ascend(fn: (x: unknown) => number | string | bigint, a: unknown, b: unknown): number {
+  const aa = fn(a);
+  const bb = fn(b);
   return aa < bb ? -1 : aa > bb ? 1 : 0;
 } as (a: unknown, b: unknown, c: unknown) => unknown) as unknown as {
   <T>(fn: (x: T) => unknown, a: T, b: T): number;
