@@ -21,5 +21,8 @@ import invoker from './invoker.js';
  *
  *      R.split('.', 'a.b.c.xyz.d'); //=> ['a', 'b', 'c', 'xyz', 'd']
  */
-var split = invoker(1, 'split');
+var split: {
+  (sep: string | RegExp, str: string): string[];
+  (sep: string | RegExp): (str: string) => string[];
+} = invoker(1, 'split') as typeof split;
 export default split;
