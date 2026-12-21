@@ -12,7 +12,7 @@
  *      _isTypedArray(null); //=> false
  *      _isTypedArray({}); //=> false
  */
-export default function _isTypedArray(val) {
+export default function _isTypedArray(val: unknown): boolean {
   var type = Object.prototype.toString.call(val);
   return type === '[object Uint8ClampedArray]' ||
     type === '[object Int8Array]' || type === '[object Uint8Array]' ||
