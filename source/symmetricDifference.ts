@@ -21,7 +21,7 @@ import difference from './difference.js';
  *      R.symmetricDifference([1,2,3,4], [7,6,5,4,3]); //=> [1,2,7,6,5]
  *      R.symmetricDifference([7,6,5,4,3], [1,2,3,4]); //=> [7,6,5,1,2]
  */
-var symmetricDifference = _curry2(function symmetricDifference(list1: ArrayLike<unknown>, list2: ArrayLike<unknown>): unknown {
+const symmetricDifference = _curry2(function symmetricDifference(list1: ArrayLike<unknown>, list2: ArrayLike<unknown>): unknown {
   return concat(difference(list1, list2) as unknown[], difference(list2, list1) as unknown[]);
 } as (a: unknown, b: unknown) => unknown);
 export default symmetricDifference;
