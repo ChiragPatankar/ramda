@@ -21,5 +21,12 @@ import uniq from './uniq.js';
  *
  *      R.union([1, 2, 3], [2, 3, 4]); //=> [1, 2, 3, 4]
  */
-var union = _curry2(compose(uniq, _concat));
+var union = _curry2(
+  (compose as unknown as (
+    ...fns: Array<(...args: never[]) => unknown>
+  ) => (a: unknown, b: unknown) => unknown)(uniq, _concat)
+) as {
+  <T>(as: readonly T[], bs: readonly T[]): T[];
+  <T>(as: readonly T[]): (bs: readonly T[]) => T[];
+};
 export default union;
