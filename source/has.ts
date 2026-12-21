@@ -26,7 +26,7 @@ import hasPath from './hasPath.js';
  *      pointHas('y');  //=> true
  *      pointHas('z');  //=> false
  */
-var has = _curry2(function has(prop: unknown, obj: unknown): boolean {
+const has = _curry2(function has(prop: unknown, obj: unknown): boolean {
   return hasPath([prop as string], obj as object);
 }) as {
   (prop: string, obj: unknown): boolean;
