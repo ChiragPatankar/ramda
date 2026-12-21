@@ -27,7 +27,7 @@ import _curry3 from './internal/_curry3.js';
  *      R.differenceWith(R.equals, [1, 2, 3, 3, 3], []); //=> [1, 2, 3]
  *      R.differenceWith(R.equals, [1, 2, 3, 3, 3], [1]); //=> [2, 3]
  */
-var differenceWith = _curry3(function differenceWith(pred: (a: unknown, b: unknown) => boolean, first: ArrayLike<unknown>, second: ArrayLike<unknown>): unknown[] {
+const differenceWith = _curry3(function differenceWith(pred: (a: unknown, b: unknown) => boolean, first: ArrayLike<unknown>, second: ArrayLike<unknown>): unknown[] {
   var out: unknown[] = [];
   var idx = 0;
   var firstLen = first.length;
