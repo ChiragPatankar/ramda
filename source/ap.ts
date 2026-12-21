@@ -33,7 +33,7 @@ type ApplyF = ((x: unknown) => (y: unknown) => unknown) & ArrayLike<unknown> & {
  *      R.ap(R.concat, R.toUpper)('Ramda') //=> 'RamdaRAMDA'
  * @symb R.ap([f, g], [a, b]) = [f(a), f(b), g(a), g(b)]
  */
-var ap = _curry2(function ap(applyF: ApplyF, applyX: ApplyX) {
+const ap = _curry2(function ap(applyF: ApplyF, applyX: ApplyX) {
   return (
     typeof applyX['fantasy-land/ap'] === 'function'
       ? applyX['fantasy-land/ap'](applyF)
