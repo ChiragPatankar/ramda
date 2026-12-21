@@ -22,9 +22,14 @@ import _isArray from './internal/_isArray.js';
  *      R.indexOf(3, [1,2,3,4]); //=> 2
  *      R.indexOf(10, [1,2,3,4]); //=> -1
  */
-var indexOf = _curry2(function indexOf(target, xs) {
+type IndexOf = {
+  <T>(target: T, xs: readonly T[]): number;
+  <T>(target: T): (xs: readonly T[]) => number;
+};
+
+var indexOf = _curry2(function indexOf<T>(target: T, xs: readonly T[]): number {
   return typeof xs.indexOf === 'function' && !_isArray(xs) ?
     xs.indexOf(target) :
     _indexOf(xs, target, 0);
-});
+} as (a: unknown, b: unknown) => unknown) as IndexOf;
 export default indexOf;
