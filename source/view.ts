@@ -9,7 +9,7 @@ interface ConstFunctor {
 
 type LensFn = (f: (x: unknown) => ConstFunctor) => (x: unknown) => ConstFunctor;
 
-var Const = function(x: unknown): ConstFunctor {
+const Const = function(x: unknown): ConstFunctor {
   return {value: x, 'fantasy-land/map': function(this: ConstFunctor) { return this; }};
 };
 
@@ -34,7 +34,7 @@ var Const = function(x: unknown): ConstFunctor {
  *      R.view(xLens, {x: 1, y: 2});  //=> 1
  *      R.view(xLens, {x: 4, y: 2});  //=> 4
  */
-var view = _curry2(function view(lens: unknown, x: unknown): unknown {
+const view = _curry2(function view(lens: unknown, x: unknown): unknown {
   // Using `Const` effectively ignores the setter function of the `lens`,
   // leaving the value returned by the getter function unmodified.
   return (lens as LensFn)(Const)(x).value;
