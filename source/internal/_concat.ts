@@ -9,13 +9,16 @@
  *
  *      _concat([4, 5, 6], [1, 2, 3]); //=> [4, 5, 6, 1, 2, 3]
  */
-export default function _concat(set1, set2) {
+export default function _concat<T, U = T>(
+  set1?: ArrayLike<T> | null,
+  set2?: ArrayLike<U> | null
+): Array<T | U> {
   set1 = set1 || [];
   set2 = set2 || [];
-  var idx;
+  var idx: number;
   var len1 = set1.length;
   var len2 = set2.length;
-  var result = [];
+  var result: Array<T | U> = [];
 
   idx = 0;
   while (idx < len1) {
