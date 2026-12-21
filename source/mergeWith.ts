@@ -25,9 +25,10 @@ import mergeWithKey from './mergeWithKey.js';
  *                  { b: true, values: [15, 35] });
  *      //=> { a: true, b: true, values: [10, 20, 15, 35] }
  */
-var mergeWith = _curry3(function mergeWith(fn, l, r) {
-  return mergeWithKey(function(_, _l, _r) {
-    return fn(_l, _r);
+var mergeWith = _curry3(function mergeWith(fn: unknown, l: unknown, r: unknown): unknown {
+  var f = fn as (l: unknown, r: unknown) => unknown;
+  return mergeWithKey(function(_: string, _l: unknown, _r: unknown): unknown {
+    return f(_l, _r);
   }, l, r);
 });
 export default mergeWith;
