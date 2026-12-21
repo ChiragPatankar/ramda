@@ -31,7 +31,7 @@ type UnaryFn = (x: unknown) => unknown;
  *      truncate('12345');         //=> '12345'
  *      truncate('0123456789ABC'); //=> '0123456789…'
  */
-var when = _curry3(function when(pred: unknown, whenTrueFn: unknown, x: unknown) {
+const when = _curry3(function when(pred: unknown, whenTrueFn: unknown, x: unknown) {
   return (pred as UnaryFn)(x) ? (whenTrueFn as UnaryFn)(x) : x;
 });
 export default when;
