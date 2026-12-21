@@ -34,7 +34,7 @@ XScan.prototype[tStep] = function(this: XScanInstance, result: unknown, input: u
   return this.xf[tStep](result, this.acc);
 };
 
-var _xscan = _curry3(function _xscan(reducer: unknown, acc: unknown, xf: unknown): XScanInstance {
+const _xscan = _curry3(function _xscan(reducer: unknown, acc: unknown, xf: unknown): XScanInstance {
   return new (XScan as unknown as new (reducer: Reducer, acc: unknown, xf: Transformer) => XScanInstance)(reducer as Reducer, acc, xf as Transformer);
 });
 export default _xscan;
