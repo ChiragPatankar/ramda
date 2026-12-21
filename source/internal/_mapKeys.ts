@@ -1,6 +1,6 @@
 import _rebuild from './_rebuild.js';
 
-var mapKeys = function mapKeys<T extends object, K extends PropertyKey>(
+const mapKeys = function mapKeys<T extends object, K extends PropertyKey>(
   fn: (key: string) => K,
   obj: T
 ): Record<PropertyKey, T[keyof T]> {
