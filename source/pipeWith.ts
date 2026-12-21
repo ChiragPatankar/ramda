@@ -5,6 +5,7 @@ import _reduce from './internal/_reduce.js';
 import tail from './tail.js';
 import identity from './identity.js';
 
+type Fn = (...args: unknown[]) => unknown;
 
 /**
  * Performs left-to-right function composition using transforming function. The first function may have
@@ -30,22 +31,25 @@ import identity from './identity.js';
  *      pipeWhileNotNil([R.prop('age'), R.inc ])({}) //=> undefined
  * @symb R.pipeWith(f)([g, h, i])(...args) = f(i, f(h, g(...args)))
  */
-var pipeWith = _curry2(function pipeWith(xf, list) {
+var pipeWith = _curry2(function pipeWith(
+  xf: (this: unknown, f: Fn, res: unknown) => unknown,
+  list: Fn[]
+) {
   if (list.length <= 0) {
     return identity;
   }
 
-  var headList = head(list);
+  var headList = head(list) as Function;
   var tailList = tail(list);
 
-  return _arity(headList.length, function() {
+  return _arity(headList.length, function(this: unknown) {
     return _reduce(
-      function(result, f) {
+      function(this: unknown, result: unknown, f: Fn) {
         return xf.call(this, f, result);
       },
       headList.apply(this, arguments),
       tailList
     );
   });
-});
+} as (a: unknown, b: unknown) => unknown);
 export default pipeWith;
