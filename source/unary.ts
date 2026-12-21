@@ -1,6 +1,8 @@
 import _curry1 from './internal/_curry1.js';
 import nAry from './nAry.js';
 
+type AnyFn = (this: unknown, ...args: unknown[]) => unknown;
+
 
 /**
  * Wraps a function of any arity (including nullary) in a function that accepts
@@ -30,7 +32,7 @@ import nAry from './nAry.js';
  *      takesOneArg(1, 2); //=> [1, undefined]
  * @symb R.unary(f)(a, b, c) = f(a)
  */
-var unary = _curry1(function unary(fn) {
+var unary = _curry1(function unary(fn: AnyFn) {
   return nAry(1, fn);
 });
 export default unary;
