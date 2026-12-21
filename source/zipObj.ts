@@ -18,7 +18,7 @@ import _curry2 from './internal/_curry2.js';
  *
  *      R.zipObj(['a', 'b', 'c'], [1, 2, 3]); //=> {a: 1, b: 2, c: 3}
  */
-var zipObj = _curry2(function zipObj(keysArg: unknown, valuesArg: unknown): Record<string, unknown> {
+const zipObj = _curry2(function zipObj(keysArg: unknown, valuesArg: unknown): Record<string, unknown> {
   var keys = keysArg as ArrayLike<string>;
   var values = valuesArg as ArrayLike<unknown>;
   var idx = 0;
