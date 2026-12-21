@@ -49,7 +49,7 @@ import curryN from './curryN.js';
  *      const h = R.curry((a, b, c = 2) => a + b + c);
  *      h(1)(2)(7); //=> Error! (`3` is not a function!)
  */
-var curry = _curry1(function curry(fn) {
+var curry = _curry1(function curry(fn: (...args: unknown[]) => unknown) {
   return curryN(fn.length, fn);
-});
+}) as (fn: (...args: unknown[]) => unknown) => (...args: unknown[]) => unknown;
 export default curry;
