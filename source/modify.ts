@@ -24,5 +24,12 @@ import modifyPath from './modifyPath.js';
  *      R.modify('age', R.add(1), person); //=> {name: 'James', age: 21, pets: ['dog', 'cat']}
  *      R.modify('pets', R.append('turtle'), person); //=> {name: 'James', age: 20, pets: ['dog', 'cat', 'turtle']}
  */
-var modify = _curry3(function modify(prop, fn, object) { return modifyPath([prop], fn, object); });
+var modify = _curry3(function modify(prop: string | number, fn: (v: unknown) => unknown, object: unknown): unknown { return modifyPath([prop], fn, object); } as (a: unknown, b: unknown, c: unknown) => unknown) as unknown as {
+  <K extends string | number, V, T extends Record<K, V>>(prop: K, fn: (v: V) => V, object: T): T;
+  <K extends string | number, V>(prop: K, fn: (v: V) => V): <T extends Record<K, V>>(object: T) => T;
+  <K extends string | number>(prop: K): {
+    <V, T extends Record<K, V>>(fn: (v: V) => V, object: T): T;
+    <V>(fn: (v: V) => V): <T extends Record<K, V>>(object: T) => T;
+  };
+};
 export default modify;
