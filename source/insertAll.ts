@@ -19,7 +19,7 @@ import _curry3 from './internal/_curry3.js';
  *
  *      R.insertAll(2, ['x','y','z'], [1,2,3,4]); //=> [1,2,'x','y','z',3,4]
  */
-var insertAll = _curry3(function insertAll(idx: unknown, elts: unknown, list: unknown): unknown[] {
+const insertAll = _curry3(function insertAll(idx: unknown, elts: unknown, list: unknown): unknown[] {
   const arr = list as ArrayLike<unknown>;
   idx = (idx as number) < arr.length && (idx as number) >= 0 ? idx : arr.length;
   return ([] as unknown[]).concat(
