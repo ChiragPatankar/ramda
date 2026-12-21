@@ -30,7 +30,7 @@ import _curry1 from './internal/_curry1.js';
  *      R.type(undefined); //=> "Undefined"
  *      R.type(BigInt(123)); //=> "BigInt"
  */
-var type = _curry1(function type(val: unknown): string {
+const type = _curry1(function type(val: unknown): string {
   return val === null
     ? 'Null'
     : val === undefined
