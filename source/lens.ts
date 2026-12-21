@@ -25,7 +25,7 @@ import map from './map.js';
  *      R.set(xLens, 4, {x: 1, y: 2});          //=> {x: 4, y: 2}
  *      R.over(xLens, R.negate, {x: 1, y: 2});  //=> {x: -1, y: 2}
  */
-var lens = _curry2(function lens(getter: unknown, setter: unknown) {
+const lens = _curry2(function lens(getter: unknown, setter: unknown) {
   return function(toFunctorFn: (focus: unknown) => unknown) {
     return function(target: unknown) {
       return map(
