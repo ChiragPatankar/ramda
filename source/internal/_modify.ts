@@ -13,16 +13,20 @@ import _isInteger from './_isInteger.js';
  * @param {Object|Array} obj The object to clone
  * @return {Object|Array} A new object equivalent to the original except for the changed property.
  */
-export default function _modify(prop, fn, obj) {
-  if (_isInteger(prop) && _isArray(obj)) {
-    var arr = [].concat(obj);
+export default function _modify(
+  prop: string | number,
+  fn: (value: unknown) => unknown,
+  obj: unknown[] | Record<string, unknown>
+): unknown[] | Record<string, unknown> {
+  if (typeof prop === 'number' && _isInteger(prop) && _isArray(obj)) {
+    var arr: unknown[] = ([] as unknown[]).concat(obj);
     arr[prop] = fn(arr[prop]);
     return arr;
   }
 
-  var result = {};
+  var result: Record<string, unknown> = {};
   for (var p in obj) {
-    result[p] = obj[p];
+    result[p] = (obj as Record<string, unknown>)[p];
   }
   result[prop] = fn(result[prop]);
   return result;
