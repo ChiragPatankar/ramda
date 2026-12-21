@@ -21,7 +21,7 @@ import _curry2 from './internal/_curry2.js';
  *      R.or(false, true); //=> true
  *      R.or(false, false); //=> false
  */
-var or = _curry2(function or(a: unknown, b: unknown): unknown {
+const or = _curry2(function or(a: unknown, b: unknown): unknown {
   return a || b;
 }) as {
   <A, B>(a: A, b: B): A | B;
