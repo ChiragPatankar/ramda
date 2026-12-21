@@ -38,5 +38,5 @@ import _toString from './internal/_toString.js';
  *      R.toString({foo: 1, bar: 2, baz: 3}); //=> '{"bar": 2, "baz": 3, "foo": 1}'
  *      R.toString(new Date('2001-02-03T04:05:06Z')); //=> 'new Date("2001-02-03T04:05:06.000Z")'
  */
-var toString = _curry1(function toString(val: unknown): string { return _toString(val, []); });
+const toString = _curry1(function toString(val: unknown): string { return _toString(val, []); });
 export default toString;
