@@ -25,8 +25,8 @@ import _curry1 from './internal/_curry1.js';
  *      R.unapply(JSON.stringify)(1, 2, 3); //=> '[1,2,3]'
  * @symb R.unapply(f)(a, b) = f([a, b])
  */
-var unapply = _curry1(function unapply(fn) {
-  return function() {
+var unapply = _curry1(function unapply<R>(fn: (args: unknown[]) => R) {
+  return function(): R {
     return fn(Array.prototype.slice.call(arguments, 0));
   };
 });
