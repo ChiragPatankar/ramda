@@ -23,7 +23,7 @@ import _xtap from './internal/_xtap.js';
  *      // logs 'x is 100'
  * @symb R.tap(f, a) = (f(a), a)
  */
-var tap = _curry2(_dispatchable([], _xtap, function tap<T>(fn: (x: T) => unknown, x: T): T {
+const tap = _curry2(_dispatchable([], _xtap, function tap<T>(fn: (x: T) => unknown, x: T): T {
   fn(x);
   return x;
 }));
