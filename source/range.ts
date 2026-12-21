@@ -19,7 +19,7 @@ import _isNumber from './internal/_isNumber.js';
  *      R.range(1, 5.5);  //=> [1, 2, 3, 4, 5]
  *      R.range(1.5, 5.5);  //=> [1.5, 2.5, 3.5, 4.5]
  */
-var range = _curry2(function range(from: unknown, to: unknown): number[] {
+const range = _curry2(function range(from: unknown, to: unknown): number[] {
   if (!(_isNumber(from) && _isNumber(to))) {
     throw new TypeError('Both arguments to range must be numbers');
   }
