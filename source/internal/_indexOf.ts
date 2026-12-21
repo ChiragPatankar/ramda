@@ -1,8 +1,8 @@
 import equals from '../equals.js';
 
 
-export default function _indexOf(list, a, idx) {
-  var inf, item;
+export default function _indexOf(list: ArrayLike<unknown> & Partial<Pick<unknown[], "indexOf">>, a: unknown, idx: number): number {
+  var inf: number, item: unknown;
   // Array.prototype.indexOf doesn't exist below IE9
   if (typeof list.indexOf === 'function') {
     switch (typeof a) {
