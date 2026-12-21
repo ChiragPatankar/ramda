@@ -25,15 +25,15 @@ import keys from './keys.js';
  *      R.invert(raceResultsByFirstName);
  *      //=> { 'alice': ['first', 'third'], 'jake':['second'] }
  */
-var invert = _curry1(function invert(obj) {
-  var props = keys(obj);
+var invert = _curry1(function invert(obj: Record<string, PropertyKey> | ArrayLike<PropertyKey>): Record<string, string[]> {
+  var props: string[] = keys(obj) as string[];
   var len = props.length;
   var idx = 0;
-  var out = {};
+  var out: Record<PropertyKey, string[]> = {};
 
   while (idx < len) {
     var key = props[idx];
-    var val = obj[key];
+    var val = (obj as Record<string, PropertyKey>)[key];
     var list = _has(val, out) ? out[val] : (out[val] = []);
     list[list.length] = key;
     idx += 1;
