@@ -29,9 +29,23 @@ import curry from './curry.js';
  *      R.sort(R.descend(R.identity), unsorted);
  *      // => ['Ørjan', 'Älva', 'Bob', '3', '10', '1']
  */
-var descendNatural = curry(function descendNatural(locales, fn, a, b) {
+var descendNatural = curry(function descendNatural(
+  locales: string | string[],
+  fn: (x: unknown) => string,
+  a: unknown,
+  b: unknown
+): number {
   const aa = fn(a);
   const bb = fn(b);
   return bb.localeCompare(aa, locales, { numeric: true });
-});
+} as (...args: unknown[]) => unknown) as unknown as {
+  <T>(locales: string | string[], fn: (x: T) => string, a: T, b: T): number;
+  <T>(locales: string | string[], fn: (x: T) => string, a: T): (b: T) => number;
+  <T>(locales: string | string[], fn: (x: T) => string): (a: T, b: T) => number;
+  (locales: string | string[]): {
+    <T>(fn: (x: T) => string, a: T, b: T): number;
+    <T>(fn: (x: T) => string, a: T): (b: T) => number;
+    <T>(fn: (x: T) => string): (a: T, b: T) => number;
+  };
+};
 export default descendNatural;
