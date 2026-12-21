@@ -28,12 +28,12 @@ import tail from './tail.js';
  * @symb R.pipe(f, g, h)(a, b) = h(g(f(a, b)))
  * @symb R.pipe(f, g, h)(a)(b) = h(g(f(a)))(b)
  */
-export default function pipe() {
+export default function pipe(): (...args: unknown[]) => unknown {
   if (arguments.length === 0) {
     throw new Error('pipe requires at least one argument');
   }
   return _arity(
     arguments[0].length,
-    reduce(_pipe, arguments[0], tail(arguments))
+    reduce(_pipe, arguments[0], tail(arguments)) as (...args: unknown[]) => unknown
   );
 }
