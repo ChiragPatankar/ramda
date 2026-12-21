@@ -27,9 +27,9 @@ import reverse from './reverse.js';
  * @symb R.compose(f, g, h)(a, b) = f(g(h(a, b)))
  * @symb R.compose(f, g, h)(a)(b) = f(g(h(a)))(b)
  */
-export default function compose() {
+export default function compose(this: unknown): (...args: unknown[]) => unknown {
   if (arguments.length === 0) {
     throw new Error('compose requires at least one argument');
   }
-  return pipe.apply(this, reverse(arguments));
+  return pipe.apply(this, reverse(arguments) as unknown as []);
 }
