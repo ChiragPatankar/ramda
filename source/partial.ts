@@ -30,5 +30,5 @@ import _createPartialApplicator from './internal/_createPartialApplicator.js';
  *      sayHelloToMs('Jane', 'Jones'); //=> 'Hello, Ms. Jane Jones!'
  * @symb R.partial(f, [a, b])(c, d) = f(a, b, c, d)
  */
-var partial = _createPartialApplicator(_concat);
+const partial = _createPartialApplicator(_concat);
 export default partial;
