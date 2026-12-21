@@ -19,11 +19,13 @@ import _curry1 from './internal/_curry1.js';
  *      R.thunkify(R.identity)(42)(); //=> 42
  *      R.thunkify((a, b) => a + b)(25, 17)(); //=> 42
  */
-var thunkify = _curry1(function thunkify(fn) {
+var thunkify = _curry1(function thunkify(
+  fn: (this: unknown, ...args: unknown[]) => unknown
+) {
   return curryN(fn.length, function createThunk() {
     var fnArgs = arguments;
-    return function invokeThunk() {
-      return fn.apply(this, fnArgs);
+    return function invokeThunk(this: unknown) {
+      return fn.apply(this, fnArgs as unknown as unknown[]);
     };
   });
 });
