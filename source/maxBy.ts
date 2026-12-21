@@ -27,8 +27,8 @@ import max from './max.js';
  */
 type Ord = number | string | bigint | Date;
 
-var maxBy = _curry3((function maxBy<T>(f: (x: T) => Ord, a: T, b: T): T {
-  var resultB = f(b);
+const maxBy = _curry3((function maxBy<T>(f: (x: T) => Ord, a: T, b: T): T {
+  const resultB = f(b);
   return max(f(a), resultB) === resultB ? b : a;
 }) as (f: unknown, a: unknown, b: unknown) => unknown) as unknown as {
   <T>(f: (x: T) => Ord, a: T, b: T): T;
