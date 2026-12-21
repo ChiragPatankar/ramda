@@ -21,7 +21,7 @@ import _curry1 from './internal/_curry1.js';
  *      R.mergeAll([{foo:1},{foo:2},{bar:2}]); //=> {foo:2,bar:2}
  * @symb R.mergeAll([{ x: 1 }, { y: 2 }, { z: 3 }]) = { x: 1, y: 2, z: 3 }
  */
-var mergeAll = _curry1(function mergeAll(list: object[]): object {
+const mergeAll = _curry1(function mergeAll(list: object[]): object {
   return _objectAssign.apply(null, ([{}] as object[]).concat(list) as [object, ...object[]]);
 });
 export default mergeAll;
