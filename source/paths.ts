@@ -20,20 +20,26 @@ import _nth from './internal/_nth.js';
  *      R.paths([['a', 'b'], ['p', 0, 'q']], {a: {b: 2}, p: [{q: 3}]}); //=> [2, 3]
  *      R.paths([['a', 'b'], ['p', 'r']], {a: {b: 2}, p: [{q: 3}]}); //=> [2, undefined]
  */
-var paths = _curry2(function paths(pathsArray, obj) {
-  return pathsArray.map(function(paths) {
-    var val = obj;
+type Idx = string | number | symbol;
+type Indexable = Record<Idx, unknown>;
+
+var paths = _curry2(function paths(pathsArray: ReadonlyArray<ReadonlyArray<Idx>>, obj: unknown): Array<unknown> {
+  return pathsArray.map(function(paths): unknown {
+    var val: unknown = obj;
     var idx = 0;
-    var p;
+    var p: Idx;
     while (idx < paths.length) {
       if (val == null) {
         return;
       }
       p = paths[idx];
-      val = _isInteger(p) ? _nth(p, val) : val[p];
+      val = _isInteger(p) ? _nth(p as number, val as ArrayLike<unknown>) : (val as Indexable)[p];
       idx += 1;
     }
     return val;
   });
-});
+} as (pathsArray: unknown, obj: unknown) => unknown) as {
+  (pathsArray: ReadonlyArray<ReadonlyArray<Idx>>): (obj: unknown) => Array<unknown>;
+  (pathsArray: ReadonlyArray<ReadonlyArray<Idx>>, obj: unknown): Array<unknown>;
+};
 export default paths;
