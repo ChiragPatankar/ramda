@@ -19,16 +19,16 @@ import _curry2 from './internal/_curry2.js';
  *      R.xprod([1, 2], ['a', 'b']); //=> [[1, 'a'], [1, 'b'], [2, 'a'], [2, 'b']]
  * @symb R.xprod([a, b], [c, d]) = [[a, c], [a, d], [b, c], [b, d]]
  */
-var xprod = _curry2(function xprod(a, b) { // = xprodWith(prepend); (takes about 3 times as long...)
+var xprod = _curry2(function xprod(a: unknown, b: unknown): unknown[][] { // = xprodWith(prepend); (takes about 3 times as long...)
   var i = 0;
-  var ilen = a.length;
+  var ilen = (a as ArrayLike<unknown>).length;
   var j;
-  var jlen = b.length;
+  var jlen = (b as ArrayLike<unknown>).length;
   var result = Array(ilen * jlen);
   while (i < ilen) {
     j = 0;
     while (j < jlen) {
-      result[(i * jlen) + j] = [a[i], b[j]];
+      result[(i * jlen) + j] = [(a as ArrayLike<unknown>)[i], (b as ArrayLike<unknown>)[j]];
       j += 1;
     }
     i += 1;
