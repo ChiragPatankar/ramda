@@ -21,10 +21,10 @@ import toString from './toString.js';
  *      R.test(/^x/, 'xyz'); //=> true
  *      R.test(/^y/, 'xyz'); //=> false
  */
-var test = _curry2(function test(pattern, str) {
+var test = _curry2(function test(pattern: unknown, str: unknown): boolean {
   if (!_isRegExp(pattern)) {
     throw new TypeError('‘test’ requires a value of type RegExp as its first argument; received ' + toString(pattern));
   }
-  return _cloneRegExp(pattern).test(str);
+  return _cloneRegExp(pattern as RegExp).test(str as string);
 });
 export default test;
