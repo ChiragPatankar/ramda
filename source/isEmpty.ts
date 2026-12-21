@@ -28,13 +28,13 @@ import type from './type.js';
  *      R.isEmpty(new Set())            //=> true
  *      R.isEmpty(new Map())            //=> true
  */
-var isEmpty = _curry1(function isEmpty(x) {
+var isEmpty = _curry1(function isEmpty(x: { length?: number } | null | undefined): boolean {
   if (x == null) {
     return false;
   }
   var emptyValue = empty(x);
   return emptyValue === undefined && type(x) === 'NodeList'
     ? x.length === 0
-    : equals(x, emptyValue);
+    : equals(x, emptyValue) as boolean;
 });
 export default isEmpty;
