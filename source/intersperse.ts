@@ -19,10 +19,10 @@ import _curry2 from './internal/_curry2.js';
  *
  *      R.intersperse('a', ['b', 'n', 'n', 's']); //=> ['b', 'a', 'n', 'a', 'n', 'a', 's']
  */
-var intersperse = _curry2(_checkForMethod('intersperse', function _intersperse(separator, list) {
+var intersperse = _curry2(_checkForMethod('intersperse', function _intersperse<T>(separator: T, list: ArrayLike<T>): T[] {
   var length = list.length;
   if (length === 0) { return []; }
-  var out = Array(length * 2 - 1);
+  var out: T[] = Array(length * 2 - 1);
   var idx = 0;
   while (idx < length) {
     var i = idx * 2;
