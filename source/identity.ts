@@ -21,5 +21,7 @@ import _identity from './internal/_identity.js';
  *      R.identity(obj) === obj; //=> true
  * @symb R.identity(a) = a
  */
-var identity = _curry1(_identity);
+var identity = _curry1(function identity<T>(x: T): T {
+  return _identity(x);
+});
 export default identity;
