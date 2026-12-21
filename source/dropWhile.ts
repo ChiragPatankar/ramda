@@ -32,12 +32,19 @@ import slice from './slice.js';
  *
  *      R.dropWhile(x => x !== 'd' , 'Ramda'); //=> 'da'
  */
-var dropWhile = _curry2(_dispatchable(['dropWhile'], _xdropWhile, function dropWhile(pred, xs) {
+var dropWhile = _curry2(_dispatchable(['dropWhile'], _xdropWhile, function dropWhile<T>(pred: (a: T) => unknown, xs: ArrayLike<T>) {
   var idx = 0;
   var len = xs.length;
   while (idx < len && pred(xs[idx])) {
     idx += 1;
   }
   return slice(idx, Infinity, xs);
-}));
+})) as {
+  <T>(pred: (a: T) => unknown, xs: readonly T[]): T[];
+  (pred: (a: string) => unknown, xs: string): string;
+  <T>(pred: (a: T) => unknown): {
+    (xs: readonly T[]): T[];
+    (xs: string): string;
+  };
+};
 export default dropWhile;
