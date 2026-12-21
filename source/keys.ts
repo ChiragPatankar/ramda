@@ -14,7 +14,7 @@ var hasArgsEnumBug = (function() {
   return arguments.propertyIsEnumerable('length');
 }());
 
-var contains = function contains(list, item) {
+var contains = function contains(list: string[], item: string): boolean {
   var idx = 0;
   while (idx < list.length) {
     if (list[idx] === item) {
@@ -44,15 +44,15 @@ var contains = function contains(list, item) {
  *      R.keys({a: 1, b: 2, c: 3}); //=> ['a', 'b', 'c']
  */
 var keys = typeof Object.keys === 'function' && !hasArgsEnumBug ?
-  _curry1(function keys(obj) {
-    return Object(obj) !== obj ? [] : Object.keys(obj);
+  _curry1(function keys(obj: unknown): string[] {
+    return Object(obj) !== obj ? [] : Object.keys(obj as object);
   }) :
-  _curry1(function keys(obj) {
+  _curry1(function keys(obj: object): string[] {
     if (Object(obj) !== obj) {
       return [];
     }
-    var prop, nIdx;
-    var ks = [];
+    var prop: string, nIdx: number;
+    var ks: string[] = [];
     var checkArgsLength = hasArgsEnumBug && _isArguments(obj);
     for (prop in obj) {
       if (_has(prop, obj) && (!checkArgsLength || prop !== 'length')) {
