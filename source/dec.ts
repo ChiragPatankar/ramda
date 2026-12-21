@@ -16,5 +16,5 @@ import add from './add.js';
  *
  *      R.dec(42); //=> 41
  */
-var dec: (n: number | string) => number = (add as unknown as (a: number) => (b: number | string) => number)(-1);
+const dec: (n: number | string) => number = (add as unknown as (a: number) => (b: number | string) => number)(-1);
 export default dec;
