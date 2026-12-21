@@ -25,7 +25,7 @@ import _xfindIndex from './internal/_xfindIndex.js';
  *      R.findIndex(R.propEq(2, 'a'))(xs); //=> 1
  *      R.findIndex(R.propEq(4, 'a'))(xs); //=> -1
  */
-var findIndex = _curry2(_dispatchable([], _xfindIndex, function findIndex<T>(fn: (a: T) => unknown, list: ArrayLike<T>): number {
+const findIndex = _curry2(_dispatchable([], _xfindIndex, function findIndex<T>(fn: (a: T) => unknown, list: ArrayLike<T>): number {
   var idx = 0;
   var len = list.length;
   while (idx < len) {
