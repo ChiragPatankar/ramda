@@ -17,6 +17,13 @@ function _containsReference(list: unknown[], item: unknown): boolean {
   return false;
 }
 
+function _compareStrings(a: string, b: string): number {
+  if (a < b) {
+    return -1;
+  }
+  return a > b ? 1 : 0;
+}
+
 export default function _toString(x: unknown, seen: unknown[]): string {
   var recur = function recur(y: unknown): string {
     var xs = seen.concat([x]);
@@ -25,7 +32,7 @@ export default function _toString(x: unknown, seen: unknown[]): string {
 
   //  mapPairs :: (Object, [String]) -> [String]
   var mapPairs = function(obj: Record<string, unknown>, keys: string[]): string[] {
-    return _map(function(k: string) { return _quote(k) + ': ' + recur(obj[k]); }, keys.slice().sort());
+    return _map(function(k: string) { return _quote(k) + ': ' + recur(obj[k]); }, keys.slice().sort(_compareStrings));
   };
 
   switch (Object.prototype.toString.call(x)) {
@@ -36,7 +43,7 @@ export default function _toString(x: unknown, seen: unknown[]): string {
     case '[object Boolean]':
       return typeof x === 'object' ? 'new Boolean(' + recur((x as Boolean).valueOf()) + ')' : (x as boolean).toString();
     case '[object Date]':
-      return 'new Date(' + (isNaN((x as Date).valueOf()) ? recur(NaN) : _quote(_toISOString(x as Date))) + ')';
+      return 'new Date(' + (Number.isNaN((x as Date).valueOf()) ? recur(Number.NaN) : _quote(_toISOString(x as Date))) + ')';
     case '[object Map]':
       return 'new Map(' + recur(Array.from(x as Map<unknown, unknown>)) + ')';
     case '[object Null]':
@@ -44,7 +51,7 @@ export default function _toString(x: unknown, seen: unknown[]): string {
     case '[object Number]':
       return typeof x === 'object' ? 'new Number(' + recur((x as Number).valueOf()) + ')' : 1 / (x as number) === -Infinity ? '-0' : (x as number).toString(10);
     case '[object Set]':
-      return 'new Set(' + recur(Array.from(x as Set<unknown>).sort()) + ')';
+      return 'new Set(' + recur(Array.from(x as Set<unknown>).sort(function(a: unknown, b: unknown) { return _compareStrings(`${a as string}`, `${b as string}`); })) + ')';
     case '[object String]':
       return typeof x === 'object' ? 'new String(' + recur((x as String).valueOf()) + ')' : _quote(x as string);
     case '[object Undefined]':
