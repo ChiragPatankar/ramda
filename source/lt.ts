@@ -1,6 +1,8 @@
 import _curry2 from './internal/_curry2.js';
 
 
+type Ord = number | string | bigint | Date;
+
 /**
  * Returns `true` if the first argument is less than the second; `false`
  * otherwise.
@@ -22,5 +24,8 @@ import _curry2 from './internal/_curry2.js';
  *      R.lt('a', 'z'); //=> true
  *      R.lt('z', 'a'); //=> false
  */
-var lt = _curry2(function lt(a, b) { return a < b; });
+var lt = _curry2(function lt(a: unknown, b: unknown): boolean { return (a as Ord) < (b as Ord); }) as {
+  (a: Ord, b: Ord): boolean;
+  (a: Ord): (b: Ord) => boolean;
+};
 export default lt;
