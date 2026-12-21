@@ -22,11 +22,11 @@ import _curry1 from './internal/_curry1.js';
  *      addOneOnce(10); //=> 11
  *      addOneOnce(addOneOnce(50)); //=> 11
  */
-var once = _curry1(function once(fn) {
+var once = _curry1(function once(fn: (this: unknown, ...args: unknown[]) => unknown) {
   var called = false;
-  var result, thrownValue;
+  var result: unknown, thrownValue: unknown;
   var threw = false;
-  return _arity(fn.length, function() {
+  return _arity(fn.length, function(this: unknown) {
     if (called) {
       if (threw) {
         throw thrownValue;
@@ -35,7 +35,7 @@ var once = _curry1(function once(fn) {
     }
     called = true;
     try {
-      result = fn.apply(this, arguments);
+      result = fn.apply(this, arguments as unknown as unknown[]);
     } catch (error) {
       threw = true;
       thrownValue = error;
