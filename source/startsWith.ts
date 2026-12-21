@@ -24,7 +24,7 @@ import take from './take.js';
  *      R.startsWith(['a'], ['a', 'b', 'c'])    //=> true
  *      R.startsWith(['b'], ['a', 'b', 'c'])    //=> false
  */
-var startsWith = _curry2(function(prefix, list) {
-  return equals(take(prefix.length, list), prefix);
+var startsWith = _curry2(function(prefix: unknown, list: unknown) {
+  return equals(take((prefix as ArrayLike<unknown>).length, list), prefix);
 });
 export default startsWith;
