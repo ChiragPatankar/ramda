@@ -23,7 +23,7 @@ import equals from './equals.js';
  *
  *     R.dropRepeats([1, 1, 1, 2, 3, 4, 4, 2, 2]); //=> [1, 2, 3, 4, 2]
  */
-var dropRepeats = _curry1(
+const dropRepeats = _curry1(
   _dispatchable([], function() {
     return _xdropRepeatsWith(equals as (a: unknown, b: unknown) => boolean);
   }, dropRepeatsWith(equals as (a: unknown, b: unknown) => boolean))
