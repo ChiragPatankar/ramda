@@ -24,7 +24,7 @@ import _curry2 from './internal/_curry2.js';
  *      // logs {a: 2}
  * @symb R.bind(f, o)(a, b) = f.call(o, a, b)
  */
-var bind = _curry2(function bind(fnArg: unknown, thisObj: unknown) {
+const bind = _curry2(function bind(fnArg: unknown, thisObj: unknown) {
   const fn = fnArg as (this: unknown, ...args: unknown[]) => unknown;
   return _arity(fn.length, function(this: unknown) {
     return fn.apply(thisObj, arguments as unknown as unknown[]);
