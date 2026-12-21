@@ -22,12 +22,12 @@ import _Set from './internal/_Set.js';
  *      R.difference([7,6,5,4,3], [1,2,3,4]); //=> [7,6,5]
  *      R.difference([{a: 1}, {b: 2}], [{a: 1}, {c: 3}]) //=> [{b: 2}]
  */
-var difference = _curry2(function difference(first, second) {
-  var out = [];
+var difference = _curry2(function difference(first: ArrayLike<unknown>, second: ArrayLike<unknown>): unknown[] {
+  var out: unknown[] = [];
   var idx = 0;
   var firstLen = first.length;
   var secondLen = second.length;
-  var toFilterOut = new _Set();
+  var toFilterOut = new (_Set as unknown as new () => { add(item: unknown): boolean })();
 
   for (var i = 0; i < secondLen; i += 1) {
     toFilterOut.add(second[i]);
@@ -40,5 +40,5 @@ var difference = _curry2(function difference(first, second) {
     idx += 1;
   }
   return out;
-});
+} as (a: unknown, b: unknown) => unknown);
 export default difference;
