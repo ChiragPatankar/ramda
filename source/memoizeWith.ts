@@ -2,6 +2,8 @@ import _arity from './internal/_arity.js';
 import _curry2 from './internal/_curry2.js';
 import _has from './internal/_has.js';
 
+type Fn = (this: unknown, ...args: unknown[]) => unknown;
+
 
 /**
  * Takes a string-returning function `keyGen` and a function `fn` and returns
@@ -41,14 +43,14 @@ import _has from './internal/_has.js';
  *      withAge({birth: 1921, death: 1999});
  *      //=> {birth: 1921, death: 1999, age: 78} (returned from cache)
  */
-var memoizeWith = _curry2(function memoizeWith(keyGen, fn) {
-  var cache = {};
-  return _arity(fn.length, function() {
-    var key = keyGen.apply(this, arguments);
+const memoizeWith = _curry2((function memoizeWith(keyGen: Fn, fn: Fn) {
+  const cache: Record<PropertyKey, unknown> = {};
+  return _arity(fn.length, function(this: unknown) {
+    const key = keyGen.apply(this, arguments as unknown as unknown[]) as PropertyKey;
     if (!_has(key, cache)) {
-      cache[key] = fn.apply(this, arguments);
+      cache[key] = fn.apply(this, arguments as unknown as unknown[]);
     }
     return cache[key];
   });
-});
+} as (a: unknown, b: unknown) => unknown)) as (keyGen: Fn, fn: Fn) => Fn;
 export default memoizeWith;
