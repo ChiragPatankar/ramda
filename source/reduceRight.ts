@@ -50,12 +50,16 @@ import _curry3 from './internal/_curry3.js';
  *
  * @symb R.reduceRight(f, a, [b, c, d]) = f(b, f(c, f(d, a)))
  */
-var reduceRight = _curry3(function reduceRight(fn, acc, list) {
+type Reduced = { '@@transducer/reduced': unknown; '@@transducer/value': unknown };
+
+var reduceRight = _curry3(function reduceRight(fnArg: unknown, acc: unknown, listArg: unknown): unknown {
+  var fn = fnArg as (x: unknown, acc: unknown) => unknown;
+  var list = listArg as ArrayLike<unknown>;
   var idx = list.length - 1;
   while (idx >= 0) {
     acc = fn(list[idx], acc);
-    if (acc && acc['@@transducer/reduced']) {
-      acc = acc['@@transducer/value'];
+    if (acc && (acc as unknown as Reduced)['@@transducer/reduced']) {
+      acc = (acc as unknown as Reduced)['@@transducer/value'];
       break;
     }
     idx -= 1;
