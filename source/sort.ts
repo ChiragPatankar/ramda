@@ -22,7 +22,10 @@ import _curry2 from './internal/_curry2.js';
  *      const diff = function(a, b) { return a - b; };
  *      R.sort(diff, [4,2,7,5]); //=> [2, 4, 5, 7]
  */
-var sort = _curry2(function sort(comparator, list) {
-  return Array.prototype.slice.call(list, 0).sort(comparator);
-});
+var sort = _curry2(function sort(comparator: unknown, list: unknown): unknown[] {
+  return Array.prototype.slice.call(list as ArrayLike<unknown>, 0).sort(comparator as (a: unknown, b: unknown) => number);
+}) as {
+  <T>(comparator: (a: T, b: T) => number): (list: readonly T[]) => T[];
+  <T>(comparator: (a: T, b: T) => number, list: readonly T[]): T[];
+};
 export default sort;
