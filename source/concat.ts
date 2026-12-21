@@ -33,25 +33,30 @@ import toString from './toString.js';
  *      R.concat([4, 5, 6], [1, 2, 3]); //=> [4, 5, 6, 1, 2, 3]
  *      R.concat([], []); //=> []
  */
-var concat = _curry2(function concat(a, b) {
+var concat = _curry2(function concat(a: unknown, b: unknown): unknown {
   if (_isArray(a)) {
     if (_isArray(b)) {
-      return a.concat(b);
+      return (a as unknown[]).concat(b as unknown[]);
     }
     throw new TypeError(toString(b) + ' is not an array');
   }
   if (_isString(a)) {
     if (_isString(b)) {
-      return a + b;
+      return (a as string) + (b as string);
     }
     throw new TypeError(toString(b) + ' is not a string');
   }
-  if (a != null && _isFunction(a['fantasy-land/concat'])) {
-    return a['fantasy-land/concat'](b);
+  if (a != null && _isFunction((a as Record<string, unknown>)['fantasy-land/concat'])) {
+    return (a as Record<string, (b: unknown) => unknown>)['fantasy-land/concat'](b);
   }
-  if (a != null && _isFunction(a.concat)) {
-    return a.concat(b);
+  if (a != null && _isFunction((a as { concat?: unknown }).concat)) {
+    return (a as { concat: (b: unknown) => unknown }).concat(b);
   }
   throw new TypeError(toString(a) + ' does not have a method named "concat" or "fantasy-land/concat"');
-});
+}) as {
+  (a: string, b: string): string;
+  (a: string): (b: string) => string;
+  <T>(a: readonly T[], b: readonly T[]): T[];
+  <T>(a: readonly T[]): (b: readonly T[]) => T[];
+};
 export default concat;
