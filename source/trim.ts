@@ -21,11 +21,18 @@ var hasProtoTrim = (typeof String.prototype.trim === 'function');
  *      R.trim('   xyz  '); //=> 'xyz'
  *      R.map(R.trim, R.split(',', 'x, y, z')); //=> ['x', 'y', 'z']
  */
-var trim = !hasProtoTrim || ws.trim() || !zeroWidth.trim() ?
+const trim = !hasProtoTrim || ws.trim() || !zeroWidth.trim() ?
   _curry1(function trim(str: string): string {
-    var beginRx = new RegExp('^[' + ws + '][' + ws + ']*');
-    var endRx = new RegExp('[' + ws + '][' + ws + ']*$');
-    return str.replace(beginRx, '').replace(endRx, '');
+    const s = String(str);
+    let start = 0;
+    let end = s.length;
+    while (start < end && ws.indexOf(s.charAt(start)) !== -1) {
+      start += 1;
+    }
+    while (end > start && ws.indexOf(s.charAt(end - 1)) !== -1) {
+      end -= 1;
+    }
+    return s.slice(start, end);
   }) :
   _curry1(function trim(str: string): string {
     return str.trim();
