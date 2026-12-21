@@ -22,12 +22,12 @@ import curryN from './curryN.js';
  *      R.flip(mergeThree)(1, 2, 3); //=> [2, 1, 3]
  * @symb R.flip(f)(a, b, c) = f(b, a, c)
  */
-var flip = _curry1(function flip(fn) {
-  return curryN(fn.length, function(a, b) {
-    var args = Array.prototype.slice.call(arguments, 0);
+var flip = _curry1(function flip(fn: (...args: unknown[]) => unknown) {
+  return curryN(fn.length, function(this: unknown, a: unknown, b: unknown) {
+    var args: unknown[] = Array.prototype.slice.call(arguments, 0);
     args[0] = b;
     args[1] = a;
     return fn.apply(this, args);
   });
-});
+}) as (fn: (...args: never[]) => unknown) => (...args: unknown[]) => unknown;
 export default flip;
