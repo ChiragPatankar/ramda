@@ -22,7 +22,7 @@ import reject from './reject.js';
  *
  *      R.without([1, 2], [1, 2, 1, 3, 4]); //=> [3, 4]
  */
-var without = _curry2(function without(xs: readonly unknown[], list: unknown) {
+const without = _curry2(function without(xs: readonly unknown[], list: unknown) {
   var toRemove = new (_Set as unknown as new () => { add(item: unknown): boolean; has(item: unknown): boolean })();
 
   for (var i = 0; i < xs.length; i += 1) {
