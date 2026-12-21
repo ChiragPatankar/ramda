@@ -68,7 +68,7 @@ var swapString = function(indexA: number, indexB: number, s: string) {
  *      R.swap('a', 'b', {a: 1, b: 2}); //=> {a: 2, b: 1}
  *      R.swap(0, 2, 'foo'); //=> 'oof'
  */
-var swap = _curry3(function(indexA: unknown, indexB: unknown, o: unknown) {
+const swap = _curry3(function(indexA: unknown, indexB: unknown, o: unknown) {
   if (_isArray(o)) {
     return swapList(indexA as number, indexB as number, o);
   } else if (_isString(o)) {
