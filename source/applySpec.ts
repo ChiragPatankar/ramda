@@ -45,7 +45,7 @@ function mapValues(fn: (x: unknown) => unknown, obj: unknown): unknown {
  *      getMetrics(2, 4); // => { sum: 6, nested: { mul: 8 } }
  * @symb R.applySpec({ x: f, y: { z: g } })(a, b) = { x: f(a, b), y: { z: g(a, b) } }
  */
-var applySpec = _curry1(function applySpec(spec: unknown): unknown {
+const applySpec = _curry1(function applySpec(spec: unknown): unknown {
   spec = mapValues(
     function(v: unknown) { return typeof v == 'function' ? v : applySpec(v); },
     spec
