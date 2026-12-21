@@ -20,7 +20,7 @@ import invoker from './invoker.js';
  *      spacer(['a', 2, 3.4]);   //=> 'a 2 3.4'
  *      R.join('|', [1, 2, 3]);    //=> '1|2|3'
  */
-var join: {
+const join: {
   (separator: string | number, xs: readonly unknown[]): string;
   (separator: string | number): (xs: readonly unknown[]) => string;
 } = invoker(1, 'join') as typeof join;
