@@ -29,7 +29,7 @@ import _curry2 from './internal/_curry2.js';
  *      sayHelloToMs({ firstName: 'Jane', lastName: 'Jones' }); //=> 'Hello, Ms. Jane Jones!'
  * @symb R.partialObject(f, { a, b })({ c, d }) = f({ a, b, c, d })
  */
-var partialObject = _curry2(function partialObject(f: unknown, o: unknown) {
+const partialObject = _curry2(function partialObject(f: unknown, o: unknown) {
   return function _partialObject(props: unknown): unknown {
     return (f as (x: unknown) => unknown)(mergeDeepRight(o, props));
   };
