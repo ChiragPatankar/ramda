@@ -21,7 +21,7 @@ import uniq from './uniq.js';
  *
  *      R.intersection([1,2,3,4], [7,6,5,4,3]); //=> [4, 3]
  */
-var intersection = _curry2(function intersection(list1: unknown, list2: unknown): unknown {
+const intersection = _curry2(function intersection(list1: unknown, list2: unknown): unknown {
   var first = list1 as ArrayLike<unknown>;
   var second = list2 as ArrayLike<unknown>;
   var toKeep = new (_Set as unknown as new () => { add(item: unknown): boolean; has(item: unknown): boolean })();
