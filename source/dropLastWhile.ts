@@ -31,5 +31,12 @@ import _xdropLastWhile from './internal/_xdropLastWhile.js';
  *
  *      R.dropLastWhile(x => x !== 'd' , 'Ramda'); //=> 'Ramd'
  */
-var dropLastWhile = _curry2(_dispatchable([], _xdropLastWhile, _dropLastWhile));
+var dropLastWhile = _curry2(_dispatchable([], _xdropLastWhile, _dropLastWhile)) as {
+  <T>(pred: (a: T) => unknown, xs: readonly T[]): T[];
+  (pred: (a: string) => unknown, xs: string): string;
+  <T>(pred: (a: T) => unknown): {
+    (xs: readonly T[]): T[];
+    (xs: string): string;
+  };
+};
 export default dropLastWhile;
