@@ -3,6 +3,7 @@ import _curry1 from './internal/_curry1.js';
 import _curry2 from './internal/_curry2.js';
 import _curryN from './internal/_curryN.js';
 
+type CurriedFn = (...args: unknown[]) => unknown;
 
 /**
  * Returns a curried equivalent of the provided function, with the specified
@@ -46,10 +47,13 @@ import _curryN from './internal/_curryN.js';
  *      const g = f(3);
  *      g(4); //=> 10
  */
-var curryN = _curry2(function curryN(length, fn) {
+var curryN = _curry2((function curryN(length: number, fn: CurriedFn) {
   if (length === 1) {
     return _curry1(fn);
   }
   return _arity(length, _curryN(length, [], fn));
-});
+} as (a: unknown, b: unknown) => unknown)) as (
+  length: number,
+  fn: CurriedFn
+) => CurriedFn;
 export default curryN;
