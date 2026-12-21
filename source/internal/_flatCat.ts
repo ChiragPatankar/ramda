@@ -32,6 +32,6 @@ XFlatCat.prototype[tResult] = _xfBase.result;
 XFlatCat.prototype[tStep] = function(this: any, result: unknown, input: unknown) {
   return !_isArrayLike(input) ? _xArrayReduce(this.inner, result, [input]) : _xReduce(this.inner, result, input);
 };
-var _flatCat = function _xcat(xf: Transformer) { return new (XFlatCat as unknown as TransformerConstructor)(xf); };
+const _flatCat = function _xcat(xf: Transformer) { return new (XFlatCat as unknown as TransformerConstructor)(xf); };
 
 export default _flatCat;
