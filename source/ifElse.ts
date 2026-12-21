@@ -34,7 +34,7 @@ type AnyFn = {
  *      incCount({ count: 1 }); //=> { count: 2 }
  *      incCount({});           //=> { count: 1 }
  */
-var ifElse = _curry3(function ifElse(c: unknown, t: unknown, f: unknown) {
+const ifElse = _curry3(function ifElse(c: unknown, t: unknown, f: unknown) {
   const condition = c as AnyFn;
   const onTrue = t as AnyFn;
   const onFalse = f as AnyFn;
