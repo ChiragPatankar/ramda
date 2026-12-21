@@ -24,5 +24,5 @@ import useWith from './useWith.js';
  *      const kids = [abby, fred];
  *      R.project(['name', 'grade'], kids); //=> [{name: 'Abby', grade: 2}, {name: 'Fred', grade: 7}]
  */
-var project = useWith(_map, [pickAll, identity]); // passing `identity` gives correct arity
+const project = useWith(_map, [pickAll, identity]); // passing `identity` gives correct arity
 export default project;
