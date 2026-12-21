@@ -23,7 +23,7 @@ import prop from './prop.js';
  *      const fullName = R.compose(R.join(' '), R.props(['first', 'last']));
  *      fullName({last: 'Bullet-Tooth', age: 33, first: 'Tony'}); //=> 'Tony Bullet-Tooth'
  */
-var props = _curry2(function props(ps: unknown, obj: unknown): unknown[] {
+const props = _curry2(function props(ps: unknown, obj: unknown): unknown[] {
   return  (ps as unknown[]).map(function(p) {
     return prop(p, obj);
   });
