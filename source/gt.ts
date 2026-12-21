@@ -1,6 +1,8 @@
 import _curry2 from './internal/_curry2.js';
 
 
+type Ord = number | string | bigint | Date;
+
 /**
  * Returns `true` if the first argument is greater than the second; `false`
  * otherwise.
@@ -22,5 +24,8 @@ import _curry2 from './internal/_curry2.js';
  *      R.gt('a', 'z'); //=> false
  *      R.gt('z', 'a'); //=> true
  */
-var gt = _curry2(function gt(a, b) { return a > b; });
+var gt = _curry2(function gt(a: unknown, b: unknown): boolean { return (a as Ord) > (b as Ord); }) as {
+  (a: Ord, b: Ord): boolean;
+  (a: Ord): (b: Ord) => boolean;
+};
 export default gt;
