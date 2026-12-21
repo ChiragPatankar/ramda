@@ -9,7 +9,7 @@ interface IdentityFunctor<T> {
 
 type LensFn = (g: (y: unknown) => IdentityFunctor<unknown>) => (x: unknown) => IdentityFunctor<unknown>;
 
-var Identity = function<T>(x: T): IdentityFunctor<T> {
+const Identity = function<T>(x: T): IdentityFunctor<T> {
   return {value: x, map: function<U>(f: (x: T) => U) { return Identity(f(x)); }};
 };
 
@@ -36,7 +36,7 @@ var Identity = function<T>(x: T): IdentityFunctor<T> {
  *
  *      R.over(headLens, R.toUpper, ['foo', 'bar', 'baz']); //=> ['FOO', 'bar', 'baz']
  */
-var over = _curry3(function over(lens: unknown, f: unknown, x: unknown): unknown {
+const over = _curry3(function over(lens: unknown, f: unknown, x: unknown): unknown {
   // The value returned by the getter function is first transformed with `f`,
   // then set as the value of an `Identity`. This is then mapped over with the
   // setter function of the lens.
