@@ -14,14 +14,14 @@ import assoc from './assoc.js';
  * @param {Object|Array} obj The object to clone
  * @return {Object|Array} A new object equivalent to the original.
  */
-function _shallowCloneObject(prop, obj) {
+function _shallowCloneObject(prop: string | number, obj: object): Record<string, unknown> | unknown[] {
   if (_isInteger(prop) && _isArray(obj)) {
-    return [].concat(obj);
+    return ([] as unknown[]).concat(obj);
   }
 
-  var result = {};
+  var result: Record<string, unknown> = {};
   for (var p in obj) {
-    result[p] = obj[p];
+    result[p] = (obj as Record<string, unknown>)[p];
   }
   return result;
 }
@@ -45,7 +45,8 @@ function _shallowCloneObject(prop, obj) {
  *
  *      R.dissocPath(['a', 'b', 'c'], {a: {b: {c: 42}}}); //=> {a: {b: {}}}
  */
-var dissocPath = _curry2(function dissocPath(path, obj) {
+var dissocPath = _curry2(function dissocPath(pathArg: unknown, obj: unknown): unknown {
+  var path = pathArg as ArrayLike<string | number>;
   if (obj == null) {
     return obj;
   }
@@ -54,14 +55,15 @@ var dissocPath = _curry2(function dissocPath(path, obj) {
     case 0:
       return obj;
     case 1:
-      return _dissoc(path[0], obj);
+      return _dissoc(path[0], obj as object);
     default:
       var head = path[0];
       var tail = Array.prototype.slice.call(path, 1);
-      if (obj[head] == null) {
-        return _shallowCloneObject(head, obj);
+      var child = (obj as Record<string | number, unknown>)[head];
+      if (child == null) {
+        return _shallowCloneObject(head, obj as object);
       } else {
-        return assoc(head, dissocPath(tail, obj[head]), obj);
+        return assoc(head, dissocPath(tail, child), obj);
       }
   }
 });
