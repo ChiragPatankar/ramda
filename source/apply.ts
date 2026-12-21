@@ -21,7 +21,7 @@ import _curry2 from './internal/_curry2.js';
  *      R.apply(Math.max, nums); //=> 42
  * @symb R.apply(f, [a, b, c]) = f(a, b, c)
  */
-var apply = _curry2(function apply(fn, args) {
-  return fn.apply(this, args);
-});
+var apply = _curry2(function apply(this: unknown, fn: unknown, args: unknown): unknown {
+  return (fn as Function).apply(this, args as unknown[]);
+}) as <R = unknown>(fn: (...args: never[]) => R, args: ArrayLike<unknown>) => R;
 export default apply;
