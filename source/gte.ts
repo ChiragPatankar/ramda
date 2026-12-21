@@ -23,7 +23,7 @@ type Ord = number | string | bigint | Date;
  *      R.gte('a', 'z'); //=> false
  *      R.gte('z', 'a'); //=> true
  */
-var gte = _curry2(function gte(a: unknown, b: unknown): boolean { return (a as Ord) >= (b as Ord); }) as {
+const gte = _curry2(function gte(a: unknown, b: unknown): boolean { return (a as Ord) >= (b as Ord); }) as {
   (a: Ord, b: Ord): boolean;
   (a: Ord): (b: Ord) => boolean;
 };
