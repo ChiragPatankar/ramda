@@ -2,7 +2,7 @@ import _fromPairs from './_fromPairs.js';
 import _toPairs from './_toPairs.js';
 import _chain from './_chain.js';
 
-var rebuild = function<T extends object, V>(
+const rebuild = function<T extends object, V>(
   convert: (key: string, value: T[keyof T]) => Array<readonly [PropertyKey, V]>,
   obj: T
 ): Record<PropertyKey, V> {
