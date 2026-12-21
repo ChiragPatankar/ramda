@@ -25,7 +25,7 @@ import differenceWith from './differenceWith.js';
  *      const l2 = [{a: 3}, {a: 4}, {a: 5}, {a: 6}];
  *      R.symmetricDifferenceWith(eqA, l1, l2); //=> [{a: 1}, {a: 2}, {a: 5}, {a: 6}]
  */
-var symmetricDifferenceWith = _curry3(function symmetricDifferenceWith(pred: (a: unknown, b: unknown) => boolean, list1: ArrayLike<unknown>, list2: ArrayLike<unknown>): unknown[] {
+const symmetricDifferenceWith = _curry3(function symmetricDifferenceWith(pred: (a: unknown, b: unknown) => boolean, list1: ArrayLike<unknown>, list2: ArrayLike<unknown>): unknown[] {
   return concat(differenceWith(pred, list1, list2), differenceWith(pred, list2, list1));
 } as (a: unknown, b: unknown, c: unknown) => unknown) as unknown as {
   <T>(pred: (a: T, b: T) => boolean, list1: ArrayLike<T>, list2: ArrayLike<T>): T[];
