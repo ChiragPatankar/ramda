@@ -21,7 +21,10 @@ import _curry2 from './internal/_curry2.js';
  *      R.xor(false, true); //=> true
  *      R.xor(false, false); //=> false
  */
-var xor = _curry2(function xor(a, b) {
-  return Boolean(!a ^ !b);
-});
+var xor = _curry2(function xor(a: unknown, b: unknown): boolean {
+  return Boolean(Number(!a) ^ Number(!b));
+}) as {
+  (a: unknown, b: unknown): boolean;
+  (a: unknown): (b: unknown) => boolean;
+};
 export default xor;
