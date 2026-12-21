@@ -23,7 +23,7 @@ import mergeDeepWithKey from './mergeDeepWithKey.js';
  *                       { age: 40, contact: { email: 'baa@example.com' }});
  *      //=> { name: 'fred', age: 40, contact: { email: 'baa@example.com' }}
  */
-var mergeDeepRight = _curry2(function mergeDeepRight(lObj: unknown, rObj: unknown): unknown {
+const mergeDeepRight = _curry2(function mergeDeepRight(lObj: unknown, rObj: unknown): unknown {
   return mergeDeepWithKey(function(k: string, lVal: unknown, rVal: unknown): unknown {
     return rVal;
   }, lObj, rObj);
