@@ -20,7 +20,7 @@ import _curry3 from './internal/_curry3.js';
  *      R.clamp(1, 10, 15) // => 10
  *      R.clamp(1, 10, 4)  // => 4
  */
-var clamp = _curry3(function clamp<T>(min: T, max: T, value: T): T {
+const clamp = _curry3(function clamp<T>(min: T, max: T, value: T): T {
   if (min > max) {
     throw new Error('min must not be greater than max in clamp(min, max, value)');
   }
