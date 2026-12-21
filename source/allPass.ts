@@ -30,7 +30,7 @@ import reduce from './reduce.js';
  *      isQueenOfSpades({rank: 'Q', suit: '♣︎'}); //=> false
  *      isQueenOfSpades({rank: 'Q', suit: '♠︎'}); //=> true
  */
-var allPass = _curry1(function allPass(preds: Array<{ apply(thisArg: unknown, args: IArguments): unknown }>) {
+const allPass = _curry1(function allPass(preds: Array<{ apply(thisArg: unknown, args: IArguments): unknown }>) {
   return curryN(reduce(max, 0, pluck('length', preds)) as number, function(this: unknown) {
     var idx = 0;
     var len = preds.length;
