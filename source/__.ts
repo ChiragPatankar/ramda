@@ -25,5 +25,5 @@
  *      const greet = R.replace('{name}', R.__, 'Hello, {name}!');
  *      greet('Alice'); //=> 'Hello, Alice!'
  */
-export default {'@@functional/placeholder': true};
+export default {'@@functional/placeholder': true} as {'@@functional/placeholder': true};
 
