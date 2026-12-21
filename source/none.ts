@@ -28,7 +28,7 @@ import all from './all.js';
  *      R.none(isEven, [1, 3, 5, 7, 9, 11]); //=> true
  *      R.none(isOdd, [1, 3, 5, 7, 8, 11]); //=> false
  */
-var none = _curry2(function none(fn, input) {
-  return all(_complement(fn), input);
+var none = _curry2(function none(fn: unknown, input: unknown): boolean {
+  return all(_complement(fn as (...args: unknown[]) => unknown), input as ArrayLike<unknown>) as boolean;
 });
 export default none;
