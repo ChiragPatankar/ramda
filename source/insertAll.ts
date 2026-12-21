@@ -19,12 +19,20 @@ import _curry3 from './internal/_curry3.js';
  *
  *      R.insertAll(2, ['x','y','z'], [1,2,3,4]); //=> [1,2,'x','y','z',3,4]
  */
-var insertAll = _curry3(function insertAll(idx, elts, list) {
-  idx = idx < list.length && idx >= 0 ? idx : list.length;
-  return [].concat(
-    Array.prototype.slice.call(list, 0, idx),
-    elts,
-    Array.prototype.slice.call(list, idx)
+var insertAll = _curry3(function insertAll(idx: unknown, elts: unknown, list: unknown): unknown[] {
+  const arr = list as ArrayLike<unknown>;
+  idx = (idx as number) < arr.length && (idx as number) >= 0 ? idx : arr.length;
+  return ([] as unknown[]).concat(
+    Array.prototype.slice.call(arr, 0, idx as number),
+    elts as ArrayLike<unknown>,
+    Array.prototype.slice.call(arr, idx as number)
   );
-});
+}) as {
+  <T>(idx: number, elts: ArrayLike<T>, list: ArrayLike<T>): T[];
+  <T>(idx: number, elts: ArrayLike<T>): (list: ArrayLike<T>) => T[];
+  (idx: number): {
+    <T>(elts: ArrayLike<T>, list: ArrayLike<T>): T[];
+    <T>(elts: ArrayLike<T>): (list: ArrayLike<T>) => T[];
+  };
+};
 export default insertAll;
