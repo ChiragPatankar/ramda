@@ -19,7 +19,7 @@ import _curry2 from './internal/_curry2.js';
  *      R.pick(['a', 'd'], {a: 1, b: 2, c: 3, d: 4}); //=> {a: 1, d: 4}
  *      R.pick(['a', 'e', 'f'], {a: 1, b: 2, c: 3, d: 4}); //=> {a: 1}
  */
-var pick = _curry2(function pick(namesArg, objArg) {
+const pick = _curry2(function pick(namesArg, objArg) {
   var names = namesArg as readonly string[];
   var obj = objArg as Record<string, unknown>;
   var result: Record<string, unknown> = {};
