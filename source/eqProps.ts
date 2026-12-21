@@ -23,7 +23,7 @@ import equals from './equals.js';
  *      R.eqProps('a', o1, o2); //=> false
  *      R.eqProps('c', o1, o2); //=> true
  */
-var eqProps = _curry3(function eqProps(prop: PropertyKey, obj1: Record<PropertyKey, unknown>, obj2: Record<PropertyKey, unknown>): boolean {
+const eqProps = _curry3(function eqProps(prop: PropertyKey, obj1: Record<PropertyKey, unknown>, obj2: Record<PropertyKey, unknown>): boolean {
   return equals(obj1[prop], obj2[prop]) as boolean;
 } as (prop: unknown, obj1: unknown, obj2: unknown) => unknown);
 export default eqProps;
