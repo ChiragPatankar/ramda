@@ -28,7 +28,7 @@ import type from './type.js';
  *      R.isEmpty(new Set())            //=> true
  *      R.isEmpty(new Map())            //=> true
  */
-var isEmpty = _curry1(function isEmpty(x: { length?: number } | null | undefined): boolean {
+const isEmpty = _curry1(function isEmpty(x: { length?: number } | null | undefined): boolean {
   if (x == null) {
     return false;
   }
