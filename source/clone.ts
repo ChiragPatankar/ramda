@@ -30,7 +30,7 @@ import _curry1 from './internal/_curry1.js';
  *      objects === objectsClone; //=> false
  *      objects[0] === objectsClone[0]; //=> false
  */
-var clone = _curry1(function clone(value: unknown): unknown {
+const clone = _curry1(function clone(value: unknown): unknown {
   const candidate = value as { clone?: unknown } | null;
   return candidate != null && typeof candidate.clone === 'function' ? candidate.clone() : _clone(value, true);
 });
