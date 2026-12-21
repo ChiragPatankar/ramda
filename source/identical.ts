@@ -39,7 +39,7 @@ interface Identical {
   (a: unknown, b: unknown): boolean;
 }
 
-var identical: Identical = function(a?: unknown, b?: unknown): any {
+const identical: Identical = function(a?: unknown, b?: unknown): any {
   switch (arguments.length) {
     case 0:
       return identical;
