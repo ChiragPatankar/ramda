@@ -28,7 +28,7 @@ import _curry3 from './internal/_curry3.js';
  *
  * @symb R.o(f, g, x) = f(g(x))
  */
-var o = _curry3(function o(f: unknown, g: unknown, x: unknown): unknown {
+const o = _curry3(function o(f: unknown, g: unknown, x: unknown): unknown {
   return (f as (b: unknown) => unknown)((g as (a: unknown) => unknown)(x));
 }) as {
   <A, B, C>(f: (b: B) => C, g: (a: A) => B, x: A): C;
