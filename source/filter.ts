@@ -38,19 +38,20 @@ import keys from './keys.js';
  *
  *      R.filter(isEven, {a: 1, b: 2, c: 3, d: 4}); //=> {b: 2, d: 4}
  */
-var filter = _curry2(_dispatchable(['fantasy-land/filter', 'filter'], _xfilter, function(pred, filterable) {
+var filter = _curry2(_dispatchable(['fantasy-land/filter', 'filter'], _xfilter, function(pred: (x: unknown) => unknown, filterable: unknown) {
   return (
     _isObject(filterable) ?
-      _arrayReduce(function(acc, key) {
-        if (pred(filterable[key])) {
-          acc[key] = filterable[key];
+      _arrayReduce(function(acc: Record<string, unknown>, key: string) {
+        const obj = filterable as Record<string, unknown>;
+        if (pred(obj[key])) {
+          acc[key] = obj[key];
         }
         return acc;
-      }, {}, keys(filterable)) :
+      }, {} as Record<string, unknown>, keys(filterable) as string[]) :
       _isMap(filterable) ?
         _filterMap(pred, filterable) :
       // else
-        _filter(pred, filterable)
+        _filter(pred, filterable as ArrayLike<unknown>)
   );
 }));
 export default filter;
