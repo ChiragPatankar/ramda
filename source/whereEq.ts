@@ -32,7 +32,13 @@ import where from './where.js';
  *      pred({a: 1, b: 2, c: 3});  //=> true
  *      pred({a: 1, b: 1});        //=> false
  */
-var whereEq = _curry2(function whereEq(spec, testObj) {
-  return where(map(equals, spec), testObj);
-});
+var whereEq = _curry2(function whereEq(spec: unknown, testObj: unknown): boolean {
+  return where(
+    (map as (fn: unknown, obj: unknown) => Record<string, (value: unknown) => boolean>)(equals, spec),
+    testObj as Record<string, unknown>
+  );
+}) as {
+  (spec: Record<string, unknown>): (testObj: Record<string, unknown>) => boolean;
+  (spec: Record<string, unknown>, testObj: Record<string, unknown>): boolean;
+};
 export default whereEq;
