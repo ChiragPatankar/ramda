@@ -17,7 +17,7 @@ import _isNumber from './internal/_isNumber.js';
  *      R.length([]); //=> 0
  *      R.length([1, 2, 3]); //=> 3
  */
-var length = _curry1(function length(list) {
+var length = _curry1(function length(list: ArrayLike<unknown> | null | undefined): number {
   return list != null && _isNumber(list.length) ? list.length : NaN;
 });
 export default length;
