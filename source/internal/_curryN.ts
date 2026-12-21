@@ -1,6 +1,7 @@
 import _arity from './_arity.js';
 import _isPlaceholder from './_isPlaceholder.js';
 
+type Fn = (this: unknown, ...args: unknown[]) => unknown;
 
 /**
  * Internal curryN function.
@@ -12,15 +13,15 @@ import _isPlaceholder from './_isPlaceholder.js';
  * @param {Function} fn The function to curry.
  * @return {Function} The curried function.
  */
-export default function _curryN(length, received, fn) {
-  return function() {
-    var combined = [];
+export default function _curryN(length: number, received: unknown[], fn: Fn): Fn {
+  return function(this: unknown) {
+    var combined: unknown[] = [];
     var argsIdx = 0;
     var left = length;
     var combinedIdx = 0;
     var hasPlaceholder = false;
     while (combinedIdx < received.length || argsIdx < arguments.length) {
-      var result;
+      var result: unknown;
       if (combinedIdx < received.length &&
           (!_isPlaceholder(received[combinedIdx]) ||
            argsIdx >= arguments.length)) {
