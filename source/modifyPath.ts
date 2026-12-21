@@ -32,7 +32,7 @@ import _modify from './internal/_modify.js';
  *      const person = {name: 'James', addresses: [{ zipCode: '90216' }]};
  *      R.modifyPath(['addresses', 0, 'zipCode'], R.reverse, person); //=> {name: 'James', addresses: [{ zipCode: '61209' }]}
  */
-var modifyPath = _curry3(function modifyPath(_path: unknown, _fn: unknown, _object: unknown): unknown {
+const modifyPath = _curry3(function modifyPath(_path: unknown, _fn: unknown, _object: unknown): unknown {
   var path = _path as ArrayLike<string | number>;
   var fn = _fn as (value: unknown) => unknown;
   var object = _object as Record<string | number, unknown>;
