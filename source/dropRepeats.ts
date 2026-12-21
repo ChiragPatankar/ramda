@@ -25,7 +25,7 @@ import equals from './equals.js';
  */
 var dropRepeats = _curry1(
   _dispatchable([], function() {
-    return _xdropRepeatsWith(equals);
-  }, dropRepeatsWith(equals))
-);
+    return _xdropRepeatsWith(equals as (a: unknown, b: unknown) => boolean);
+  }, dropRepeatsWith(equals as (a: unknown, b: unknown) => boolean))
+) as <T>(list: ArrayLike<T>) => T[];
 export default dropRepeats;
