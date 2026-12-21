@@ -1,6 +1,8 @@
 import _curry2 from './internal/_curry2.js';
 import curryN from './curryN.js';
 
+type Fn = (this: unknown, ...args: unknown[]) => unknown;
+
 
 /**
  * Accepts a function `fn` and a list of transformer functions and returns a
@@ -31,9 +33,11 @@ import curryN from './curryN.js';
  *      R.useWith(Math.pow, [R.dec, R.inc])(3)(4); //=> 32
  * @symb R.useWith(f, [g, h])(a, b) = f(g(a), h(b))
  */
-var useWith = _curry2(function useWith(fn, transformers) {
-  return curryN(transformers.length, function() {
-    var args = [];
+var useWith = _curry2(function useWith(fnArg: unknown, transformersArg: unknown) {
+  const fn = fnArg as Fn;
+  const transformers = transformersArg as Fn[];
+  return curryN(transformers.length, function(this: unknown) {
+    var args: unknown[] = [];
     var idx = 0;
     while (idx < transformers.length) {
       args.push(transformers[idx].call(this, arguments[idx]));
