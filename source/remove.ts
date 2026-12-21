@@ -21,8 +21,8 @@ import _curry3 from './internal/_curry3.js';
  *
  *      R.remove(2, 3, [1,2,3,4,5,6,7,8]); //=> [1,2,6,7,8]
  */
-var remove = _curry3(function remove(start: unknown, count: unknown, list: unknown): unknown[] {
-  var result = Array.prototype.slice.call(list as ArrayLike<unknown>, 0);
+const remove = _curry3(function remove(start: unknown, count: unknown, list: unknown): unknown[] {
+  const result = Array.prototype.slice.call(list as ArrayLike<unknown>, 0);
   result.splice(start as number, count as number);
   return result;
 }) as {
