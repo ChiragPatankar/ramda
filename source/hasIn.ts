@@ -28,10 +28,10 @@ import isNil from './isNil.js';
  *      R.hasIn('width', square);  //=> true
  *      R.hasIn('area', square);  //=> true
  */
-var hasIn = _curry2(function hasIn(prop, obj) {
+var hasIn = _curry2(function hasIn(prop: unknown, obj: unknown): boolean {
   if (isNil(obj)) {
     return false;
   }
-  return prop in obj;
+  return (prop as PropertyKey) in (obj as object);
 });
 export default hasIn;
