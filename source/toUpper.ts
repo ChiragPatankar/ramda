@@ -16,5 +16,5 @@ import invoker from './invoker.js';
  *
  *      R.toUpper('abc'); //=> 'ABC'
  */
-var toUpper = invoker(0, 'toUpperCase') as (str: string) => string;
+const toUpper = invoker(0, 'toUpperCase') as (str: string) => string;
 export default toUpper;
