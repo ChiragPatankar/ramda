@@ -25,14 +25,14 @@ import map from './map.js';
  *      R.set(xLens, 4, {x: 1, y: 2});          //=> {x: 4, y: 2}
  *      R.over(xLens, R.negate, {x: 1, y: 2});  //=> {x: -1, y: 2}
  */
-var lens = _curry2(function lens(getter, setter) {
-  return function(toFunctorFn) {
-    return function(target) {
+var lens = _curry2(function lens(getter: unknown, setter: unknown) {
+  return function(toFunctorFn: (focus: unknown) => unknown) {
+    return function(target: unknown) {
       return map(
-        function(focus) {
-          return setter(focus, target);
+        function(focus: unknown) {
+          return (setter as (focus: unknown, target: unknown) => unknown)(focus, target);
         },
-        toFunctorFn(getter(target))
+        toFunctorFn((getter as (target: unknown) => unknown)(target))
       );
     };
   };
