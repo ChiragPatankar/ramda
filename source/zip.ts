@@ -20,7 +20,7 @@ import _curry2 from './internal/_curry2.js';
  *      R.zip([1, 2, 3], ['a', 'b', 'c']); //=> [[1, 'a'], [2, 'b'], [3, 'c']]
  * @symb R.zip([a, b, c], [d, e, f]) = [[a, d], [b, e], [c, f]]
  */
-var zip = _curry2(function zip(list1: unknown, list2: unknown): Array<[unknown, unknown]> {
+const zip = _curry2(function zip(list1: unknown, list2: unknown): Array<[unknown, unknown]> {
   var a = list1 as ArrayLike<unknown>;
   var b = list2 as ArrayLike<unknown>;
   var len = Math.min(a.length, b.length);
