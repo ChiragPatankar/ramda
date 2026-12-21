@@ -31,7 +31,11 @@ import always from './always.js';
  * @symb R.update(0, a, [b, c]) = [a, c]
  * @symb R.update(1, a, [b, c]) = [b, a]
  */
-var update = _curry3(function update(idx, x, list) {
-  return adjust(idx, always(x), list);
-});
+var update = _curry3(function update(idx: number, x: unknown, list: ArrayLike<unknown>): unknown[] {
+  return adjust(idx, always(x) as (a: unknown) => unknown, list);
+} as (a: unknown, b: unknown, c: unknown) => unknown) as unknown as {
+  <T>(idx: number, x: T, list: ArrayLike<T>): T[];
+  <T>(idx: number, x: T): (list: ArrayLike<T>) => T[];
+  (idx: number): <T>(x: T, list: ArrayLike<T>) => T[];
+};
 export default update;
