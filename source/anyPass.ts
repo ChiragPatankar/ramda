@@ -31,8 +31,8 @@ import reduce from './reduce.js';
  *      isBlackCard({rank: 'Q', suit: '♠'}); //=> true
  *      isBlackCard({rank: 'Q', suit: '♦'}); //=> false
  */
-var anyPass = _curry1(function anyPass(preds) {
-  return curryN(reduce(max, 0, pluck('length', preds)), function() {
+var anyPass = _curry1(function anyPass(preds: Array<{ apply(thisArg: unknown, args: IArguments): unknown }>) {
+  return curryN(reduce(max, 0, pluck('length', preds)) as number, function(this: unknown) {
     var idx = 0;
     var len = preds.length;
     while (idx < len) {
