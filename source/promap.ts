@@ -33,6 +33,6 @@ import _xpromap from './internal/_xpromap.js';
  * @symb R.promap(f, g, h) = x => g(h(f(x)))
  * @symb R.promap(f, g, profunctor) = profunctor.promap(f, g)
  */
-var promap = _curry3(_dispatchable(['fantasy-land/promap', 'promap'], _xpromap, _promap));
+const promap = _curry3(_dispatchable(['fantasy-land/promap', 'promap'], _xpromap, _promap));
 
 export default promap;
