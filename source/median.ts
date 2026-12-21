@@ -19,10 +19,10 @@ import mean from './mean.js';
  *      R.median([7, 2, 10, 9]); //=> 8
  *      R.median([]); //=> NaN
  */
-var median = _curry1(function median(list: ArrayLike<number>) {
+const median = _curry1(function median(list: ArrayLike<number>) {
   var len = list.length;
   if (len === 0) {
-    return NaN;
+    return Number.NaN;
   }
   var width = 2 - len % 2;
   var idx = (len - width) / 2;
