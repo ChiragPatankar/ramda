@@ -33,7 +33,7 @@ import toString from './toString.js';
  *      R.concat([4, 5, 6], [1, 2, 3]); //=> [4, 5, 6, 1, 2, 3]
  *      R.concat([], []); //=> []
  */
-var concat = _curry2(function concat(a: unknown, b: unknown): unknown {
+const concat = _curry2(function concat(a: unknown, b: unknown): unknown {
   if (_isArray(a)) {
     if (_isArray(b)) {
       return (a as unknown[]).concat(b as unknown[]);
