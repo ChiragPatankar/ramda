@@ -45,7 +45,7 @@ function _shallowCloneObject(prop: string | number, obj: object): Record<string,
  *
  *      R.dissocPath(['a', 'b', 'c'], {a: {b: {c: 42}}}); //=> {a: {b: {}}}
  */
-var dissocPath = _curry2(function dissocPath(pathArg: unknown, obj: unknown): unknown {
+const dissocPath = _curry2(function dissocPath(pathArg: unknown, obj: unknown): unknown {
   var path = pathArg as ArrayLike<string | number>;
   if (obj == null) {
     return obj;
