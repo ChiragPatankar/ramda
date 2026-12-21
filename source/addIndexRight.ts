@@ -25,13 +25,13 @@ import curryN from './curryN.js';
  *      revmapIndexed((val, idx) => idx + '-' + val, ['f', 'o', 'o', 'b', 'a', 'r']);
  *      //=> [ '5-r', '4-a', '3-b', '2-o', '1-o', '0-f' ]
  */
-var addIndexRight = _curry1(function addIndex(fn) {
-  return curryN(fn.length, function() {
+var addIndexRight = _curry1(function addIndex(fn: (...args: unknown[]) => unknown) {
+  return curryN(fn.length, function(this: unknown) {
     var origFn = arguments[0];
     var list = arguments[arguments.length - 1];
     var idx = list.length - 1;
     var args = Array.prototype.slice.call(arguments, 0);
-    args[0] = function() {
+    args[0] = function(this: unknown) {
       var result = origFn.apply(this, _concat(arguments, [idx, list]));
       idx -= 1;
       return result;
