@@ -35,7 +35,7 @@ import lift from './lift.js';
  *      R.both(Maybe.Just(false), Maybe.Just(55)); // => Maybe.Just(false)
  *      R.both([false, false, 'a'], [11]); //=> [false, false, 11]
  */
-var both = _curry2(function both(f: unknown, g: unknown): unknown {
+const both = _curry2(function both(f: unknown, g: unknown): unknown {
   return _isFunction(f) ?
     function _both(this: unknown): unknown {
       return (f as Function).apply(this, arguments) && (g as Function).apply(this, arguments);
