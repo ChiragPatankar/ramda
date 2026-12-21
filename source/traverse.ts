@@ -36,20 +36,36 @@ import sequence from './sequence.js';
  *      R.traverse(Maybe, safeDiv(10), Right(0)); //=> Nothing
  *      R.traverse(Maybe, safeDiv(10), Left("X")); //=> Just(Left("X"))
  */
-var traverse = _curry3(function traverse(F, f, traversable) {
-  var of = typeof F['fantasy-land/of'] === 'function'
-    ? F['fantasy-land/of']
-    : typeof F.of === 'function'
-      ? F.of
-      : F;
-  var TypeRep = { 'fantasy-land/of': of };
+type OfFn = (value: unknown) => unknown;
+type MapFn = (x: unknown) => unknown;
+
+interface TypeRepresentative {
+  'fantasy-land/of'?: OfFn;
+  of?: OfFn;
+}
+
+interface Traversable {
+  'fantasy-land/traverse'?: (typeRep: TypeRepresentative, f: MapFn) => unknown;
+  traverse?: (typeRep: TypeRepresentative, f: MapFn) => unknown;
+}
+
+var traverse = _curry3(function traverse(F: unknown, fn: unknown, traversable: unknown): unknown {
+  var f = fn as MapFn;
+  var rep = F as TypeRepresentative;
+  var trav = traversable as Traversable;
+  var of: OfFn = typeof rep['fantasy-land/of'] === 'function'
+    ? rep['fantasy-land/of']
+    : typeof rep.of === 'function'
+      ? rep.of
+      : (F as OfFn);
+  var TypeRep: TypeRepresentative = { 'fantasy-land/of': of };
 
   return (
-    typeof traversable['fantasy-land/traverse'] === 'function'
-      ? traversable['fantasy-land/traverse'](TypeRep, f)
-      : typeof traversable.traverse === 'function'
-        ? traversable.traverse(TypeRep, f)
-        : sequence(TypeRep, map(f, traversable))
+    typeof trav['fantasy-land/traverse'] === 'function'
+      ? trav['fantasy-land/traverse'](TypeRep, f)
+      : typeof trav.traverse === 'function'
+        ? trav.traverse(TypeRep, f)
+        : sequence(TypeRep, map(f, trav))
   );
 });
 export default traverse;
