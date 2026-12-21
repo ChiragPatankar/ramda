@@ -29,9 +29,9 @@ import _path from './internal/_path.js';
  *      //=> {x: [{y: -2, z: 3}, {y: 4, z: 5}]}
  */
 
-var lensPath = _curry1(function lensPath(p) {
+var lensPath = _curry1(function lensPath(p: readonly (string | number)[]) {
   return lens(
-    function(val) { return _path(p, val);},
+    function(val: unknown) { return _path(p, val);},
     assocPath(p)
   );
 });
