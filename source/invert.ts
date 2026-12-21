@@ -25,7 +25,7 @@ import keys from './keys.js';
  *      R.invert(raceResultsByFirstName);
  *      //=> { 'alice': ['first', 'third'], 'jake':['second'] }
  */
-var invert = _curry1(function invert(obj: Record<string, PropertyKey> | ArrayLike<PropertyKey>): Record<string, string[]> {
+const invert = _curry1(function invert(obj: Record<string, PropertyKey> | ArrayLike<PropertyKey>): Record<string, string[]> {
   var props: string[] = keys(obj) as string[];
   var len = props.length;
   var idx = 0;
