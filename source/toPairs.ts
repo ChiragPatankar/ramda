@@ -20,5 +20,5 @@ import _toPairs from './internal/_toPairs.js';
  *
  *      R.toPairs({a: 1, b: 2, c: 3}); //=> [['a', 1], ['b', 2], ['c', 3]]
  */
-var toPairs = _curry1(_toPairs);
+var toPairs = _curry1(_toPairs) as <T extends object>(obj: T) => Array<[string, T[keyof T]]>;
 export default toPairs;
