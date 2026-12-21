@@ -23,5 +23,5 @@ import _curry2 from './internal/_curry2.js';
  *      R.includes([42], [[42]]); //=> true
  *      R.includes('ba', 'banana'); //=>true
  */
-var includes = _curry2(_includes);
+var includes = _curry2(_includes as (a: unknown, b: unknown) => unknown);
 export default includes;
