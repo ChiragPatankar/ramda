@@ -30,9 +30,9 @@ import update from './update.js';
  *      R.set(R.lensIndex(3), 'x', ['a', 'b', 'c']);         //=> ['a', 'b', 'c']
  *      R.over(R.lensIndex(-4), R.toUpper, ['a', 'b', 'c']); //=> ['a', 'b', 'c']
  */
-var lensIndex = _curry1(function lensIndex(n) {
+var lensIndex = _curry1(function lensIndex(n: number) {
   return lens(
-    function(val) { return _nth(n, val);},
+    function(val: ArrayLike<unknown>) { return _nth(n, val);},
     update(n)
   );
 });
