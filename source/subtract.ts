@@ -24,7 +24,7 @@ import _curry2 from './internal/_curry2.js';
  *      complementaryAngle(30); //=> 60
  *      complementaryAngle(72); //=> 18
  */
-var subtract = _curry2(function subtract(a: unknown, b: unknown): number {
+const subtract = _curry2(function subtract(a: unknown, b: unknown): number {
   return Number(a) - Number(b);
 }) as (a: number | string, b: number | string) => number;
 export default subtract;
