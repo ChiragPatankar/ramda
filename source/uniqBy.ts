@@ -24,11 +24,11 @@ import _xuniqBy from './internal/_xuniqBy.js';
  *
  *      R.uniqBy(Math.abs, [-1, -5, 2, 10, 1, 2]); //=> [-1, -5, 2, 10]
  */
-var uniqBy = _curry2(_dispatchable([], _xuniqBy, function(fn, list) {
-  var set = new _Set();
-  var result = [];
+var uniqBy = _curry2(_dispatchable([], _xuniqBy, function(fn: (x: unknown) => unknown, list: ArrayLike<unknown>) {
+  var set = new (_Set as unknown as new () => { add(item: unknown): boolean })();
+  var result: unknown[] = [];
   var idx = 0;
-  var appliedItem, item;
+  var appliedItem: unknown, item: unknown;
 
   while (idx < list.length) {
     item = list[idx];
