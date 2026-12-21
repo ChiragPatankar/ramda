@@ -25,7 +25,7 @@ import _curry2 from './internal/_curry2.js';
  *      R.is(Object, 's'); //=> false
  *      R.is(Number, {}); //=> false
  */
-var is = _curry2(function is(Ctor: unknown, val: unknown): boolean {
+const is = _curry2(function is(Ctor: unknown, val: unknown): boolean {
   return (val as object) instanceof (Ctor as Function) ||
     val != null && (
       (val as { constructor?: unknown }).constructor === Ctor ||
