@@ -16,5 +16,5 @@ import invoker from './invoker.js';
  *
  *      R.toLower('XYZ'); //=> 'xyz'
  */
-var toLower = invoker(0, 'toLowerCase');
+var toLower = invoker(0, 'toLowerCase') as (str: string) => string;
 export default toLower;
