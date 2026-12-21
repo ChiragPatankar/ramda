@@ -34,11 +34,16 @@ import _curry2 from './internal/_curry2.js';
  *      const people = [clara, bob, alice];
  *      sortByNameCaseInsensitive(people); //=> [alice, bob, clara]
  */
-var sortBy = _curry2(function sortBy(fn, list) {
-  return Array.prototype.slice.call(list, 0).sort(function(a, b) {
+type Ord = number | string | bigint | boolean | Date;
+
+var sortBy = _curry2(function sortBy(fn: (x: unknown) => Ord, list: ArrayLike<unknown>): unknown[] {
+  return Array.prototype.slice.call(list, 0).sort(function(a: unknown, b: unknown): number {
     var aa = fn(a);
     var bb = fn(b);
     return aa < bb ? -1 : aa > bb ? 1 : 0;
   });
-});
+} as (a: unknown, b: unknown) => unknown) as unknown as {
+  <T>(fn: (x: T) => Ord, list: ArrayLike<T>): T[];
+  <T>(fn: (x: T) => Ord): (list: ArrayLike<T>) => T[];
+};
 export default sortBy;
