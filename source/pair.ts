@@ -17,5 +17,5 @@ import _curry2 from './internal/_curry2.js';
  *
  *      R.pair('foo', 'bar'); //=> ['foo', 'bar']
  */
-var pair = _curry2(function pair(fst, snd) { return [fst, snd]; });
+var pair = _curry2(function pair(fst: unknown, snd: unknown): [unknown, unknown] { return [fst, snd]; }) as <A, B>(fst: A, snd: B) => [A, B];
 export default pair;
