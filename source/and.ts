@@ -21,7 +21,7 @@ import _curry2 from './internal/_curry2.js';
  *      R.and(false, true); //=> false
  *      R.and(false, false); //=> false
  */
-var and = _curry2(function and(a, b) {
+var and = _curry2(function and(a: unknown, b: unknown): unknown {
   return a && b;
-});
+}) as <A, B>(a: A, b: B) => A | B;
 export default and;
