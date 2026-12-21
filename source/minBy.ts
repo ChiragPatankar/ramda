@@ -27,7 +27,7 @@ import min from './min.js';
  */
 type Ord = number | string | bigint | Date;
 
-var minBy = _curry3((function minBy<T>(f: (x: T) => Ord, a: T, b: T): T {
+const minBy = _curry3((function minBy<T>(f: (x: T) => Ord, a: T, b: T): T {
   var resultB = f(b);
   return min(f(a), resultB) === resultB ? b : a;
 }) as (f: unknown, a: unknown, b: unknown) => unknown) as unknown as {
