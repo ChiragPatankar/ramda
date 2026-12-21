@@ -23,7 +23,7 @@ import is from './is.js';
  *      R.propIs(Number, 'x', {x: 'foo'});    //=> false
  *      R.propIs(Number, 'x', {});            //=> false
  */
-var propIs = _curry3(function propIs(type, name, obj) {
+var propIs = _curry3(function propIs(type: unknown, name: unknown, obj: unknown) {
   return is(type, prop(name, obj));
 });
 export default propIs;
