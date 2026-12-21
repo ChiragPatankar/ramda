@@ -29,15 +29,15 @@ import _assoc from './internal/_assoc.js';
  * // ]
  */
 
-var unwind = _curry2(function(key, object) {
+var unwind = _curry2(function(key: string, object: Record<string, unknown>): Array<Record<string, unknown>> {
   // If key is not in object or key is not as a list in object
   if (!(key in object && _isArray(object[key]))) {
     return [object];
   }
   // Map over object[key] which is a list and assoc each element with key
-  return _map(function(item) {
+  return _map(function(item: unknown) {
     return _assoc(key, item, object);
-  }, object[key]);
-});
+  }, object[key] as unknown[]);
+} as (key: unknown, object: unknown) => unknown);
 
 export default unwind;
