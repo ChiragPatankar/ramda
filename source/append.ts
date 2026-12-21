@@ -22,7 +22,10 @@ import _curry2 from './internal/_curry2.js';
  *      R.append('tests', []); //=> ['tests']
  *      R.append(['tests'], ['write', 'more']); //=> ['write', 'more', ['tests']]
  */
-var append = _curry2(function append(el, list) {
-  return _concat(list, [el]);
-});
+var append = _curry2(function append(el: unknown, list: unknown): unknown[] {
+  return _concat(list as ArrayLike<unknown>, [el]);
+}) as {
+  <T>(el: T): (list: readonly T[]) => T[];
+  <T>(el: T, list: readonly T[]): T[];
+};
 export default append;
