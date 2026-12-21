@@ -25,7 +25,7 @@ import _xfindLastIndex from './internal/_xfindLastIndex.js';
  *      R.findLastIndex(R.propEq(1, 'a'))(xs); //=> 1
  *      R.findLastIndex(R.propEq(4, 'a'))(xs); //=> -1
  */
-var findLastIndex = _curry2(_dispatchable([], _xfindLastIndex, function findLastIndex(fn, list) {
+var findLastIndex = _curry2(_dispatchable([], _xfindLastIndex, function findLastIndex<T>(fn: (a: T) => unknown, list: ArrayLike<T>): number {
   var idx = list.length - 1;
   while (idx >= 0) {
     if (fn(list[idx])) {
