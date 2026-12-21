@@ -25,14 +25,18 @@ import _curry3 from './internal/_curry3.js';
  *      //=> [f(1, 'a'), f(2, 'b'), f(3, 'c')]
  * @symb R.zipWith(fn, [a, b, c], [d, e, f]) = [fn(a, d), fn(b, e), fn(c, f)]
  */
-var zipWith = _curry3(function zipWith(fn, a, b) {
+var zipWith = _curry3(function zipWith(fn: (a: unknown, b: unknown) => unknown, a: ArrayLike<unknown>, b: ArrayLike<unknown>): unknown[] {
   var len = Math.min(a.length, b.length);
-  var rv = Array(len);
+  var rv: unknown[] = Array(len);
   var idx = 0;
   while (idx < len) {
     rv[idx] = fn(a[idx], b[idx]);
     idx += 1;
   }
   return rv;
-});
+} as (a: unknown, b: unknown, c: unknown) => unknown) as unknown as {
+  <A, B, C>(fn: (a: A, b: B) => C, list1: ArrayLike<A>, list2: ArrayLike<B>): C[];
+  <A, B, C>(fn: (a: A, b: B) => C, list1: ArrayLike<A>): (list2: ArrayLike<B>) => C[];
+  <A, B, C>(fn: (a: A, b: B) => C): (list1: ArrayLike<A>, list2: ArrayLike<B>) => C[];
+};
 export default zipWith;
