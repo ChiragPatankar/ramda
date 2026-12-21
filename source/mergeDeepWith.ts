@@ -29,9 +29,10 @@ import mergeDeepWithKey from './mergeDeepWithKey.js';
  *                      { b: true, c: { values: [15, 35] }});
  *      //=> { a: true, b: true, c: { values: [10, 20, 15, 35] }}
  */
-var mergeDeepWith = _curry3(function mergeDeepWith(fn, lObj, rObj) {
-  return mergeDeepWithKey(function(k, lVal, rVal) {
-    return fn(lVal, rVal);
+var mergeDeepWith = _curry3(function mergeDeepWith(fn: unknown, lObj: unknown, rObj: unknown): unknown {
+  var f = fn as (l: unknown, r: unknown) => unknown;
+  return mergeDeepWithKey(function(k: string, lVal: unknown, rVal: unknown): unknown {
+    return f(lVal, rVal);
   }, lObj, rObj);
 });
 export default mergeDeepWith;
