@@ -30,7 +30,7 @@ import _equals from './internal/_equals.js';
  *      const b = {}; b.v = b;
  *      R.equals(a, b); //=> true
  */
-var equals = _curry2(function equals(a, b) {
+var equals = _curry2(function equals(a: unknown, b: unknown): boolean {
   return _equals(a, b, [], []);
 });
 export default equals;
