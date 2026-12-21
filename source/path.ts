@@ -26,5 +26,8 @@ import _path from './internal/_path.js';
  *      R.path([-2], {'-2': 'a'}); //=> undefined
  */
 
-var path = _curry2(_path);
+var path = _curry2(_path as (pathAr: unknown, obj: unknown) => unknown) as {
+  (pathAr: ReadonlyArray<string | number>): (obj: unknown) => unknown;
+  (pathAr: ReadonlyArray<string | number>, obj: unknown): unknown;
+};
 export default path;
