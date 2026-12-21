@@ -21,7 +21,7 @@ import _isString from './_isString.js';
  *      _isArrayLike({0: 'zero', 9: 'nine', length: 10}); //=> true
  *      _isArrayLike({nodeType: 1, length: 1}) // => false
  */
-var _isArrayLike = _curry1(function isArrayLike(x: unknown): boolean {
+const _isArrayLike = _curry1(function isArrayLike(x: unknown): boolean {
   if (_isArray(x)) { return true; }
   if (!x) { return false; }
   if (typeof x !== 'object') { return false; }
