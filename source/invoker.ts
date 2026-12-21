@@ -46,7 +46,7 @@ import toString from './toString.js';
  * @symb R.invoker(1, 'method')(a, o) = o['method'](a)
  * @symb R.invoker(2, 'method')(a, b, o) = o['method'](a, b)
  */
-var invoker = _curry2((function invoker(arity: number, method: string) {
+const invoker = _curry2((function invoker(arity: number, method: string) {
   return curryN(arity + 1, function(this: unknown) {
     var target = arguments[arity] as Record<string, unknown> | null | undefined;
     if (target != null && _isFunction(target[method])) {
