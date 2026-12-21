@@ -25,7 +25,7 @@ import slice from './slice.js';
  *      R.init('a');    //=> ''
  *      R.init('');     //=> ''
  */
-var init: {
+const init: {
   (list: string): string;
   <T>(list: readonly T[]): T[];
 } = slice(0, -1) as {
