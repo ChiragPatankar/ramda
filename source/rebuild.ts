@@ -20,7 +20,7 @@ import _rebuild from './internal/_rebuild.js';
  *
  *      R.rebuild((k, v) => [[k.toUpperCase(), v * v]], {a: 1, b: 2, c: 3}) //=> {A: 1, B: 4, C: 9}
  */
-var rebuild = _curry2(_rebuild as (fn: unknown, obj: unknown) => unknown) as {
+const rebuild = _curry2(_rebuild as (fn: unknown, obj: unknown) => unknown) as {
   <T extends object, V>(convert: (key: string, value: T[keyof T]) => Array<readonly [PropertyKey, V]>): (obj: T) => Record<PropertyKey, V>;
   <T extends object, V>(convert: (key: string, value: T[keyof T]) => Array<readonly [PropertyKey, V]>, obj: T): Record<PropertyKey, V>;
 };
