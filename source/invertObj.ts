@@ -29,7 +29,7 @@ import keys from './keys.js';
  *      R.invertObj(raceResults);
  *      //=> { 'alice': '0', 'jake':'1' }
  */
-var invertObj = _curry1(function invertObj(obj: Record<string, PropertyKey> | ArrayLike<PropertyKey>) {
+const invertObj = _curry1(function invertObj(obj: Record<string, PropertyKey> | ArrayLike<PropertyKey>) {
   var props = keys(obj) as string[];
   var len = props.length;
   var idx = 0;
