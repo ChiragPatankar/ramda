@@ -21,13 +21,15 @@ import uniq from './uniq.js';
  *
  *      R.intersection([1,2,3,4], [7,6,5,4,3]); //=> [4, 3]
  */
-var intersection = _curry2(function intersection(list1, list2) {
-  var toKeep = new _Set();
+var intersection = _curry2(function intersection(list1: unknown, list2: unknown): unknown {
+  var first = list1 as ArrayLike<unknown>;
+  var second = list2 as ArrayLike<unknown>;
+  var toKeep = new (_Set as unknown as new () => { add(item: unknown): boolean; has(item: unknown): boolean })();
 
-  for (var i = 0; i < list1.length; i += 1) {
-    toKeep.add(list1[i]);
+  for (var i = 0; i < first.length; i += 1) {
+    toKeep.add(first[i]);
   }
 
-  return uniq(_filter(toKeep.has.bind(toKeep), list2));
-});
+  return uniq(_filter(toKeep.has.bind(toKeep), second));
+}) as <T>(list1: ArrayLike<T>, list2: ArrayLike<T>) => T[];
 export default intersection;
