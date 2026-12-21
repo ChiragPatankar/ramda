@@ -7,5 +7,5 @@
  * @return {Boolean}
  */
 export default Number.isInteger || function _isInteger(n: number): boolean {
-  return (n << 0) === n;
+  return Math.trunc(n) === n && n >= -2147483648 && n <= 2147483647;
 };
