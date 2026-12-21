@@ -27,21 +27,22 @@ import _has from './internal/_has.js';
  *      //=> { a: true, b: true, thing: 'bar', values: [10, 20, 15, 35] }
  * @symb R.mergeWithKey(f, { x: 1, y: 2 }, { y: 5, z: 3 }) = { x: 1, y: f('y', 2, 5), z: 3 }
  */
-var mergeWithKey = _curry3(function mergeWithKey(fn, l, r) {
-  var result = {};
-  var k;
-  l = l || {};
-  r = r || {};
+var mergeWithKey = _curry3(function mergeWithKey(fn: unknown, l: unknown, r: unknown): unknown {
+  var result: Record<string, unknown> = {};
+  var k: string;
+  var f = fn as (key: string, l: unknown, r: unknown) => unknown;
+  var left = (l || {}) as Record<string, unknown>;
+  var right = (r || {}) as Record<string, unknown>;
 
-  for (k in l) {
-    if (_has(k, l)) {
-      result[k] = _has(k, r) ? fn(k, l[k], r[k]) : l[k];
+  for (k in left) {
+    if (_has(k, left)) {
+      result[k] = _has(k, right) ? f(k, left[k], right[k]) : left[k];
     }
   }
 
-  for (k in r) {
-    if (_has(k, r) && !(_has(k, result))) {
-      result[k] = r[k];
+  for (k in right) {
+    if (_has(k, right) && !(_has(k, result))) {
+      result[k] = right[k];
     }
   }
 
