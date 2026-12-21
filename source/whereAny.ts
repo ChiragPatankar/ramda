@@ -36,7 +36,7 @@ import _has from './internal/_has.js';
  *      pred({a: 'foo', b: 'bar', x: 10, y: 20}); //=> true
  *      pred({a: 'foo', b: 'xxx', x: 11, y: 20}); //=> true
  */
-var whereAny = _curry2(function whereAny(spec: unknown, testObj: unknown): boolean {
+const whereAny = _curry2(function whereAny(spec: unknown, testObj: unknown): boolean {
   var specObj = spec as Record<string, (value: unknown) => unknown>;
   var test = testObj as Record<string, unknown>;
   for (var prop in specObj) {
