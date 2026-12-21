@@ -33,7 +33,7 @@ import _reduce from './internal/_reduce.js';
  *      const fullName = R.flow(personObj, [R.values, R.join(' ')]); //=> "Jane Doe"
  *      const givenName = R.flow('    ', [R.trim, R.when(R.isEmpty, R.always(fullName))]); //=> "Jane Doe"
  */
-var flow = _curry2(function flow(seed: unknown, pipeline: unknown): unknown {
+const flow = _curry2(function flow(seed: unknown, pipeline: unknown): unknown {
   return _reduce(applyTo, seed, pipeline);
 });
 
