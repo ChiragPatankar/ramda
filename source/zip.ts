@@ -20,14 +20,19 @@ import _curry2 from './internal/_curry2.js';
  *      R.zip([1, 2, 3], ['a', 'b', 'c']); //=> [[1, 'a'], [2, 'b'], [3, 'c']]
  * @symb R.zip([a, b, c], [d, e, f]) = [[a, d], [b, e], [c, f]]
  */
-var zip = _curry2(function zip(a, b) {
+var zip = _curry2(function zip(list1: unknown, list2: unknown): Array<[unknown, unknown]> {
+  var a = list1 as ArrayLike<unknown>;
+  var b = list2 as ArrayLike<unknown>;
   var len = Math.min(a.length, b.length);
-  var rv = Array(len);
+  var rv: Array<[unknown, unknown]> = Array(len);
   var idx = 0;
   while (idx < len) {
     rv[idx] = [a[idx], b[idx]];
     idx += 1;
   }
   return rv;
-});
+}) as {
+  <A, B>(list1: readonly A[], list2: readonly B[]): Array<[A, B]>;
+  <A>(list1: readonly A[]): <B>(list2: readonly B[]) => Array<[A, B]>;
+};
 export default zip;
