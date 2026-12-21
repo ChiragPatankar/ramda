@@ -3,11 +3,11 @@ import _isArray from './internal/_isArray.js';
 import _isString from './internal/_isString.js';
 import clone from './clone.js';
 
-var swapObject = function(indexA, indexB, o) {
-  var copy = clone(o);
+var swapObject = function(indexA: PropertyKey, indexB: PropertyKey, o: object) {
+  var copy = clone(o) as Record<PropertyKey, unknown>;
 
   var properties = Object.getOwnPropertyNames(copy);
-  if (properties.includes(indexA) && properties.includes(indexB)) {
+  if (properties.includes(indexA as string) && properties.includes(indexB as string)) {
     var tmp = copy[indexA];
 
     copy[indexA] = copy[indexB];
@@ -17,7 +17,7 @@ var swapObject = function(indexA, indexB, o) {
   return copy;
 };
 
-var swapList = function(indexA, indexB, list) {
+var swapList = function(indexA: number, indexB: number, list: unknown[]): unknown[] {
   var length = list.length;
   var result = list.slice();
 
@@ -31,7 +31,7 @@ var swapList = function(indexA, indexB, list) {
   if (positiveIndexB < 0 || positiveIndexB >= length) {return result;}
   if (positiveIndexA === positiveIndexB) {return result;}
 
-  result = []
+  result = ([] as unknown[])
     .concat(result.slice(0, positiveMin))
     .concat([result[positiveMax]])
     .concat(result.slice(positiveMin + 1, positiveMax))
@@ -41,8 +41,8 @@ var swapList = function(indexA, indexB, list) {
   return result;
 };
 
-var swapString = function(indexA, indexB, s) {
-  var result = swapList(indexA, indexB, s);
+var swapString = function(indexA: number, indexB: number, s: string) {
+  var result = swapList(indexA, indexB, s as unknown as unknown[]);
   return _isArray(result)
     ? result.join('')
     : result;
@@ -68,14 +68,14 @@ var swapString = function(indexA, indexB, s) {
  *      R.swap('a', 'b', {a: 1, b: 2}); //=> {a: 2, b: 1}
  *      R.swap(0, 2, 'foo'); //=> 'oof'
  */
-var swap = _curry3(function(indexA, indexB, o) {
+var swap = _curry3(function(indexA: unknown, indexB: unknown, o: unknown) {
   if (_isArray(o)) {
-    return swapList(indexA, indexB, o);
+    return swapList(indexA as number, indexB as number, o);
   } else if (_isString(o)) {
-    return swapString(indexA, indexB, o);
+    return swapString(indexA as number, indexB as number, o);
   } else {
-    return swapObject(indexA, indexB, o);
+    return swapObject(indexA as PropertyKey, indexB as PropertyKey, o as object);
   }
-});
+} as (a: unknown, b: unknown, c: unknown) => unknown);
 
 export default swap;
