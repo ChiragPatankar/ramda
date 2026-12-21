@@ -6,7 +6,7 @@ function _objectIs(a: unknown, b: unknown): boolean {
     return a !== 0 || 1 / a === 1 / (b as number);
   } else {
     // Step 6.a: NaN == NaN
-    return a !== a && b !== b;
+    return Number.isNaN(a) && Number.isNaN(b);
   }
 }
 
