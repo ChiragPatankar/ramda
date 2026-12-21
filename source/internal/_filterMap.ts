@@ -1,5 +1,5 @@
-export default function _filterMap(fn, map) {
-  var result = new Map();
+export default function _filterMap<K, V>(fn: (value: V) => unknown, map: Map<K, V>): Map<K, V> {
+  var result = new Map<K, V>();
   var iterator = map.entries();
   var current = iterator.next();
   while (!current.done) {
