@@ -1,4 +1,4 @@
-export default function _quote(s) {
+export default function _quote(s: string): string {
   var escaped = s
     .replace(/\\/g, '\\\\')
     .replace(/[\b]/g, '\\b')  // \b matches word boundary; [\b] matches backspace
