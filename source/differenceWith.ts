@@ -27,8 +27,8 @@ import _curry3 from './internal/_curry3.js';
  *      R.differenceWith(R.equals, [1, 2, 3, 3, 3], []); //=> [1, 2, 3]
  *      R.differenceWith(R.equals, [1, 2, 3, 3, 3], [1]); //=> [2, 3]
  */
-var differenceWith = _curry3(function differenceWith(pred, first, second) {
-  var out = [];
+var differenceWith = _curry3(function differenceWith(pred: (a: unknown, b: unknown) => boolean, first: ArrayLike<unknown>, second: ArrayLike<unknown>): unknown[] {
+  var out: unknown[] = [];
   var idx = 0;
   var firstLen = first.length;
   while (idx < firstLen) {
@@ -39,5 +39,12 @@ var differenceWith = _curry3(function differenceWith(pred, first, second) {
     idx += 1;
   }
   return out;
-});
+} as (a: unknown, b: unknown, c: unknown) => unknown) as unknown as {
+  <T>(pred: (a: T, b: T) => boolean, list1: ArrayLike<T>, list2: ArrayLike<T>): T[];
+  <T>(pred: (a: T, b: T) => boolean, list1: ArrayLike<T>): (list2: ArrayLike<T>) => T[];
+  <T>(pred: (a: T, b: T) => boolean): {
+    (list1: ArrayLike<T>, list2: ArrayLike<T>): T[];
+    (list1: ArrayLike<T>): (list2: ArrayLike<T>) => T[];
+  };
+};
 export default differenceWith;
