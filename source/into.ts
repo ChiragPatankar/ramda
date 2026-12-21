@@ -49,7 +49,7 @@ interface Transformer {
   '@@transducer/result': (acc: unknown) => unknown;
 }
 
-var into = _curry3(function into(acc: unknown, transducer: unknown, list: unknown): unknown {
+const into = _curry3(function into(acc: unknown, transducer: unknown, list: unknown): unknown {
   var accObj = acc as Record<string, unknown> | null | undefined;
   var xf = (transducer as (xf: unknown) => Transformer)(_isTransformer(accObj) ? acc : _stepCat(accObj));
   return _xReduce(xf, xf['@@transducer/init'](), list);
