@@ -19,5 +19,5 @@ import _curry2 from './internal/_curry2.js';
  *      t42(R.identity); //=> 42
  *      t42(R.add(1)); //=> 43
  */
-var applyTo = _curry2(function applyTo(x: unknown, f: unknown): unknown { return (f as (x: unknown) => unknown)(x); }) as <T, R>(x: T, f: (x: T) => R) => R;
+const applyTo = _curry2(function applyTo(x: unknown, f: unknown): unknown { return (f as (x: unknown) => unknown)(x); }) as <T, R>(x: T, f: (x: T) => R) => R;
 export default applyTo;
