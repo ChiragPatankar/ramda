@@ -44,7 +44,7 @@ interface Traversable {
   traverse?: (typeRep: TypeRepresentative, f: (x: unknown) => unknown) => unknown;
 }
 
-var sequence = _curry2(function sequence(F: unknown, traversable: unknown): unknown {
+const sequence = _curry2(function sequence(F: unknown, traversable: unknown): unknown {
   var rep = F as TypeRepresentative;
   var trav = traversable as Traversable;
   var of: OfFn = typeof rep['fantasy-land/of'] === 'function'
