@@ -25,7 +25,7 @@ import _mapKeys from './internal/_mapKeys.js';
  */
 type Obj<T> = Record<string, T>;
 
-var renameKeys = _curry2(function renameKeys<T>(
+const renameKeys = _curry2(function renameKeys<T>(
   mapping: Obj<string>,
   obj: Obj<T>
 ): Obj<T> {
