@@ -5,6 +5,31 @@ import _objectIs from './_objectIs.js';
 import keys from '../keys.js';
 import type from '../type.js';
 
+// Loosely-typed view of a value being compared; the runtime type tag
+// determines which members are actually present.
+interface Comparable {
+  [key: string]: unknown;
+  'fantasy-land/equals': (other: unknown) => boolean;
+  equals: (other: unknown) => boolean;
+  constructor: Function;
+  valueOf: () => unknown;
+  name: string;
+  message: string;
+  source: string;
+  global: boolean;
+  ignoreCase: boolean;
+  multiline: boolean;
+  sticky: boolean;
+  unicode: boolean;
+  dotAll: boolean;
+  hasIndices: boolean;
+  unicodeSets: boolean;
+  length: number;
+  size: number;
+  entries: () => Iterator<unknown>;
+  values: () => Iterator<unknown>;
+}
+
 /**
  * private _uniqContentEquals function.
  * That function is checking equality of 2 iterator contents as multisets,
@@ -17,11 +42,11 @@ import type from '../type.js';
  * - `[{v: 1}, {v: 1}, {v: 2}]` vs `[{v: 1}, {v: 2}, {v: 2}]` (unequal)
  * */
 
-function _uniqContentEquals(aIterator, bIterator, stackA, stackB) {
+function _uniqContentEquals(aIterator: Iterator<unknown>, bIterator: Iterator<unknown>, stackA: unknown[], stackB: unknown[]): boolean {
   var a = _arrayFromIterator(aIterator);
   var b = _arrayFromIterator(bIterator);
 
-  function eq(_a, _b) {
+  function eq(_a: unknown, _b: unknown): boolean {
     return _equals(_a, _b, stackA.slice(), stackB.slice());
   }
 
@@ -29,7 +54,7 @@ function _uniqContentEquals(aIterator, bIterator, stackA, stackB) {
     return false;
   }
 
-  var consumed = [];
+  var consumed: boolean[] = [];
   var idx = 0;
   while (idx < a.length) {
     var found = false;
@@ -50,7 +75,10 @@ function _uniqContentEquals(aIterator, bIterator, stackA, stackB) {
   return true;
 }
 
-export default function _equals(a, b, stackA, stackB) {
+export default function _equals(a_: unknown, b_: unknown, stackA: unknown[], stackB: unknown[]): boolean {
+  var a = a_ as Comparable;
+  var b = b_ as Comparable;
+
   if (_objectIs(a, b)) {
     return true;
   }
@@ -165,8 +193,8 @@ export default function _equals(a, b, stackA, stackB) {
       return false;
   }
 
-  var keysA = keys(a);
-  if (keysA.length !== keys(b).length) {
+  var keysA: string[] = keys(a) as string[];
+  if (keysA.length !== (keys(b) as string[]).length) {
     return false;
   }
 
