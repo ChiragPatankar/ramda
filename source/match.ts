@@ -22,7 +22,7 @@ import _curry2 from './internal/_curry2.js';
  *      R.match(/a/, 'b'); //=> []
  *      R.match(/a/, null); //=> TypeError: null does not have a method named "match"
  */
-var match = _curry2(function match(rx, str) {
-  return str.match(rx) || [];
-});
+var match = _curry2(function match(rx: unknown, str: unknown): string[] {
+  return (str as string).match(rx as RegExp) || [];
+}) as (rx: RegExp, str: string) => string[];
 export default match;
