@@ -16,9 +16,11 @@ import _curry2 from './internal/_curry2.js';
  *
  *      R.omit(['a', 'd'], {a: 1, b: 2, c: 3, d: 4}); //=> {b: 2, c: 3}
  */
-var omit = _curry2(function omit(names, obj) {
-  var result = {};
-  var index = {};
+var omit = _curry2(function omit(namesArg: unknown, objArg: unknown): unknown {
+  var names = namesArg as readonly string[];
+  var obj = objArg as Record<string, unknown>;
+  var result: Record<string, unknown> = {};
+  var index: Record<string, number> = {};
   var idx = 0;
   var len = names.length;
 
