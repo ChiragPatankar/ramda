@@ -2,6 +2,7 @@ import _curry2 from './internal/_curry2.js';
 import pipeWith from './pipeWith.js';
 import reverse from './reverse.js';
 
+type Fn = (...args: unknown[]) => unknown;
 
 /**
  * Performs right-to-left function composition using transforming function. The last function may have
@@ -28,7 +29,11 @@ import reverse from './reverse.js';
  *
  * @symb R.composeWith(f)([g, h, i])(...args) = f(g, f(h, i(...args)))
  */
-var composeWith = _curry2(function composeWith(xf, list) {
+var composeWith = _curry2(function composeWith(
+  this: unknown,
+  xf: (this: unknown, f: Fn, res: unknown) => unknown,
+  list: Fn[]
+) {
   return pipeWith.apply(this, [xf, reverse(list)]);
-});
+} as (a: unknown, b: unknown) => unknown);
 export default composeWith;
