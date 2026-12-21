@@ -28,7 +28,7 @@ import slice from './slice.js';
  *      R.drop(4, ['foo', 'bar', 'baz']); //=> []
  *      R.drop(3, 'ramda');               //=> 'da'
  */
-var drop = _curry2(_dispatchable(['drop'], _xdrop, function drop(n, xs) {
+var drop = _curry2(_dispatchable(['drop'], _xdrop, function drop(n: number, xs: ArrayLike<unknown>) {
   return slice(Math.max(0, n), Infinity, xs);
 }));
 export default drop;
