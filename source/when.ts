@@ -1,5 +1,7 @@
 import _curry3 from './internal/_curry3.js';
 
+type UnaryFn = (x: unknown) => unknown;
+
 
 /**
  * Tests the final argument by passing it to the given predicate function. If
@@ -29,7 +31,7 @@ import _curry3 from './internal/_curry3.js';
  *      truncate('12345');         //=> '12345'
  *      truncate('0123456789ABC'); //=> '0123456789…'
  */
-var when = _curry3(function when(pred, whenTrueFn, x) {
-  return pred(x) ? whenTrueFn(x) : x;
+var when = _curry3(function when(pred: unknown, whenTrueFn: unknown, x: unknown) {
+  return (pred as UnaryFn)(x) ? (whenTrueFn as UnaryFn)(x) : x;
 });
 export default when;
