@@ -24,7 +24,7 @@ import takeLast from './takeLast.js';
  *      R.endsWith(['c'], ['a', 'b', 'c'])    //=> true
  *      R.endsWith(['b'], ['a', 'b', 'c'])    //=> false
  */
-var endsWith = _curry2(function(suffix: unknown, list: unknown) {
+const endsWith = _curry2(function(suffix: unknown, list: unknown) {
   return equals(takeLast((suffix as ArrayLike<unknown>).length, list), suffix);
 });
 export default endsWith;
