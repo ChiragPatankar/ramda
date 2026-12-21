@@ -22,7 +22,7 @@ import defaultTo from './defaultTo.js';
  *      R.pathOr('N/A', ['a', 'b'], {a: {b: 2}}); //=> 2
  *      R.pathOr('N/A', ['a', 'b'], {c: {b: 2}}); //=> "N/A"
  */
-var pathOr = _curry3(function pathOr(d: unknown, p: unknown, obj: unknown): unknown {
+const pathOr = _curry3(function pathOr(d: unknown, p: unknown, obj: unknown): unknown {
   return defaultTo(d, _path(p as ReadonlyArray<string | number>, obj));
 }) as {
   <D>(d: D, p: ReadonlyArray<string | number>, obj: unknown): unknown;
