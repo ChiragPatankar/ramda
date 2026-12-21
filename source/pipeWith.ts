@@ -31,7 +31,7 @@ type Fn = (...args: unknown[]) => unknown;
  *      pipeWhileNotNil([R.prop('age'), R.inc ])({}) //=> undefined
  * @symb R.pipeWith(f)([g, h, i])(...args) = f(i, f(h, g(...args)))
  */
-var pipeWith = _curry2(function pipeWith(
+const pipeWith = _curry2(function pipeWith(
   xf: (this: unknown, f: Fn, res: unknown) => unknown,
   list: Fn[]
 ) {
