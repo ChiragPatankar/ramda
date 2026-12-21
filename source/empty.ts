@@ -32,7 +32,7 @@ import _isTypedArray from './internal/_isTypedArray.js';
  *      R.empty(Uint8Array.from('123')); //=> Uint8Array []
  *      R.empty(Set);                    //=> Set()
  */
-var empty = _curry1(function empty(x) {
+var empty = _curry1(function empty(x: any): unknown {
   return (
     (x != null && typeof x['fantasy-land/empty'] === 'function')
       ? x['fantasy-land/empty']()
