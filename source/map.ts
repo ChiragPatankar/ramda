@@ -42,7 +42,7 @@ import keys from './keys.js';
  * @symb R.map(f, { x: a, y: b }) = { x: f(a), y: f(b) }
  * @symb R.map(f, functor_o) = functor_o.map(f)
  */
-var map = _curry2(_dispatchable(['fantasy-land/map', 'map'], _xmap, function map(fn: (x: unknown) => unknown, functor: unknown) {
+const map = _curry2(_dispatchable(['fantasy-land/map', 'map'], _xmap, function map(fn: (x: unknown) => unknown, functor: unknown) {
   switch (Object.prototype.toString.call(functor)) {
     case '[object Function]': {
       const f = functor as (...args: unknown[]) => unknown;
