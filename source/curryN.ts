@@ -47,7 +47,7 @@ type CurriedFn = (...args: unknown[]) => unknown;
  *      const g = f(3);
  *      g(4); //=> 10
  */
-var curryN = _curry2((function curryN(length: number, fn: CurriedFn) {
+const curryN = _curry2((function curryN(length: number, fn: CurriedFn) {
   if (length === 1) {
     return _curry1(fn);
   }
