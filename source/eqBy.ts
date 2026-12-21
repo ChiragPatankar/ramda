@@ -19,7 +19,8 @@ import equals from './equals.js';
  *
  *      R.eqBy(Math.abs, 5, -5); //=> true
  */
-var eqBy = _curry3(function eqBy(f, x, y) {
-  return equals(f(x), f(y));
+var eqBy = _curry3(function eqBy(f: unknown, x: unknown, y: unknown): unknown {
+  const fn = f as (v: unknown) => unknown;
+  return equals(fn(x), fn(y));
 });
 export default eqBy;
