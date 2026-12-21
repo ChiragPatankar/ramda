@@ -28,13 +28,24 @@ import _objectIs from './internal/_objectIs.js';
  *      R.identical(0, -0); //=> false
  *      R.identical(NaN, NaN); //=> true
  */
-var identical = function(a, b) {
+interface UnaryIdentical {
+  (): UnaryIdentical;
+  (b: unknown): boolean;
+}
+
+interface Identical {
+  (): Identical;
+  (a: unknown): UnaryIdentical;
+  (a: unknown, b: unknown): boolean;
+}
+
+var identical: Identical = function(a?: unknown, b?: unknown): any {
   switch (arguments.length) {
     case 0:
       return identical;
     case 1:
       return (function() {
-        return function unaryIdentical(_b) {
+        return function unaryIdentical(_b?: unknown): any {
           switch (arguments.length) {
             case 0:
               return unaryIdentical;
