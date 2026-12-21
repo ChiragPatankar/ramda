@@ -19,14 +19,14 @@ import mean from './mean.js';
  *      R.median([7, 2, 10, 9]); //=> 8
  *      R.median([]); //=> NaN
  */
-var median = _curry1(function median(list) {
+var median = _curry1(function median(list: ArrayLike<number>) {
   var len = list.length;
   if (len === 0) {
     return NaN;
   }
   var width = 2 - len % 2;
   var idx = (len - width) / 2;
-  return mean(Array.prototype.slice.call(list, 0).sort(function(a, b) {
+  return mean(Array.prototype.slice.call(list, 0).sort(function(a: number, b: number): number {
     return a < b ? -1 : a > b ? 1 : 0;
   }).slice(idx, idx + width));
 });
