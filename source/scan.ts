@@ -26,7 +26,7 @@ import _xscan from './internal/_xscan.js';
  *      const factorials = R.scan(R.multiply, 1, numbers); //=> [1, 1, 2, 6, 24]
  * @symb R.scan(f, a, [b, c]) = [a, f(a, b), f(f(a, b), c)]
  */
-var scan = _curry3(_dispatchable([], _xscan, function scan<T, U>(fn: (acc: U, elem: T) => U, acc: U, list: ArrayLike<T>) {
+const scan = _curry3(_dispatchable([], _xscan, function scan<T, U>(fn: (acc: U, elem: T) => U, acc: U, list: ArrayLike<T>) {
   var idx = 0;
   var len = list.length;
   var result: U[] = Array(len + 1);
