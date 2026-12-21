@@ -33,12 +33,19 @@ import slice from './slice.js';
  *
  *      R.takeWhile(x => x !== 'd' , 'Ramda'); //=> 'Ram'
  */
-var takeWhile = _curry2(_dispatchable(['takeWhile'], _xtakeWhile, function takeWhile(fn, xs) {
+var takeWhile = _curry2(_dispatchable(['takeWhile'], _xtakeWhile, function takeWhile<T>(fn: (a: T) => unknown, xs: ArrayLike<T>) {
   var idx = 0;
   var len = xs.length;
   while (idx < len && fn(xs[idx])) {
     idx += 1;
   }
   return slice(0, idx, xs);
-}));
+})) as {
+  <T>(fn: (a: T) => unknown, xs: readonly T[]): T[];
+  (fn: (a: string) => unknown, xs: string): string;
+  <T>(fn: (a: T) => unknown): {
+    (xs: readonly T[]): T[];
+    (xs: string): string;
+  };
+};
 export default takeWhile;
