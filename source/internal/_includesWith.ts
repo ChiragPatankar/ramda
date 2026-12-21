@@ -1,4 +1,8 @@
-export default function _includesWith(pred, x, list) {
+export default function _includesWith<T, U>(
+  pred: (x: T, item: U) => unknown,
+  x: T,
+  list: ArrayLike<U>
+): boolean {
   var idx = 0;
   var len = list.length;
 
