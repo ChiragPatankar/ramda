@@ -15,5 +15,5 @@
  *
  *      R.T(); //=> true
  */
-var T = function(): boolean {return true;};
+const T = function(): boolean {return true;};
 export default T;
