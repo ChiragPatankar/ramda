@@ -2,8 +2,15 @@ import _curry2 from './internal/_curry2.js';
 
 
 // `Const` is a functor that effectively ignores the function given to `map`.
-var Const = function(x) {
-  return {value: x, 'fantasy-land/map': function() { return this; }};
+interface ConstFunctor {
+  value: unknown;
+  'fantasy-land/map': (this: ConstFunctor) => ConstFunctor;
+}
+
+type LensFn = (f: (x: unknown) => ConstFunctor) => (x: unknown) => ConstFunctor;
+
+var Const = function(x: unknown): ConstFunctor {
+  return {value: x, 'fantasy-land/map': function(this: ConstFunctor) { return this; }};
 };
 
 /**
@@ -27,9 +34,12 @@ var Const = function(x) {
  *      R.view(xLens, {x: 1, y: 2});  //=> 1
  *      R.view(xLens, {x: 4, y: 2});  //=> 4
  */
-var view = _curry2(function view(lens, x) {
+var view = _curry2(function view(lens: unknown, x: unknown): unknown {
   // Using `Const` effectively ignores the setter function of the `lens`,
   // leaving the value returned by the getter function unmodified.
-  return lens(Const)(x).value;
-});
+  return (lens as LensFn)(Const)(x).value;
+}) as {
+  (lens: unknown, x: unknown): unknown;
+  (lens: unknown): (x: unknown) => unknown;
+};
 export default view;
