@@ -30,7 +30,7 @@ import _assertPromise from './internal/_assertPromise.js';
  *      );
  *      recoverFromFailure(12345).then(console.log);
  */
-var otherwise = _curry2(function otherwise(f: unknown, p: unknown) {
+const otherwise = _curry2(function otherwise(f: unknown, p: unknown) {
   _assertPromise('otherwise', p as { then?: unknown } | null | undefined);
 
   return (p as Promise<unknown>).then(null, f as (reason: unknown) => unknown);
