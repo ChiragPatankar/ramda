@@ -33,7 +33,7 @@ type AnyFn = (this: unknown, ...args: unknown[]) => unknown;
  * @symb R.nAry(1, f)(a, b) = f(a)
  * @symb R.nAry(2, f)(a, b) = f(a, b)
  */
-var nAry = _curry2(function nAry(n: unknown, fn: AnyFn) {
+const nAry = _curry2(function nAry(n: unknown, fn: AnyFn) {
   switch (n) {
     case 0: return function(this: unknown) {return fn.call(this);};
     case 1: return function(this: unknown, a0: unknown) {return fn.call(this, a0);};
