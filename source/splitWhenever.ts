@@ -14,7 +14,7 @@ import _curryN from './internal/_curryN.js';
  *
  *      R.splitWhenever(R.equals(2), [1, 2, 3, 2, 4, 5, 2, 6, 7]); //=> [[1], [3], [4, 5], [6, 7]]
  */
-var splitWhenever = _curryN(2, [], (function splitWhenever<T>(pred: (a: T) => boolean, list: ArrayLike<T>) {
+const splitWhenever = _curryN(2, [], (function splitWhenever<T>(pred: (a: T) => boolean, list: ArrayLike<T>) {
   var acc: T[][] = [];
   var curr: T[] = [];
   for (var i = 0;i < list.length;i = i + 1) {
