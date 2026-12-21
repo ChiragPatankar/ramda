@@ -55,7 +55,7 @@ import _xwrap from './internal/_xwrap.js';
  *
  * @symb R.reduce(f, a, [b, c, d]) = f(f(f(a, b), c), d)
  */
-var reduce = _curry3(function(xf: unknown, acc: unknown, list: unknown): unknown {
+const reduce = _curry3(function(xf: unknown, acc: unknown, list: unknown): unknown {
   return _xReduce(typeof xf === 'function' ? _xwrap(xf as (acc: unknown, x: unknown) => unknown) : xf, acc, list);
 });
 export default reduce;
