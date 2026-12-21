@@ -26,7 +26,7 @@ import curryN from './internal/_curryN.js';
  *      containsInsensitive('o', 'FOO'); //=> true
  * @symb R.on(f, g, a, b) = f(g(a), g(b))
  */
-var on = curryN(4, [], function on(f: unknown, g: unknown, a: unknown, b: unknown): unknown {
+const on = curryN(4, [], function on(f: unknown, g: unknown, a: unknown, b: unknown): unknown {
   type Binary = (x: unknown, y: unknown) => unknown;
   type Unary = (x: unknown) => unknown;
   return (f as Binary)((g as Unary)(a), (g as Unary)(b));
