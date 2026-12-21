@@ -1,6 +1,8 @@
 import _curry1 from './internal/_curry1.js';
 import nAry from './nAry.js';
 
+type AnyFn = (this: unknown, ...args: unknown[]) => unknown;
+
 
 /**
  * Wraps a function of any arity (including nullary) in a function that accepts
@@ -30,7 +32,7 @@ import nAry from './nAry.js';
  *      takesTwoArgs(1, 2, 3); //=> [1, 2, undefined]
  * @symb R.binary(f)(a, b, c) = f(a, b)
  */
-var binary = _curry1(function binary(fn) {
+var binary = _curry1(function binary(fn: AnyFn) {
   return nAry(2, fn);
 });
 export default binary;
