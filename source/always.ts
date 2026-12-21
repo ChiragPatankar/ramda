@@ -20,7 +20,7 @@ import _curry1 from './internal/_curry1.js';
  *      const t = R.always('Tee');
  *      t(); //=> 'Tee'
  */
-var always = _curry1(function always(val) {
+var always = _curry1(function always<T>(val: T): () => T {
   return function() {
     return val;
   };
