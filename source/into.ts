@@ -43,8 +43,15 @@ import _stepCat from './internal/_stepCat.js';
  *      const intoArray = R.into([]);
  *      intoArray(transducer, numbers); //=> [2, 3]
  */
-var into = _curry3(function into(acc, transducer, list) {
-  var xf = transducer(_isTransformer(acc) ? acc : _stepCat(acc));
+interface Transformer {
+  '@@transducer/init': () => unknown;
+  '@@transducer/step': (acc: unknown, value: unknown) => unknown;
+  '@@transducer/result': (acc: unknown) => unknown;
+}
+
+var into = _curry3(function into(acc: unknown, transducer: unknown, list: unknown): unknown {
+  var accObj = acc as Record<string, unknown> | null | undefined;
+  var xf = (transducer as (xf: unknown) => Transformer)(_isTransformer(accObj) ? acc : _stepCat(accObj));
   return _xReduce(xf, xf['@@transducer/init'](), list);
-});
+}) as (acc: unknown, transducer: unknown, list: unknown) => unknown;
 export default into;
