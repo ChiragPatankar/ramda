@@ -26,7 +26,7 @@ import _curry2 from './internal/_curry2.js';
  *      R.unfold(f, 10); //=> [-10, -20, -30, -40, -50]
  * @symb R.unfold(f, x) = [f(x)[0], f(f(x)[1])[0], f(f(f(x)[1])[1])[0], ...]
  */
-var unfold = _curry2(function unfold(fn: unknown, seed: unknown): unknown[] {
+const unfold = _curry2(function unfold(fn: unknown, seed: unknown): unknown[] {
   var iterate = fn as (seed: unknown) => [unknown, unknown] | false;
   var pair = iterate(seed);
   var result: unknown[] = [];
