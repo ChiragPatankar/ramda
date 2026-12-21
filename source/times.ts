@@ -24,7 +24,7 @@ import _curry2 from './internal/_curry2.js';
  * @symb R.times(f, 1) = [f(0)]
  * @symb R.times(f, 2) = [f(0), f(1)]
  */
-var times = _curry2(function times(fn, n) {
+var times = _curry2(function times(fn: unknown, n: unknown): unknown[] {
   var len = Number(n);
 
   if (len < 0 || isNaN(len)) {
@@ -34,9 +34,12 @@ var times = _curry2(function times(fn, n) {
   var idx = 0;
   var list = Array(len);
   while (idx < len) {
-    list[idx] = fn(idx);
+    list[idx] = (fn as (i: number) => unknown)(idx);
     idx += 1;
   }
   return list;
-});
+}) as {
+  <T>(fn: (i: number) => T, n: number): T[];
+  <T>(fn: (i: number) => T): (n: number) => T[];
+};
 export default times;
