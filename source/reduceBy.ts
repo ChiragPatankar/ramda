@@ -52,7 +52,7 @@ import _xwrap from './internal/_xwrap.js';
  *      reduceBy(groupNames, [], toGrade, students)
  *      //=> {"A": ["Dora"], "B": ["Abby", "Curt"], "F": ["Bart"]}
  */
-var reduceBy = _curryN(4, [], _dispatchable([], _xreduceBy,
+const reduceBy = _curryN(4, [], _dispatchable([], _xreduceBy,
   function reduceBy(valueFn: (acc: unknown, elt: unknown) => unknown, valueAcc: unknown, keyFn: (elt: unknown) => string, list: unknown): unknown {
     var xf = _xwrap(function(acc: Record<string, unknown>, elt: unknown) {
       var key = keyFn(elt);
