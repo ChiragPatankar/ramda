@@ -18,7 +18,7 @@ import _curry3 from './internal/_curry3.js';
  *      R.move(0, 2, ['a', 'b', 'c', 'd', 'e', 'f']); //=> ['b', 'c', 'a', 'd', 'e', 'f']
  *      R.move(-1, 0, ['a', 'b', 'c', 'd', 'e', 'f']); //=> ['f', 'a', 'b', 'c', 'd', 'e'] list rotation
  */
-var move = _curry3(function(from: unknown, to: unknown, list: unknown) {
+const move = _curry3(function(from: unknown, to: unknown, list: unknown) {
   var length = (list as unknown[]).length;
   var result = (list as unknown[]).slice();
   var positiveFrom = (from as number) < 0 ? length + (from as number) : (from as number);
