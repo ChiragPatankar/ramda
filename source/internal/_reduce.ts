@@ -26,7 +26,7 @@ function _methodReduce<T, A>(
 
 type CreateReduceArgs = Parameters<typeof _createReduce>;
 
-var _reduce = _createReduce(
+const _reduce = _createReduce(
   _arrayReduce as CreateReduceArgs[0],
   _methodReduce as CreateReduceArgs[1],
   _iterableReduce as CreateReduceArgs[2]
