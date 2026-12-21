@@ -29,7 +29,7 @@ type Fn = (...args: unknown[]) => unknown;
  *
  * @symb R.composeWith(f)([g, h, i])(...args) = f(g, f(h, i(...args)))
  */
-var composeWith = _curry2(function composeWith(
+const composeWith = _curry2(function composeWith(
   this: unknown,
   xf: (this: unknown, f: Fn, res: unknown) => unknown,
   list: Fn[]
