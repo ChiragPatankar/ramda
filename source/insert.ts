@@ -20,7 +20,7 @@ import _curry3 from './internal/_curry3.js';
  *
  *      R.insert(2, 'x', [1,2,3,4]); //=> [1,2,'x',3,4]
  */
-var insert = _curry3(function insert(idx: unknown, elt: unknown, list: unknown): unknown[] {
+const insert = _curry3(function insert(idx: unknown, elt: unknown, list: unknown): unknown[] {
   const arr = list as ArrayLike<unknown>;
   idx = (idx as number) < arr.length && (idx as number) >= 0 ? idx : arr.length;
   var result = Array.prototype.slice.call(arr, 0);
