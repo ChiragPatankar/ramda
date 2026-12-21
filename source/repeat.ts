@@ -26,7 +26,7 @@ import times from './times.js';
  * @symb R.repeat(a, 1) = [a]
  * @symb R.repeat(a, 2) = [a, a]
  */
-var repeat = _curry2(function repeat(value: unknown, n: unknown): unknown[] {
+const repeat = _curry2(function repeat(value: unknown, n: unknown): unknown[] {
   return times(always(value) as (i: number) => unknown, n as number);
 }) as {
   <T>(value: T, n: number): T[];
