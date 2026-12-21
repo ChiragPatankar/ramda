@@ -29,7 +29,7 @@ import curry from './curry.js';
  *      R.sort(R.ascend(R.identity), unsorted);
  *      // => ['1', '10', '3', 'Bob', 'Älva', 'Ørjan']
  */
-var ascendNatural = curry(function ascendNatural(locales: string | string[], fn: (x: unknown) => string, a: unknown, b: unknown): number {
+const ascendNatural = curry(function ascendNatural(locales: string | string[], fn: (x: unknown) => string, a: unknown, b: unknown): number {
   const aa = fn(a);
   const bb = fn(b);
   return aa.localeCompare(bb, locales, { numeric: true });
