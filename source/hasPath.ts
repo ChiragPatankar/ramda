@@ -25,20 +25,24 @@ import isNil from './isNil.js';
  *      R.hasPath(['a', 'b'], {a: {c: 2}});         // => false
  *      R.hasPath(['a', 'b'], {});                  // => false
  */
-var hasPath = _curry2(function hasPath(_path, obj) {
+var hasPath = _curry2(function hasPath(path: unknown, obj: unknown): boolean {
+  var _path = path as PropertyKey[];
   if (_path.length === 0 || isNil(obj)) {
     return false;
   }
-  var val = obj;
+  var val = obj as Record<PropertyKey, unknown>;
   var idx = 0;
   while (idx < _path.length) {
     if (!isNil(val) && _has(_path[idx], val)) {
-      val = val[_path[idx]];
+      val = val[_path[idx]] as Record<PropertyKey, unknown>;
       idx += 1;
     } else {
       return false;
     }
   }
   return true;
-});
+}) as {
+  (path: readonly PropertyKey[]): (obj: unknown) => boolean;
+  (path: readonly PropertyKey[], obj: unknown): boolean;
+};
 export default hasPath;
