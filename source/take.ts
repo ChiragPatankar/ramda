@@ -47,7 +47,7 @@ import slice from './slice.js';
  * @symb R.take(1, [a, b]) = [a]
  * @symb R.take(2, [a, b]) = [a, b]
  */
-var take = _curry2(_dispatchable(['take'], _xtake, function take(n, xs) {
+var take = _curry2(_dispatchable(['take'], _xtake, function take(n: number, xs: string | ArrayLike<unknown>) {
   return slice(0, n < 0 ? Infinity : n, xs);
 }));
 export default take;
