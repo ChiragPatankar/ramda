@@ -24,7 +24,7 @@ import _nth from './internal/_nth.js';
  *      R.last('a');    //=> 'a'
  *      R.last('');     //=> undefined
  */
-var last = _curry1(function(list: ArrayLike<unknown>): unknown {
+const last = _curry1(function(list: ArrayLike<unknown>): unknown {
   return _nth(-1, list);
 }) as {
   (list: string): string | undefined;
