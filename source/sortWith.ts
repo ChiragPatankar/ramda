@@ -34,8 +34,10 @@ import _curry2 from './internal/_curry2.js';
  *      ]);
  *      ageNameSort(people); //=> [alice, clara, bob]
  */
-var sortWith = _curry2(function sortWith(fns, list) {
-  return Array.prototype.slice.call(list, 0).sort(function(a, b) {
+type Comparator<T> = (a: T, b: T) => number;
+
+var sortWith = _curry2(function sortWith(fns: Comparator<unknown>[], list: ArrayLike<unknown>): unknown[] {
+  return Array.prototype.slice.call(list, 0).sort(function(a: unknown, b: unknown): number {
     var result = 0;
     var i = 0;
     while (result === 0 && i < fns.length) {
@@ -44,5 +46,8 @@ var sortWith = _curry2(function sortWith(fns, list) {
     }
     return result;
   });
-});
+} as (a: unknown, b: unknown) => unknown) as unknown as {
+  <T>(fns: Comparator<T>[], list: ArrayLike<T>): T[];
+  <T>(fns: Comparator<T>[]): (list: ArrayLike<T>) => T[];
+};
 export default sortWith;
