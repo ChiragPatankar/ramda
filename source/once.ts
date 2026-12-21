@@ -22,7 +22,7 @@ import _curry1 from './internal/_curry1.js';
  *      addOneOnce(10); //=> 11
  *      addOneOnce(addOneOnce(50)); //=> 11
  */
-var once = _curry1(function once(fn: (this: unknown, ...args: unknown[]) => unknown) {
+const once = _curry1(function once(fn: (this: unknown, ...args: unknown[]) => unknown) {
   var called = false;
   var result: unknown, thrownValue: unknown;
   var threw = false;
