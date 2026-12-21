@@ -22,9 +22,9 @@ import _curry1 from './internal/_curry1.js';
  *      const f = new F();
  *      R.keysIn(f); //=> ['x', 'y']
  */
-var keysIn = _curry1(function keysIn(obj) {
+var keysIn = _curry1(function keysIn(obj: object): string[] {
   var prop;
-  var ks = [];
+  var ks: string[] = [];
   for (prop in obj) {
     ks[ks.length] = prop;
   }
