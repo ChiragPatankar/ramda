@@ -27,5 +27,5 @@ import _xdropLast from './internal/_xdropLast.js';
  *      R.dropLast(4, ['foo', 'bar', 'baz']); //=> []
  *      R.dropLast(3, 'ramda');               //=> 'ra'
  */
-var dropLast = _curry2(_dispatchable([], _xdropLast, _dropLast));
+const dropLast = _curry2(_dispatchable([], _xdropLast, _dropLast));
 export default dropLast;
