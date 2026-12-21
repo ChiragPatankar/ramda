@@ -31,12 +31,13 @@ import mergeWithKey from './mergeWithKey.js';
  *                         { b: true, c: { thing: 'bar', values: [15, 35] }});
  *      //=> { a: true, b: true, c: { thing: 'bar', values: [10, 20, 15, 35] }}
  */
-var mergeDeepWithKey = _curry3(function mergeDeepWithKey(fn, lObj, rObj) {
-  return mergeWithKey(function(k, lVal, rVal) {
+var mergeDeepWithKey = _curry3(function mergeDeepWithKey(fn: unknown, lObj: unknown, rObj: unknown): unknown {
+  var f = fn as (key: string, l: unknown, r: unknown) => unknown;
+  return mergeWithKey(function(k: string, lVal: unknown, rVal: unknown): unknown {
     if (_isObject(lVal) && _isObject(rVal)) {
       return mergeDeepWithKey(fn, lVal, rVal);
     } else {
-      return fn(k, lVal, rVal);
+      return f(k, lVal, rVal);
     }
   }, lObj, rObj);
 });
