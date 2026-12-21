@@ -30,5 +30,5 @@ import slice from './slice.js';
  *      R.tail('a');    //=> ''
  *      R.tail('');     //=> ''
  */
-var tail = _curry1(_checkForMethod('tail', slice(1, Infinity) as Function));
+const tail = _curry1(_checkForMethod('tail', slice(1, Infinity) as Function));
 export default tail;
