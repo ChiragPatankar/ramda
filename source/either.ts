@@ -34,7 +34,7 @@ import or from './or.js';
  *      R.either(Maybe.Just(false), Maybe.Just(55)); // => Maybe.Just(55)
  *      R.either([false, false, 'a'], [11]) // => [11, 11, "a"]
  */
-var either = _curry2(function either(f: unknown, g: unknown): unknown {
+const either = _curry2(function either(f: unknown, g: unknown): unknown {
   return _isFunction(f) ?
     function _either(this: unknown): unknown {
       return (f as Function).apply(this, arguments) || (g as Function).apply(this, arguments);
