@@ -28,7 +28,7 @@ import _xany from './internal/_xany.js';
  *      R.any(lessThan0)([1, 2]); //=> false
  *      R.any(lessThan2)([1, 2]); //=> true
  */
-var any = _curry2(_dispatchable(['any'], _xany, function any<T>(fn: (x: T) => unknown, list: ArrayLike<T>): boolean {
+const any = _curry2(_dispatchable(['any'], _xany, function any<T>(fn: (x: T) => unknown, list: ArrayLike<T>): boolean {
   var idx = 0;
   while (idx < list.length) {
     if (fn(list[idx])) {
