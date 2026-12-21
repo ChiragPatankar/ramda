@@ -42,19 +42,23 @@ import keys from './keys.js';
  * @symb R.map(f, { x: a, y: b }) = { x: f(a), y: f(b) }
  * @symb R.map(f, functor_o) = functor_o.map(f)
  */
-var map = _curry2(_dispatchable(['fantasy-land/map', 'map'], _xmap, function map(fn, functor) {
+var map = _curry2(_dispatchable(['fantasy-land/map', 'map'], _xmap, function map(fn: (x: unknown) => unknown, functor: unknown) {
   switch (Object.prototype.toString.call(functor)) {
-    case '[object Function]':
-      return curryN(functor.length, function() {
-        return fn.call(this, functor.apply(this, arguments));
+    case '[object Function]': {
+      const f = functor as (...args: unknown[]) => unknown;
+      return curryN(f.length, function(this: unknown) {
+        return fn.call(this, f.apply(this, arguments as unknown as unknown[]));
       });
-    case '[object Object]':
-      return _arrayReduce(function(acc, key) {
-        acc[key] = fn(functor[key]);
+    }
+    case '[object Object]': {
+      const obj = functor as Record<string, unknown>;
+      return _arrayReduce(function(acc: Record<string, unknown>, key: string) {
+        acc[key] = fn(obj[key]);
         return acc;
-      }, {}, keys(functor));
+      }, {} as Record<string, unknown>, keys(obj) as string[]);
+    }
     default:
-      return _map(fn, functor);
+      return _map(fn, functor as ArrayLike<unknown>);
   }
 }));
 export default map;
