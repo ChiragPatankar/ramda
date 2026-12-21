@@ -26,7 +26,7 @@ type Count = {
   <T>(pred: Pred<T>): (list: readonly T[]) => number;
 };
 
-var count = curry(function<T>(pred: Pred<T>, list: readonly T[]): number {
+const count = curry(function<T>(pred: Pred<T>, list: readonly T[]): number {
   return _reduce(function(a: number, e: T) { return pred(e) ? a + 1 : a; }, 0, list) as number;
 } as (...args: unknown[]) => unknown) as Count;
 
