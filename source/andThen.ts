@@ -42,9 +42,10 @@ import _assertPromise from './internal/_assertPromise.js';
  *
  *      getMemberName('bob@gmail.com').then(console.log);
  */
-var andThen = _curry2(function andThen(f, p) {
-  _assertPromise('andThen', p);
+var andThen = _curry2(function andThen(f: unknown, p: unknown) {
+  const promise = p as PromiseLike<unknown> | null | undefined;
+  _assertPromise('andThen', promise);
 
-  return p.then(f);
+  return (promise as PromiseLike<unknown>).then(f as (value: unknown) => unknown);
 });
 export default andThen;
