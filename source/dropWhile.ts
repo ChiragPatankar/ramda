@@ -32,7 +32,7 @@ import slice from './slice.js';
  *
  *      R.dropWhile(x => x !== 'd' , 'Ramda'); //=> 'da'
  */
-var dropWhile = _curry2(_dispatchable(['dropWhile'], _xdropWhile, function dropWhile<T>(pred: (a: T) => unknown, xs: ArrayLike<T>) {
+const dropWhile = _curry2(_dispatchable(['dropWhile'], _xdropWhile, function dropWhile<T>(pred: (a: T) => unknown, xs: ArrayLike<T>) {
   var idx = 0;
   var len = xs.length;
   while (idx < len && pred(xs[idx])) {
