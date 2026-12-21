@@ -25,7 +25,7 @@ type AnyFn = (...args: unknown[]) => unknown;
  *      const uncurriedAddFour = R.uncurryN(4, addFour);
  *      uncurriedAddFour(1, 2, 3, 4); //=> 10
  */
-var uncurryN = _curry2((function uncurryN(depth: number, fn: AnyFn) {
+const uncurryN = _curry2((function uncurryN(depth: number, fn: AnyFn) {
   return curryN(depth, function(this: unknown) {
     var currentDepth = 1;
     var value: unknown = fn;
