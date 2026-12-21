@@ -25,7 +25,10 @@ import _nth from './internal/_nth.js';
  *      R.head('a');    //=> 'a'
  *      R.head('');     //=> undefined
  */
-var head = _curry1(function(list) {
+var head = _curry1(function(list: ArrayLike<unknown>): unknown {
   return _nth(0, list);
-});
+}) as {
+  (list: string): string | undefined;
+  <T>(list: ArrayLike<T>): T | undefined;
+};
 export default head;
