@@ -18,11 +18,11 @@ export default function _indexOf(list: ArrayLike<unknown> & Partial<Pick<unknown
             idx += 1;
           }
           return -1;
-        } else if (a !== a) {
+        } else if (Number.isNaN(a)) {
           // NaN
           while (idx < list.length) {
             item = list[idx];
-            if (typeof item === 'number' && item !== item) {
+            if (typeof item === 'number' && Number.isNaN(item)) {
               return idx;
             }
             idx += 1;
