@@ -38,7 +38,7 @@ import reduce from './reduce.js';
  */
 type Pair = [(this: unknown, ...args: unknown[]) => unknown, (this: unknown, ...args: unknown[]) => unknown];
 
-var cond = _curry1(function cond(this: unknown, pairs: Pair[]) {
+const cond = _curry1(function cond(this: unknown, pairs: Pair[]) {
   var arity = reduce(
     max,
     0,
