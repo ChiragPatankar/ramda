@@ -22,7 +22,17 @@ import _path from './internal/_path.js';
  *      R.pathSatisfies(y => y > 0, ['x', 'y'], {x: {y: 2}}); //=> true
  *      R.pathSatisfies(R.is(Object), [], {x: {y: 2}}); //=> true
  */
-var pathSatisfies = _curry3(function pathSatisfies(pred, propPath, obj) {
+type Pred = (value: unknown) => boolean;
+type Path = ReadonlyArray<string | number>;
+
+var pathSatisfies = _curry3(function pathSatisfies(pred: Pred, propPath: Path, obj: unknown) {
   return pred(_path(propPath, obj));
-});
+} as (pred: unknown, propPath: unknown, obj: unknown) => boolean) as {
+  (pred: Pred): {
+    (propPath: Path): (obj: unknown) => boolean;
+    (propPath: Path, obj: unknown): boolean;
+  };
+  (pred: Pred, propPath: Path): (obj: unknown) => boolean;
+  (pred: Pred, propPath: Path, obj: unknown): boolean;
+};
 export default pathSatisfies;
