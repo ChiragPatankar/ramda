@@ -52,7 +52,7 @@ import _curry3 from './internal/_curry3.js';
  */
 type Reduced = { '@@transducer/reduced': unknown; '@@transducer/value': unknown };
 
-var reduceRight = _curry3(function reduceRight(fnArg: unknown, acc: unknown, listArg: unknown): unknown {
+const reduceRight = _curry3(function reduceRight(fnArg: unknown, acc: unknown, listArg: unknown): unknown {
   var fn = fnArg as (x: unknown, acc: unknown) => unknown;
   var list = listArg as ArrayLike<unknown>;
   var idx = list.length - 1;
