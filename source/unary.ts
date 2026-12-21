@@ -32,7 +32,7 @@ type AnyFn = (this: unknown, ...args: unknown[]) => unknown;
  *      takesOneArg(1, 2); //=> [1, undefined]
  * @symb R.unary(f)(a, b, c) = f(a)
  */
-var unary = _curry1(function unary(fn: AnyFn) {
+const unary = _curry1(function unary(fn: AnyFn) {
   return nAry(1, fn);
 });
 export default unary;
