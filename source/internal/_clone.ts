@@ -1,6 +1,18 @@
 import _cloneRegExp from './_cloneRegExp.js';
 import type from '../type.js';
 
+interface ObjectMap {
+  map: Record<string, Array<[unknown, unknown]>>;
+  length: number;
+  set(key: unknown, value: unknown): void;
+  hash(key: unknown): string;
+  get(key: unknown): unknown;
+}
+
+interface ObjectMapConstructor {
+  new (): ObjectMap;
+  prototype: ObjectMap;
+}
 
 /**
  * Copies an object.
@@ -10,16 +22,16 @@ import type from '../type.js';
  * @param {Boolean} deep Whether or not to perform deep cloning.
  * @return {*} The copied value.
  */
-export default function _clone(value, deep, map) {
+export default function _clone(value: any, deep?: boolean, map?: ObjectMap): any {
 
-  map || (map = new _ObjectMap());
+  map || (map = new (_ObjectMap as unknown as ObjectMapConstructor)());
 
   // this avoids the slower switch with a quick if decision removing some milliseconds in each run.
   if (_isPrimitive(value)) {
     return value;
   }
 
-  var copy = function copy(copiedValue) {
+  var copy = function copy(copiedValue: any) {
     // Check for circular and same references on the object graph and return its corresponding clone.
     var cachedCopy = map.get(value);
 
@@ -68,7 +80,7 @@ export default function _clone(value, deep, map) {
   }
 }
 
-function copyError(value, copy, deep, map) {
+function copyError(value: any, copy: (copiedValue: any) => any, deep: boolean | undefined, map: ObjectMap): any {
   var cachedCopy = map.get(value);
   if (cachedCopy) {
     return cachedCopy;
@@ -81,7 +93,7 @@ function copyError(value, copy, deep, map) {
   // `message`, `stack`, `cause` and `errors` (`AggregateError`) are non-enumerable own
   // properties, so they are skipped by the enumerable copy above and must be
   // carried over explicitly.
-  ['message', 'stack', 'cause', 'errors'].forEach(function(key) {
+  ['message', 'stack', 'cause', 'errors'].forEach(function(key: string) {
     if (Object.prototype.hasOwnProperty.call(value, key)) {
       result[key] = deep ? _clone(value[key], true, map) : value[key];
     }
@@ -89,17 +101,17 @@ function copyError(value, copy, deep, map) {
   return result;
 }
 
-function _isPrimitive(param) {
+function _isPrimitive(param: unknown): boolean {
   var type = typeof param;
   return param == null || (type != 'object' && type != 'function');
 }
 
-function _ObjectMap() {
+function _ObjectMap(this: ObjectMap) {
   this.map = {};
   this.length = 0;
 }
 
-_ObjectMap.prototype.set = function(key, value) {
+_ObjectMap.prototype.set = function(this: ObjectMap, key: unknown, value: unknown) {
   var hashedKey = this.hash(key);
 
   var bucket = this.map[hashedKey];
@@ -111,15 +123,15 @@ _ObjectMap.prototype.set = function(key, value) {
   this.length += 1;
 };
 
-_ObjectMap.prototype.hash = function(key) {
-  var hashedKey = [];
+_ObjectMap.prototype.hash = function(this: ObjectMap, key: any): string {
+  var hashedKey: string[] = [];
   for (var value in key) {
     hashedKey.push(Object.prototype.toString.call(key[value]));
   }
   return hashedKey.join();
 };
 
-_ObjectMap.prototype.get = function(key) {
+_ObjectMap.prototype.get = function(this: ObjectMap, key: unknown): unknown {
 
   /**
    * depending on the number of objects to be cloned is faster to just iterate over the items in the map just because the hash function is so costly,
