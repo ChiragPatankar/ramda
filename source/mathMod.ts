@@ -35,9 +35,9 @@ import _isInteger from './internal/_isInteger.js';
  *      seventeenMod(4);  //=> 1
  *      seventeenMod(10); //=> 7
  */
-var mathMod = _curry2(function mathMod(m, p) {
+var mathMod = _curry2(function mathMod(m: unknown, p: unknown): number {
   if (!_isInteger(m)) { return NaN; }
-  if (!_isInteger(p) || p < 1) { return NaN; }
-  return ((m % p) + p) % p;
-});
+  if (!_isInteger(p) || (p as number) < 1) { return NaN; }
+  return (((m as number) % (p as number)) + (p as number)) % (p as number);
+}) as (m: number, p: number) => number;
 export default mathMod;
