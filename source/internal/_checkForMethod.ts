@@ -11,8 +11,11 @@ import _isArray from './_isArray.js';
  * @param {String} methodname property to check for a custom implementation
  * @return {Object} Whatever the return value of the method is.
  */
-export default function _checkForMethod(methodname, fn) {
-  return function() {
+export default function _checkForMethod(
+  methodname: string,
+  fn: Function
+): (this: unknown, ...args: any[]) => any {
+  return function(this: unknown) {
     var length = arguments.length;
     if (length === 0) {
       return fn();
