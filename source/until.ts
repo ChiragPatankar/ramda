@@ -20,10 +20,10 @@ import _curry3 from './internal/_curry3.js';
  *
  *      R.until(R.gt(R.__, 100), R.multiply(2))(1) // => 128
  */
-var until = _curry3(function until(pred, fn, init) {
+var until = _curry3(function until(pred: unknown, fn: unknown, init: unknown): unknown {
   var val = init;
-  while (!pred(val)) {
-    val = fn(val);
+  while (!(pred as (x: unknown) => boolean)(val)) {
+    val = (fn as (x: unknown) => unknown)(val);
   }
   return val;
 });
