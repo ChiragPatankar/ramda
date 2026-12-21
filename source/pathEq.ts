@@ -28,7 +28,11 @@ import equals from './equals.js';
  *      const isFamous = R.pathEq(90210, ['address', 'zipCode']);
  *      R.filter(isFamous, users); //=> [ user1 ]
  */
-var pathEq = _curry3(function pathEq(val, pathAr, obj) {
-  return equals(_path(pathAr, obj), val);
-});
+var pathEq = _curry3(function pathEq(val: unknown, pathAr: unknown, obj: unknown): unknown {
+  return equals(_path(pathAr as ReadonlyArray<string | number>, obj), val);
+}) as {
+  (val: unknown, pathAr: ReadonlyArray<string | number>, obj: unknown): boolean;
+  (val: unknown, pathAr: ReadonlyArray<string | number>): (obj: unknown) => boolean;
+  (val: unknown): (pathAr: ReadonlyArray<string | number>, obj: unknown) => boolean;
+};
 export default pathEq;
