@@ -49,7 +49,7 @@ interface Traversable {
   traverse?: (typeRep: TypeRepresentative, f: MapFn) => unknown;
 }
 
-var traverse = _curry3(function traverse(F: unknown, fn: unknown, traversable: unknown): unknown {
+const traverse = _curry3(function traverse(F: unknown, fn: unknown, traversable: unknown): unknown {
   var f = fn as MapFn;
   var rep = F as TypeRepresentative;
   var trav = traversable as Traversable;
