@@ -25,7 +25,7 @@ import _curry2 from './internal/_curry2.js';
  *      resetToDefault({x: 5, y: 2}); //=> {x: 0, y: 2}
  * @symb R.mergeLeft(a, b) = {...b, ...a}
  */
-var mergeLeft = _curry2(function mergeLeft(l: unknown, r: unknown): object {
+const mergeLeft = _curry2(function mergeLeft(l: unknown, r: unknown): object {
   return _objectAssign({}, r, l);
 }) as {
   <L extends object>(l: L): <R extends object>(r: R) => R & L;
