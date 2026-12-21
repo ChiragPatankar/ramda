@@ -1,7 +1,15 @@
 import _includes from './_includes.js';
 
+type SetItems = Record<string, boolean | unknown[] | boolean[] | Record<string, boolean>>;
 
-function _Set() {
+interface SetInstance {
+  _nativeSet: Set<unknown> | null;
+  _items: SetItems;
+  add(item: unknown): boolean;
+  has(item: unknown): boolean;
+}
+
+function _Set(this: SetInstance) {
   /* globals Set */
   this._nativeSet = typeof Set === 'function' ? new Set() : null;
   this._items = {};
@@ -11,7 +19,7 @@ function _Set() {
 // @param item The item to add to the Set
 // @returns {boolean} true if the item did not exist prior, otherwise false
 //
-_Set.prototype.add = function(item) {
+_Set.prototype.add = function(this: SetInstance, item: unknown): boolean {
   return !hasOrAdd(item, true, this);
 };
 
@@ -19,7 +27,7 @@ _Set.prototype.add = function(item) {
 // @param item The item to check for existence in the Set
 // @returns {boolean} true if the item exists in the Set, otherwise false
 //
-_Set.prototype.has = function(item) {
+_Set.prototype.has = function(this: SetInstance, item: unknown): boolean {
   return hasOrAdd(item, false, this);
 };
 
@@ -33,14 +41,14 @@ _Set.prototype.has = function(item) {
 // @param set        The set instance to check or add to.
 // @return {boolean} true if the item already existed, otherwise false.
 //
-function hasOrAdd(item, shouldAdd, set) {
-  var type = typeof item;
-  var prevSize, newSize;
+function hasOrAdd(item: unknown, shouldAdd: boolean, set: SetInstance): boolean {
+  var type: string = typeof item;
+  var prevSize: number, newSize: number;
   switch (type) {
     case 'string':
     case 'number':
       // distinguish between +0 and -0
-      if (item === 0 && 1 / item === -Infinity) {
+      if (item === 0 && 1 / (item as number) === -Infinity) {
         if (set._items['-0']) {
           return true;
         } else {
@@ -64,14 +72,14 @@ function hasOrAdd(item, shouldAdd, set) {
         if (!(type in set._items)) {
           if (shouldAdd) {
             set._items[type] = {};
-            set._items[type][item] = true;
+            (set._items[type] as Record<string, boolean>)[item as string | number] = true;
           }
           return false;
-        } else if (item in set._items[type]) {
+        } else if ((item as string | number) in (set._items[type] as Record<string, boolean>)) {
           return true;
         } else {
           if (shouldAdd) {
-            set._items[type][item] = true;
+            (set._items[type] as Record<string, boolean>)[item as string | number] = true;
           }
           return false;
         }
@@ -82,11 +90,11 @@ function hasOrAdd(item, shouldAdd, set) {
       // representing [ falseExists, trueExists ]
       if (type in set._items) {
         var bIdx = item ? 1 : 0;
-        if (set._items[type][bIdx]) {
+        if ((set._items[type] as boolean[])[bIdx]) {
           return true;
         } else {
           if (shouldAdd) {
-            set._items[type][bIdx] = true;
+            (set._items[type] as boolean[])[bIdx] = true;
           }
           return false;
         }
@@ -115,9 +123,9 @@ function hasOrAdd(item, shouldAdd, set) {
           }
           return false;
         }
-        if (!_includes(item, set._items[type])) {
+        if (!_includes(item, set._items[type] as unknown[])) {
           if (shouldAdd) {
-            set._items[type].push(item);
+            (set._items[type] as unknown[]).push(item);
           }
           return false;
         }
@@ -156,9 +164,9 @@ function hasOrAdd(item, shouldAdd, set) {
         return false;
       }
       // scan through all previously applied items
-      if (!_includes(item, set._items[type])) {
+      if (!_includes(item, set._items[type] as unknown[])) {
         if (shouldAdd) {
-          set._items[type].push(item);
+          (set._items[type] as unknown[]).push(item);
         }
         return false;
       }
