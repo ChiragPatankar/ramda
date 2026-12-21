@@ -28,5 +28,5 @@ import _chain from './internal/_chain.js';
  *
  *      R.chain(R.append, R.head)([1, 2, 3]); //=> [1, 2, 3, 1]
  */
-var chain = _curry2(_chain);
+const chain = _curry2(_chain);
 export default chain;
