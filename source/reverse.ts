@@ -26,7 +26,7 @@ import _isString from './internal/_isString.js';
  *      R.reverse('a');        //=> 'a'
  *      R.reverse('');         //=> ''
  */
-var reverse = _curry1(function reverse<T>(list: string | ArrayLike<T>): string | T[] {
+const reverse = _curry1(function reverse<T>(list: string | ArrayLike<T>): string | T[] {
   return _isString(list)
     ? (list as string).split('').reverse().join('')
     : Array.prototype.slice.call(list as ArrayLike<T>, 0).reverse();
