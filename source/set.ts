@@ -25,7 +25,7 @@ import over from './over.js';
  *      R.set(xLens, 4, {x: 1, y: 2});  //=> {x: 4, y: 2}
  *      R.set(xLens, 8, {x: 1, y: 2});  //=> {x: 8, y: 2}
  */
-var set = _curry3(function set(lens: unknown, v: unknown, x: unknown): unknown {
+const set = _curry3(function set(lens: unknown, v: unknown, x: unknown): unknown {
   return over(lens, always(v) as (y: unknown) => unknown, x);
 });
 export default set;
