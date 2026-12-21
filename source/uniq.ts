@@ -19,5 +19,5 @@ import uniqBy from './uniqBy.js';
  *      R.uniq([1, '1']);     //=> [1, '1']
  *      R.uniq([[42], [42]]); //=> [[42]]
  */
-var uniq: <T>(list: ArrayLike<T>) => T[] = uniqBy(identity) as <T>(list: ArrayLike<T>) => T[];
+const uniq: <T>(list: ArrayLike<T>) => T[] = uniqBy(identity) as <T>(list: ArrayLike<T>) => T[];
 export default uniq;
