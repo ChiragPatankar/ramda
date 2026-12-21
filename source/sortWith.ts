@@ -36,7 +36,7 @@ import _curry2 from './internal/_curry2.js';
  */
 type Comparator<T> = (a: T, b: T) => number;
 
-var sortWith = _curry2(function sortWith(fns: Comparator<unknown>[], list: ArrayLike<unknown>): unknown[] {
+const sortWith = _curry2(function sortWith(fns: Comparator<unknown>[], list: ArrayLike<unknown>): unknown[] {
   return Array.prototype.slice.call(list, 0).sort(function(a: unknown, b: unknown): number {
     var result = 0;
     var i = 0;
