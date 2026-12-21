@@ -27,5 +27,5 @@ import reject from './reject.js';
  *      R.partition(R.includes('s'), { a: 'sss', b: 'ttt', foo: 'bars' });
  *      // => [ { a: 'sss', foo: 'bars' }, { b: 'ttt' }  ]
  */
-var partition = juxt([filter, reject]);
+const partition = juxt([filter, reject]);
 export default partition;
