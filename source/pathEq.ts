@@ -28,7 +28,7 @@ import equals from './equals.js';
  *      const isFamous = R.pathEq(90210, ['address', 'zipCode']);
  *      R.filter(isFamous, users); //=> [ user1 ]
  */
-var pathEq = _curry3(function pathEq(val: unknown, pathAr: unknown, obj: unknown): unknown {
+const pathEq = _curry3(function pathEq(val: unknown, pathAr: unknown, obj: unknown): unknown {
   return equals(_path(pathAr as ReadonlyArray<string | number>, obj), val);
 }) as {
   (val: unknown, pathAr: ReadonlyArray<string | number>, obj: unknown): boolean;
