@@ -27,7 +27,7 @@ import filter from './filter.js';
  *
  *      R.reject(isOdd, {a: 1, b: 2, c: 3, d: 4}); //=> {b: 2, d: 4}
  */
-var reject = _curry2(function reject(pred, filterable) {
-  return filter(_complement(pred), filterable);
+var reject = _curry2(function reject(pred: unknown, filterable: unknown) {
+  return filter(_complement(pred as (this: unknown, ...args: unknown[]) => unknown), filterable);
 });
 export default reject;
