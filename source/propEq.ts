@@ -30,7 +30,11 @@ import equals from './equals.js';
  *      const hasBrownHair = R.propEq('brown', 'hair');
  *      R.filter(hasBrownHair, kids); //=> [fred, rusty]
  */
-var propEq = _curry3(function propEq(val, name, obj) {
-  return equals(val, prop(name, obj));
-});
+var propEq = _curry3(function propEq(val: unknown, name: unknown, obj: unknown): unknown {
+  return equals(val, (prop as (name: unknown, obj: unknown) => unknown)(name, obj));
+}) as {
+  (val: unknown, name: string | number, obj: unknown): boolean;
+  (val: unknown, name: string | number): (obj: unknown) => boolean;
+  (val: unknown): (name: string | number, obj: unknown) => boolean;
+};
 export default propEq;
