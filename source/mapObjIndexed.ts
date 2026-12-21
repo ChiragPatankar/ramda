@@ -26,7 +26,7 @@ import keys from './keys.js';
  */
 type Obj<T> = Record<string, T>;
 
-var mapObjIndexed = _curry2(function mapObjIndexed<T, U>(
+const mapObjIndexed = _curry2(function mapObjIndexed<T, U>(
   fn: (value: T, key: string, obj: Obj<T>) => U,
   obj: Obj<T>
 ): Obj<U> {
