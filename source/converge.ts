@@ -34,11 +34,13 @@ import reduce from './reduce.js';
  *
  * @symb R.converge(f, [g, h])(a, b) = f(g(a, b), h(a, b))
  */
-var converge = _curry2(function converge(after, fns) {
-  return curryN(reduce(max, 0, pluck('length', fns)), function() {
-    var args = arguments;
+var converge = _curry2(function converge(_after: unknown, _fns: unknown) {
+  var after = _after as (...args: unknown[]) => unknown;
+  var fns = _fns as Array<(...args: unknown[]) => unknown>;
+  return curryN(reduce(max, 0, pluck('length', fns)) as number, function(this: unknown) {
+    var args = arguments as unknown as unknown[];
     var context = this;
-    return after.apply(context, _map(function(fn) {
+    return after.apply(context, _map(function(fn: (...args: unknown[]) => unknown) {
       return fn.apply(context, args);
     }, fns));
   });
