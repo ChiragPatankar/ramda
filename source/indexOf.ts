@@ -27,7 +27,7 @@ type IndexOf = {
   <T>(target: T): (xs: readonly T[]) => number;
 };
 
-var indexOf = _curry2(function indexOf<T>(target: T, xs: readonly T[]): number {
+const indexOf = _curry2(function indexOf<T>(target: T, xs: readonly T[]): number {
   return typeof xs.indexOf === 'function' && !_isArray(xs) ?
     xs.indexOf(target) :
     _indexOf(xs, target, 0);
