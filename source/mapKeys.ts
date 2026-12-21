@@ -19,6 +19,9 @@ import _mapKeys from './internal/_mapKeys.js';
  *
  *      R.mapKeys(toUpper, {foo: 1, bar: 2, baz: 3}) //=> {FOO: 1, BAR: 2, BAZ: 3}
  */
-var mapKeys = _curry2(_mapKeys);
+var mapKeys = _curry2(_mapKeys as (fn: unknown, obj: unknown) => unknown) as {
+  <K extends PropertyKey>(fn: (key: string) => K): <T extends object>(obj: T) => Record<PropertyKey, T[keyof T]>;
+  <T extends object, K extends PropertyKey>(fn: (key: string) => K, obj: T): Record<PropertyKey, T[keyof T]>;
+};
 
 export default mapKeys;
