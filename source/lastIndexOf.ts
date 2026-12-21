@@ -22,11 +22,16 @@ import equals from './equals.js';
  *      R.lastIndexOf(3, [-1,3,3,0,1,2,3,4]); //=> 6
  *      R.lastIndexOf(10, [1,2,3,4]); //=> -1
  */
-var lastIndexOf = _curry2(function lastIndexOf(target, xs) {
+type LastIndexOf = {
+  <T>(target: T, xs: readonly T[]): number;
+  <T>(target: T): (xs: readonly T[]) => number;
+};
+
+const lastIndexOf = _curry2(function lastIndexOf<T>(target: T, xs: readonly T[]): number {
   if (typeof xs.lastIndexOf === 'function' && !_isArray(xs)) {
     return xs.lastIndexOf(target);
   } else {
-    var idx = xs.length - 1;
+    let idx = xs.length - 1;
     while (idx >= 0) {
       if (equals(xs[idx], target)) {
         return idx;
@@ -35,5 +40,5 @@ var lastIndexOf = _curry2(function lastIndexOf(target, xs) {
     }
     return -1;
   }
-});
+} as (a: unknown, b: unknown) => unknown) as LastIndexOf;
 export default lastIndexOf;
