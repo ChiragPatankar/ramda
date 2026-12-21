@@ -21,7 +21,15 @@ import slice from './slice.js';
  *      R.splitAt(5, 'hello world');      //=> ['hello', ' world']
  *      R.splitAt(-1, 'foobar');          //=> ['fooba', 'r']
  */
-var splitAt = _curry2(function splitAt(index, array) {
-  return [slice(0, index, array), slice(index, length(array), array)];
-});
+var splitAt = _curry2(function splitAt(index: unknown, array: unknown): unknown {
+  const list = array as ArrayLike<unknown>;
+  return [slice(0, index as number, list), slice(index as number, length(list), list)];
+}) as {
+  (index: number, array: string): [string, string];
+  <T>(index: number, array: readonly T[]): [T[], T[]];
+  (index: number): {
+    (array: string): [string, string];
+    <T>(array: readonly T[]): [T[], T[]];
+  };
+};
 export default splitAt;
