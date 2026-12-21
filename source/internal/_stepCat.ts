@@ -7,7 +7,7 @@ import objOf from '../objOf.js';
 
 var _stepCatArray = {
   '@@transducer/init': Array,
-  '@@transducer/step': function(xs, x) {
+  '@@transducer/step': function(xs: unknown[], x: unknown): unknown[] {
     xs.push(x);
     return xs;
   },
@@ -15,21 +15,21 @@ var _stepCatArray = {
 };
 var _stepCatString = {
   '@@transducer/init': String,
-  '@@transducer/step': function(a, b) { return a + b; },
+  '@@transducer/step': function(a: string, b: string): string { return a + b; },
   '@@transducer/result': _identity
 };
 var _stepCatObject = {
   '@@transducer/init': Object,
-  '@@transducer/step': function(result, input) {
+  '@@transducer/step': function(result: object, input: unknown): object {
     return _objectAssign(
       result,
-      _isArrayLike(input) ? objOf(input[0], input[1]) : input
+      _isArrayLike(input) ? objOf((input as ArrayLike<string>)[0], (input as ArrayLike<unknown>)[1]) : input as object
     );
   },
   '@@transducer/result': _identity
 };
 
-export default function _stepCat(obj) {
+export default function _stepCat(obj: Record<string, unknown> | null | undefined) {
   if (_isTransformer(obj)) {
     return obj;
   }
