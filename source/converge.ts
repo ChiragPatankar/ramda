@@ -34,7 +34,7 @@ import reduce from './reduce.js';
  *
  * @symb R.converge(f, [g, h])(a, b) = f(g(a, b), h(a, b))
  */
-var converge = _curry2(function converge(_after: unknown, _fns: unknown) {
+const converge = _curry2(function converge(_after: unknown, _fns: unknown) {
   var after = _after as (...args: unknown[]) => unknown;
   var fns = _fns as Array<(...args: unknown[]) => unknown>;
   return curryN(reduce(max, 0, pluck('length', fns)) as number, function(this: unknown) {
