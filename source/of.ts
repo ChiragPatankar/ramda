@@ -25,12 +25,18 @@ import _curry2 from './internal/_curry2.js';
  *      R.of(Array, [42]); //=> [[42]]
  *      R.of(Maybe, 42);   //=> Maybe.Just(42)
  */
-var of = _curry2(function of(Ctor, val) {
+interface OfConstructor {
+  'fantasy-land/of'?: (val: unknown) => unknown;
+  of?: (val: unknown) => unknown;
+}
+
+var of = _curry2(function of(Ctor: unknown, val: unknown): unknown {
+  const C = Ctor as OfConstructor;
   return (
-    typeof Ctor['fantasy-land/of'] === 'function'
-      ? Ctor['fantasy-land/of'](val)
-      : typeof Ctor.of === 'function'
-        ? Ctor.of(val)
+    typeof C['fantasy-land/of'] === 'function'
+      ? C['fantasy-land/of'](val)
+      : typeof C.of === 'function'
+        ? C.of(val)
         : [val]
   );
 });
