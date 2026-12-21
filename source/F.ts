@@ -15,5 +15,5 @@
  *
  *      R.F(); //=> false
  */
-var F = function(): boolean {return false;};
+const F = function(): boolean {return false;};
 export default F;
