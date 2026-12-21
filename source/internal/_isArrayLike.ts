@@ -21,14 +21,15 @@ import _isString from './_isString.js';
  *      _isArrayLike({0: 'zero', 9: 'nine', length: 10}); //=> true
  *      _isArrayLike({nodeType: 1, length: 1}) // => false
  */
-var _isArrayLike = _curry1(function isArrayLike(x) {
+var _isArrayLike = _curry1(function isArrayLike(x: unknown): boolean {
   if (_isArray(x)) { return true; }
   if (!x) { return false; }
   if (typeof x !== 'object') { return false; }
   if (_isString(x)) { return false; }
-  if (x.length === 0) { return true; }
-  if (x.length > 0) {
-    return x.hasOwnProperty(0) && x.hasOwnProperty(x.length - 1);
+  var o = x as { length: number; hasOwnProperty(v: PropertyKey): boolean };
+  if (o.length === 0) { return true; }
+  if (o.length > 0) {
+    return o.hasOwnProperty(0) && o.hasOwnProperty(o.length - 1);
   }
   return false;
 });
