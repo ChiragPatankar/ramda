@@ -24,5 +24,5 @@ import isEmpty from './isEmpty.js';
  *      R.isNotEmpty({length: 0});         //=> true
  *      R.isNotEmpty(Uint8Array.from('')); //=> false
  */
-var isNotEmpty = _curry1(function isNotEmpty(x) { return !isEmpty(x); });
+var isNotEmpty = _curry1(function isNotEmpty(x: unknown): boolean { return !isEmpty(x); });
 export default isNotEmpty;
