@@ -1,6 +1,8 @@
 import _curry2 from './internal/_curry2.js';
 import toString from './toString.js';
 
+type Ord = number | string | bigint | Date;
+
 /**
  * Returns the smaller of its two arguments.
  *
@@ -18,10 +20,10 @@ import toString from './toString.js';
  *      R.min(789, 123); //=> 123
  *      R.min('a', 'b'); //=> 'a'
  */
-var min = _curry2(function min(a, b) {
+const min = _curry2((function min(a: Ord, b: Ord): Ord {
   if (a === b) { return a; }
 
-  function safeMin(x, y) {
+  function safeMin<T extends Ord>(x: T, y: T): T | undefined {
     if ((x < y) !== (y < x)) { return y < x ? y : x; }
     return undefined;
   }
@@ -32,10 +34,13 @@ var min = _curry2(function min(a, b) {
   var minByType = safeMin(typeof a, typeof b);
   if (minByType !== undefined) { return minByType === typeof a ? a : b; }
 
-  var stringA = toString(a);
-  var minByStringValue = safeMin(stringA, toString(b));
+  var stringA = toString(a) as string;
+  var minByStringValue = safeMin(stringA, toString(b) as string);
   if (minByStringValue !== undefined) { return minByStringValue === stringA ? a : b; }
 
   return a;
-});
+}) as (a: unknown, b: unknown) => unknown) as {
+  <T extends Ord>(a: T, b: T): T;
+  <T extends Ord>(a: T): (b: T) => T;
+};
 export default min;
