@@ -23,12 +23,20 @@ import _mapKeys from './internal/_mapKeys.js';
  *
  *      R.renameKeys(mapping, obj) //=>  { firstName: 'John', city: 'Paris' }
  */
-var renameKeys = _curry2(function renameKeys(mapping, obj) {
+type Obj<T> = Record<string, T>;
+
+var renameKeys = _curry2(function renameKeys<T>(
+  mapping: Obj<string>,
+  obj: Obj<T>
+): Obj<T> {
   return _mapKeys(
-    function(key) {
+    function(key: string) {
       return _has(key, mapping) ? mapping[key] : key;
     },
     obj
   );
-});
+} as (mapping: unknown, obj: unknown) => unknown) as {
+  <T>(mapping: Obj<string>, obj: Obj<T>): Obj<T>;
+  (mapping: Obj<string>): <T>(obj: Obj<T>) => Obj<T>;
+};
 export default renameKeys;
