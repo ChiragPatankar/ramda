@@ -29,7 +29,7 @@ import curry from './curry.js';
  *      R.sort(R.descend(R.identity), unsorted);
  *      // => ['Ørjan', 'Älva', 'Bob', '3', '10', '1']
  */
-var descendNatural = curry(function descendNatural(
+const descendNatural = curry(function descendNatural(
   locales: string | string[],
   fn: (x: unknown) => string,
   a: unknown,
