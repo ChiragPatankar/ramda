@@ -26,7 +26,7 @@ import _curry2 from './internal/_curry2.js';
  *      R.tryCatch(R.times(R.identity), R.always([]))('s') // => []
  *      R.tryCatch(() => { throw 'this is not a valid value'}, (err, value)=>({error : err,  value }))('bar') // => {'error': 'this is not a valid value', 'value': 'bar'}
  */
-var tryCatch = _curry2(function _tryCatch(a: unknown, b: unknown) {
+const tryCatch = _curry2(function _tryCatch(a: unknown, b: unknown) {
   const tryer = a as (...args: unknown[]) => unknown;
   const catcher = b as (e: unknown, ...args: unknown[]) => unknown;
   return _arity(tryer.length, function(this: unknown) {
