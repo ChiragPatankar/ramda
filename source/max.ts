@@ -20,7 +20,7 @@ type Ord = number | string | bigint | Date;
  *      R.max(789, 123); //=> 789
  *      R.max('a', 'b'); //=> 'b'
  */
-var max = _curry2((function max(a: Ord, b: Ord): Ord {
+const max = _curry2((function max(a: Ord, b: Ord): Ord {
   if (a === b) { return b; }
 
   function safeMax<T extends Ord>(x: T, y: T): T | undefined {
