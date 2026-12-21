@@ -17,8 +17,12 @@ import _isTransformer from './_isTransformer.js';
  * @param {Function} fn default ramda implementation
  * @return {Function} A function that dispatches on object in list position
  */
-export default function _dispatchable(methodNames, transducerCreator, fn) {
-  return function() {
+export default function _dispatchable(
+  methodNames: string[],
+  transducerCreator: Function,
+  fn: Function
+): (this: unknown, ...args: any[]) => any {
+  return function(this: unknown) {
     if (arguments.length === 0) {
       return fn();
     }
