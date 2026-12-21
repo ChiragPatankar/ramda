@@ -27,11 +27,18 @@ import slice from './slice.js';
  *
  *      R.takeLastWhile(x => x !== 'R' , 'Ramda'); //=> 'amda'
  */
-var takeLastWhile = _curry2(function takeLastWhile(fn, xs) {
+var takeLastWhile = _curry2(function takeLastWhile(fn: (a: unknown) => unknown, xs: ArrayLike<unknown>) {
   var idx = xs.length - 1;
   while (idx >= 0 && fn(xs[idx])) {
     idx -= 1;
   }
   return slice(idx + 1, Infinity, xs);
-});
+} as (a: unknown, b: unknown) => unknown) as {
+  <T>(fn: (a: T) => unknown, xs: readonly T[]): T[];
+  (fn: (a: string) => unknown, xs: string): string;
+  <T>(fn: (a: T) => unknown): {
+    (xs: readonly T[]): T[];
+    (xs: string): string;
+  };
+};
 export default takeLastWhile;
