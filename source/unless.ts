@@ -1,5 +1,7 @@
 import _curry3 from './internal/_curry3.js';
 
+type UnaryFn = (x: unknown) => unknown;
+
 
 /**
  * Tests the final argument by passing it to the given predicate function. If
@@ -25,7 +27,7 @@ import _curry3 from './internal/_curry3.js';
  *      safeInc(null); //=> null
  *      safeInc(1); //=> 2
  */
-var unless = _curry3(function unless(pred, whenFalseFn, x) {
-  return pred(x) ? x : whenFalseFn(x);
+var unless = _curry3(function unless(pred: unknown, whenFalseFn: unknown, x: unknown) {
+  return (pred as UnaryFn)(x) ? x : (whenFalseFn as UnaryFn)(x);
 });
 export default unless;
