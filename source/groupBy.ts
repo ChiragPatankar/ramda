@@ -43,7 +43,7 @@ import reduceBy from './reduceBy.js';
  *      //   'F': [{name: 'Eddy', score: 58}]
  *      // }
  */
-var groupBy = _curry2(_checkForMethod('groupBy', reduceBy(function(acc: unknown[], item: unknown): unknown[] {
+const groupBy = _curry2(_checkForMethod('groupBy', reduceBy(function(acc: unknown[], item: unknown): unknown[] {
   acc.push(item);
   return acc;
 }, []) as (...args: unknown[]) => unknown));
