@@ -20,7 +20,7 @@ import _curry2 from './internal/_curry2.js';
  *
  *      R.splitWhen(R.equals(2), [1, 2, 3, 1, 2, 3]);   //=> [[1], [2, 3, 1, 2, 3]]
  */
-var splitWhen = _curry2(function splitWhen(predicate: unknown, array: unknown): unknown {
+const splitWhen = _curry2(function splitWhen(predicate: unknown, array: unknown): unknown {
   const pred = predicate as (x: unknown) => boolean;
   const list = array as ArrayLike<unknown>;
   var idx = 0;
