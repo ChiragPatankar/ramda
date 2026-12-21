@@ -38,15 +38,19 @@ import _curry3 from './internal/_curry3.js';
  *   ]
  * ]
  */
-var mapAccumRight = _curry3(function mapAccumRight(fn, acc, list) {
+var mapAccumRight = _curry3(function mapAccumRight<A, T, U>(
+  fn: (acc: A, value: T) => [A, U],
+  acc: A,
+  list: ArrayLike<T>
+): [A, U[]] {
   var idx = list.length - 1;
-  var result = Array(list.length);
-  var tuple = [acc];
+  var result: U[] = Array(list.length);
+  var tuple = [acc] as unknown as [A, U];
   while (idx >= 0) {
     tuple = fn(tuple[0], list[idx]);
     result[idx] = tuple[1];
     idx -= 1;
   }
   return [tuple[0], result];
-});
+} as (a: unknown, b: unknown, c: unknown) => unknown);
 export default mapAccumRight;
