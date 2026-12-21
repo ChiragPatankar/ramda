@@ -24,10 +24,18 @@ import keys from './keys.js';
  *
  *      R.mapObjIndexed(prependKeyAndDouble, xyz); //=> { x: 'x2', y: 'y4', z: 'z6' }
  */
-var mapObjIndexed = _curry2(function mapObjIndexed(fn, obj) {
-  return _arrayReduce(function(acc, key) {
+type Obj<T> = Record<string, T>;
+
+var mapObjIndexed = _curry2(function mapObjIndexed<T, U>(
+  fn: (value: T, key: string, obj: Obj<T>) => U,
+  obj: Obj<T>
+): Obj<U> {
+  return _arrayReduce(function(acc: Obj<U>, key: string) {
     acc[key] = fn(obj[key], key, obj);
     return acc;
-  }, {}, keys(obj));
-});
+  }, {}, keys(obj) as string[]);
+} as (fn: unknown, obj: unknown) => unknown) as {
+  <T, U>(fn: (value: T, key: string, obj: Obj<T>) => U, obj: Obj<T>): Obj<U>;
+  <T, U>(fn: (value: T, key: string, obj: Obj<T>) => U): (obj: Obj<T>) => Obj<U>;
+};
 export default mapObjIndexed;
