@@ -2,8 +2,15 @@ import _curry3 from './internal/_curry3.js';
 
 // `Identity` is a functor that holds a single value, where `map` simply
 // transforms the held value with the provided function.
-var Identity = function(x) {
-  return {value: x, map: function(f) { return Identity(f(x)); }};
+interface IdentityFunctor<T> {
+  value: T;
+  map: <U>(f: (x: T) => U) => IdentityFunctor<U>;
+}
+
+type LensFn = (g: (y: unknown) => IdentityFunctor<unknown>) => (x: unknown) => IdentityFunctor<unknown>;
+
+var Identity = function<T>(x: T): IdentityFunctor<T> {
+  return {value: x, map: function<U>(f: (x: T) => U) { return Identity(f(x)); }};
 };
 
 
@@ -29,10 +36,14 @@ var Identity = function(x) {
  *
  *      R.over(headLens, R.toUpper, ['foo', 'bar', 'baz']); //=> ['FOO', 'bar', 'baz']
  */
-var over = _curry3(function over(lens, f, x) {
+var over = _curry3(function over(lens: unknown, f: unknown, x: unknown): unknown {
   // The value returned by the getter function is first transformed with `f`,
   // then set as the value of an `Identity`. This is then mapped over with the
   // setter function of the lens.
-  return lens(function(y) { return Identity(f(y)); })(x).value;
-});
+  return (lens as LensFn)(function(y) { return Identity((f as (y: unknown) => unknown)(y)); })(x).value;
+}) as {
+  (lens: unknown, f: (y: unknown) => unknown, x: unknown): unknown;
+  (lens: unknown, f: (y: unknown) => unknown): (x: unknown) => unknown;
+  (lens: unknown): (f: (y: unknown) => unknown, x?: unknown) => unknown;
+};
 export default over;
