@@ -19,7 +19,7 @@ import keys from './keys.js';
  *
  *      R.values({a: 1, b: 2, c: 3}); //=> [1, 2, 3]
  */
-var values = _curry1(function values(obj: Record<string, unknown>): unknown[] {
+const values = _curry1(function values(obj: Record<string, unknown>): unknown[] {
   var props = keys(obj) as string[];
   var len = props.length;
   var vals: unknown[] = [];
