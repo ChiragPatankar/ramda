@@ -25,19 +25,22 @@ import last from './last.js';
  *      const l = [1, -1, 1, 3, 4, -4, -4, -5, 5, 3, 3];
  *      R.dropRepeatsWith(R.eqBy(Math.abs), l); //=> [1, 3, 4, -5, 3]
  */
-var dropRepeatsWith = _curry2(_dispatchable([], _xdropRepeatsWith, function dropRepeatsWith(pred, list) {
-  var result = [];
+var dropRepeatsWith = _curry2(_dispatchable([], _xdropRepeatsWith, function dropRepeatsWith<T>(pred: (a: T, b: T) => boolean, list: ArrayLike<T>): T[] {
+  var result: T[] = [];
   var idx = 1;
   var len = list.length;
   if (len !== 0) {
     result[0] = list[0];
     while (idx < len) {
-      if (!pred(last(result), list[idx])) {
+      if (!pred(last(result) as T, list[idx])) {
         result[result.length] = list[idx];
       }
       idx += 1;
     }
   }
   return result;
-}));
+})) as {
+  <T>(pred: (a: T, b: T) => boolean): (list: ArrayLike<T>) => T[];
+  <T>(pred: (a: T, b: T) => boolean, list: ArrayLike<T>): T[];
+};
 export default dropRepeatsWith;
