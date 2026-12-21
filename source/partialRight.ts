@@ -27,7 +27,7 @@ import flip from './flip.js';
  *      greetMsJaneJones('Hello'); //=> 'Hello, Ms. Jane Jones!'
  * @symb R.partialRight(f, [a, b])(c, d) = f(c, d, a, b)
  */
-var partialRight = _createPartialApplicator(
+const partialRight = _createPartialApplicator(
   flip(_concat) as (a: unknown[], b: IArguments) => unknown[]
 );
 export default partialRight;
