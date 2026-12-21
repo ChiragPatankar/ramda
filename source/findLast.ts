@@ -25,7 +25,7 @@ import _xfindLast from './internal/_xfindLast.js';
  *      R.findLast(R.propEq(1, 'a'))(xs); //=> {a: 1, b: 1}
  *      R.findLast(R.propEq(4, 'a'))(xs); //=> undefined
  */
-var findLast = _curry2(_dispatchable([], _xfindLast, function findLast<T>(fn: (a: T) => unknown, list: ArrayLike<T>): T | undefined {
+const findLast = _curry2(_dispatchable([], _xfindLast, function findLast<T>(fn: (a: T) => unknown, list: ArrayLike<T>): T | undefined {
   var idx = list.length - 1;
   while (idx >= 0) {
     if (fn(list[idx])) {
