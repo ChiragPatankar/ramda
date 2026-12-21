@@ -24,7 +24,7 @@ import keys from './keys.js';
  *      // logs y:2
  * @symb R.forEachObjIndexed(f, {x: a, y: b}) = {x: a, y: b}
  */
-var forEachObjIndexed = _curry2((function forEachObjIndexed<T extends object>(fn: (value: T[keyof T], key: string, obj: T) => unknown, obj: T): T {
+const forEachObjIndexed = _curry2((function forEachObjIndexed<T extends object>(fn: (value: T[keyof T], key: string, obj: T) => unknown, obj: T): T {
   var keyList = keys(obj) as string[];
   var idx = 0;
   while (idx < keyList.length) {
