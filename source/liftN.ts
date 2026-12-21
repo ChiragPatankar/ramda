@@ -22,7 +22,7 @@ import map from './map.js';
  *      const madd3 = R.liftN(3, (...args) => R.sum(args));
  *      madd3([1,2,3], [1,2,3], [1]); //=> [3, 4, 5, 4, 5, 6, 5, 6, 7]
  */
-var liftN = _curry2(function liftN(arity: unknown, fn: unknown) {
+const liftN = _curry2(function liftN(arity: unknown, fn: unknown) {
   var lifted = curryN(arity as number, fn as (...args: unknown[]) => unknown);
   return curryN(arity as number, function() {
     return _arrayReduce(ap, map(lifted, arguments[0]), Array.prototype.slice.call(arguments, 1));
