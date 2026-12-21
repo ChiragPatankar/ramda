@@ -25,7 +25,10 @@ import _curry2 from './internal/_curry2.js';
  *      withDefaults({y: 2}); //=> {x: 0, y: 2}
  * @symb R.mergeRight(a, b) = {...a, ...b}
  */
-var mergeRight = _curry2(function mergeRight(l, r) {
+var mergeRight = _curry2(function mergeRight(l: unknown, r: unknown): object {
   return _objectAssign({}, l, r);
-});
+}) as {
+  <L extends object>(l: L): <R extends object>(r: R) => L & R;
+  <L extends object, R extends object>(l: L, r: R): L & R;
+};
 export default mergeRight;
