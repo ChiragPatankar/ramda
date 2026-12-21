@@ -29,7 +29,7 @@ function _xMethodReduce(xf: Transformer, acc: unknown, obj: Record<string, Funct
   return xf['@@transducer/result'](obj[methodName](bind(xf['@@transducer/step'], xf), acc));
 }
 
-var _xReduce = _createReduce(
+const _xReduce = _createReduce(
   _xArrayReduce as (xf: unknown, acc: unknown, list: ArrayLike<unknown>) => unknown,
   _xMethodReduce as (xf: unknown, acc: unknown, list: unknown, methodName: string) => unknown,
   _xIterableReduce as (xf: unknown, acc: unknown, iter: unknown) => unknown
