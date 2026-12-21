@@ -34,7 +34,7 @@ import _reduced from './internal/_reduced.js';
  *      const ys = [2, 4, 6]
  *      R.reduceWhile(isOdd, R.add, 111, ys); //=> 111
  */
-var reduceWhile = _curryN(4, [], function _reduceWhile(predArg: unknown, fnArg: unknown, a: unknown, list: unknown): unknown {
+const reduceWhile = _curryN(4, [], function _reduceWhile(predArg: unknown, fnArg: unknown, a: unknown, list: unknown): unknown {
   var pred = predArg as (acc: unknown, x: unknown) => boolean;
   var fn = fnArg as (acc: unknown, x: unknown) => unknown;
   var xf = _xwrap(function(acc: unknown, x: unknown): unknown {
