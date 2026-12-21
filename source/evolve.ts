@@ -30,7 +30,7 @@ import _isObject from './internal/_isObject.js';
  *      };
  *      R.evolve(transformations, tomato); //=> {firstName: 'Tomato', data: {elapsed: 101, remaining: 1399}, id:123}
  */
-var evolve = _curry2(function evolve(transformations: unknown, object: unknown): unknown {
+const evolve = _curry2(function evolve(transformations: unknown, object: unknown): unknown {
   if (!_isObject(object) && !_isArray(object)) {
     return object;
   }
