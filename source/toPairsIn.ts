@@ -22,11 +22,11 @@ import _curry1 from './internal/_curry1.js';
  *      const f = new F();
  *      R.toPairsIn(f); //=> [['x','X'], ['y','Y']]
  */
-var toPairsIn = _curry1(function toPairsIn(obj) {
-  var pairs = [];
+var toPairsIn = _curry1(function toPairsIn(obj: Record<string, unknown>) {
+  var pairs: Array<[string, unknown]> = [];
   for (var prop in obj) {
     pairs[pairs.length] = [prop, obj[prop]];
   }
   return pairs;
-});
+}) as (obj: object) => Array<[string, unknown]>;
 export default toPairsIn;
