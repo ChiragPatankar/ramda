@@ -16,5 +16,5 @@ import add from './add.js';
  *
  *      R.inc(42); //=> 43
  */
-var inc: (n: number | string) => number = (add as unknown as (a: number) => (b: number | string) => number)(1);
+const inc: (n: number | string) => number = (add as unknown as (a: number) => (b: number | string) => number)(1);
 export default inc;
