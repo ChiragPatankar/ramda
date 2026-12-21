@@ -35,7 +35,7 @@ import _curry3 from './internal/_curry3.js';
  *   ]
  * ]
  */
-var mapAccum = _curry3(function mapAccum<A, T, U>(
+const mapAccum = _curry3(function mapAccum<A, T, U>(
   fn: (acc: A, value: T) => [A, U],
   acc: A,
   list: ArrayLike<T>
