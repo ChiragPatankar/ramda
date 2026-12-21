@@ -25,9 +25,9 @@ import _curry1 from './internal/_curry1.js';
  * @symb R.transpose([[a, b], [c, d]]) = [[a, c], [b, d]]
  * @symb R.transpose([[a, b], [c]]) = [[a, c], [b]]
  */
-var transpose = _curry1(function transpose(outerlist) {
+var transpose = _curry1(function transpose(outerlist: ArrayLike<unknown>[]) {
   var i = 0;
-  var result = [];
+  var result: unknown[][] = [];
   while (i < outerlist.length) {
     var innerlist = outerlist[i];
     var j = 0;
