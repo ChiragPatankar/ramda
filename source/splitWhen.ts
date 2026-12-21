@@ -20,10 +20,12 @@ import _curry2 from './internal/_curry2.js';
  *
  *      R.splitWhen(R.equals(2), [1, 2, 3, 1, 2, 3]);   //=> [[1], [2, 3, 1, 2, 3]]
  */
-var splitWhen = _curry2(function splitWhen(pred, list) {
+var splitWhen = _curry2(function splitWhen(predicate: unknown, array: unknown): unknown {
+  const pred = predicate as (x: unknown) => boolean;
+  const list = array as ArrayLike<unknown>;
   var idx = 0;
   var len = list.length;
-  var prefix = [];
+  var prefix: unknown[] = [];
 
   while (idx < len && !pred(list[idx])) {
     prefix.push(list[idx]);
@@ -31,5 +33,8 @@ var splitWhen = _curry2(function splitWhen(pred, list) {
   }
 
   return [prefix, Array.prototype.slice.call(list, idx)];
-});
+}) as {
+  <T>(pred: (x: T) => boolean, list: readonly T[]): [T[], T[]];
+  <T>(pred: (x: T) => boolean): (list: readonly T[]) => [T[], T[]];
+};
 export default splitWhen;
