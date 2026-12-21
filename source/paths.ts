@@ -23,7 +23,7 @@ import _nth from './internal/_nth.js';
 type Idx = string | number | symbol;
 type Indexable = Record<Idx, unknown>;
 
-var paths = _curry2(function paths(pathsArray: ReadonlyArray<ReadonlyArray<Idx>>, obj: unknown): Array<unknown> {
+const paths = _curry2(function paths(pathsArray: ReadonlyArray<ReadonlyArray<Idx>>, obj: unknown): Array<unknown> {
   return pathsArray.map(function(paths): unknown {
     var val: unknown = obj;
     var idx = 0;
