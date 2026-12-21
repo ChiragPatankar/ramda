@@ -50,7 +50,18 @@ import curryN from './curryN.js';
  *      const firstOddTransducer = R.compose(R.filter(isOdd), R.take(1));
  *      R.transduce(firstOddTransducer, R.flip(R.append), [], R.range(0, 100)); //=> [1]
  */
-var transduce = curryN(4, function transduce(xf, fn, acc, list) {
-  return _xReduce(xf(typeof fn === 'function' ? _xwrap(fn) : fn), acc, list);
+interface Transformer {
+  '@@transducer/step': (acc: unknown, value: unknown) => unknown;
+  '@@transducer/result': (acc: unknown) => unknown;
+}
+type Step = (acc: unknown, value: unknown) => unknown;
+
+var transduce = curryN(4, function transduce(
+  xf: unknown,
+  fn: unknown,
+  acc: unknown,
+  list: unknown
+): unknown {
+  return _xReduce((xf as (t: Transformer) => Transformer)(typeof fn === 'function' ? _xwrap(fn as Step) as unknown as Transformer : fn as Transformer), acc, list);
 });
 export default transduce;
