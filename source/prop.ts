@@ -24,5 +24,5 @@ import _prop from './internal/_prop.js';
  *      R.compose(R.inc, R.prop('x'))({ x: 3 }) //=> 4
  */
 
-var prop = _curry2(_prop);
+var prop = _curry2(_prop as (p: unknown, obj: unknown) => unknown);
 export default prop;
