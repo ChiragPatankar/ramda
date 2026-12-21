@@ -21,7 +21,7 @@ XMap.prototype['@@transducer/step'] = function(this: XMapInstance, result: unkno
   return this.xf['@@transducer/step'](result, this.f(input));
 };
 
-var _xmap = function _xmap(f: Mapper) {
+const _xmap = function _xmap(f: Mapper) {
   return function(xf: Transformer) { return new (XMap as unknown as new (f: Mapper, xf: Transformer) => XMapInstance)(f, xf); };
 };
 export default _xmap;
