@@ -19,7 +19,10 @@ import _curry2 from './internal/_curry2.js';
  *
  *      R.prepend('fee', ['fi', 'fo', 'fum']); //=> ['fee', 'fi', 'fo', 'fum']
  */
-var prepend = _curry2(function prepend(el, list) {
-  return _concat([el], list);
-});
+var prepend = _curry2(function prepend(el: unknown, list: unknown): unknown[] {
+  return _concat([el], list as ArrayLike<unknown>);
+}) as {
+  <T>(el: T): (list: readonly T[]) => T[];
+  <T>(el: T, list: readonly T[]): T[];
+};
 export default prepend;
