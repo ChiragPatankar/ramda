@@ -24,8 +24,8 @@ import _curry1 from './internal/_curry1.js';
  *      const peopleByIncreasingAge = R.sort(byAge, people);
  *      //=> [{ name: 'Mikhail', age: 62 },{ name: 'Emma', age: 70 }, { name: 'Peter', age: 78 }]
  */
-var comparator = _curry1(function comparator(pred) {
-  return function(a, b) {
+var comparator = _curry1(function comparator<T>(pred: (a: T, b: T) => boolean) {
+  return function(a: T, b: T): number {
     return pred(a, b) ? -1 : pred(b, a) ? 1 : 0;
   };
 });
