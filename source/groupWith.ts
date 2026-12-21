@@ -31,7 +31,7 @@ import _curry2 from './internal/_curry2.js';
  * R.groupWith(R.eqBy(isVowel), 'aestiou')
  * //=> ['ae', 'st', 'iou']
  */
-var groupWith = _curry2(function(fn_: unknown, list_: unknown): unknown {
+const groupWith = _curry2(function(fn_: unknown, list_: unknown): unknown {
   var fn = fn_ as (a: unknown, b: unknown) => unknown;
   var list = list_ as ArrayLike<unknown> & { slice(start: number, end: number): unknown };
   var res: unknown[] = [];
