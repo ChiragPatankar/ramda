@@ -24,5 +24,5 @@ import not from './not.js';
  *      R.isNil(7); //=> false
  *      isNotNil(7); //=> true
  */
-var complement = lift(not);
+const complement = lift(not);
 export default complement;
