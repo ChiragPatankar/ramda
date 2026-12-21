@@ -24,7 +24,7 @@ import liftN from './liftN.js';
  *
  *      madd5([10, 20], [1], [2, 3], [4], [100, 200]); //=> [117, 217, 118, 218, 127, 227, 128, 228]
  */
-var lift = _curry1(function lift(fn: (...args: unknown[]) => unknown) {
+const lift = _curry1(function lift(fn: (...args: unknown[]) => unknown) {
   return liftN(fn.length, fn);
 });
 export default lift;
