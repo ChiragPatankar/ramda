@@ -22,7 +22,7 @@ import _curry1 from './internal/_curry1.js';
  *      const f = new F();
  *      R.valuesIn(f); //=> ['X', 'Y']
  */
-var valuesIn = _curry1(function valuesIn(obj: Record<string, unknown>): unknown[] {
+const valuesIn = _curry1(function valuesIn(obj: Record<string, unknown>): unknown[] {
   var prop;
   var vs: unknown[] = [];
   for (prop in obj) {
