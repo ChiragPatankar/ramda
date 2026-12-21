@@ -21,7 +21,7 @@ import _curry2 from './internal/_curry2.js';
  *      );
  *      matchPhrases(['foo', 'bar', 'baz']); //=> {must: [{match_phrase: 'foo'}, {match_phrase: 'bar'}, {match_phrase: 'baz'}]}
  */
-var objOf = _curry2(function objOf(key: unknown, val: unknown): Record<PropertyKey, unknown> {
+const objOf = _curry2(function objOf(key: unknown, val: unknown): Record<PropertyKey, unknown> {
   var obj: Record<PropertyKey, unknown> = {};
   obj[key as PropertyKey] = val;
   return obj;
