@@ -26,12 +26,13 @@ import _curry2 from './internal/_curry2.js';
  *      R.unfold(f, 10); //=> [-10, -20, -30, -40, -50]
  * @symb R.unfold(f, x) = [f(x)[0], f(f(x)[1])[0], f(f(f(x)[1])[1])[0], ...]
  */
-var unfold = _curry2(function unfold(fn, seed) {
-  var pair = fn(seed);
-  var result = [];
+var unfold = _curry2(function unfold(fn: unknown, seed: unknown): unknown[] {
+  var iterate = fn as (seed: unknown) => [unknown, unknown] | false;
+  var pair = iterate(seed);
+  var result: unknown[] = [];
   while (pair && pair.length) {
     result[result.length] = pair[0];
-    pair = fn(pair[1]);
+    pair = iterate(pair[1]);
   }
   return result;
 });
